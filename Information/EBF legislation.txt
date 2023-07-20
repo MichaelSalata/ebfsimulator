@@ -1,0 +1,17 @@
+EBF is in chapter 105 of the Illinois Compiled Statues (105 is on schools) in the School Code. EBF is section 18-8.15.
+
+The citation is: 105 ILCS 5/18-8.15
+
+I mention this all so you know where it lives in the Illinois legislation. Here's a link:
+
+https://www.ilga.gov/legislation/ilcs/documents/010500050K18-8.15.htm
+
+Here's how we can sight:
+
+105 ILCS 5/18-8.15(a)(1)(A)(i) 
+
+I believe the roman numerial is as indented as it gets. Basically, starting
+after the 18-8.15 it goes.
+
+Chapter 	I don't know what the 5 is referred to as,	Section	Subsection	Paragraph	Subparagraph	Items
+105 	ILCS	5/						18-8.15	(a)		(1)		(A)		(i)
