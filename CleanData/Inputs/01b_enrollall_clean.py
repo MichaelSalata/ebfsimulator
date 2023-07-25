@@ -28,8 +28,10 @@ new_names = [
 # Rename columns
 il_fy23_enroll_all_raw.columns = new_names
 
-# Select only columns with data
-il_fy23_enroll_all_clean = il_fy23_enroll_all_raw.iloc[:, :-4]
+# Drop 'delete' columns
+il_fy23_enroll_all_clean = il_fy23_enroll_all_raw.drop(['delete1','delete2',
+                                                        'delete3','delete4',
+                                                        'delete5'], axis=1)
 
 # Remove raw dataframe
 del il_fy23_enroll_all_raw
