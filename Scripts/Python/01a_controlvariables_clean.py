@@ -11,8 +11,8 @@ import pandas as pd
 pd.options.display.float_format = '{:.2f}'.format
 
 # Load the Excel file
-file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\EBFUnlocked_2023-07-20.xlsx"
-
+file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Information\EBFUnlocked_2023-07-20.xlsx"
+path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs"
 # FUNCTIONS ##################################################################
 def cleanSet(df, newnames, colDropIdx):
     df = df.drop(df.columns[colDropIdx:], axis=1)
@@ -56,6 +56,7 @@ for name, params in excel_data_loc.items():
     tmpdf.columns = col_names
     
     df_dict[name] = tmpdf
+    
 
 # this
 # f(il_fy23_cvs_assumedsalary_raw)
