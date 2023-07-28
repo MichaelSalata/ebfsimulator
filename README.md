@@ -7,7 +7,8 @@
 - 
 ------------------------------------------
 
-### Running list of things to discuss
+### Running list of things to discuss 
+### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
 - Add ideas,topics,etc here
 - 
 ___________________________________________
