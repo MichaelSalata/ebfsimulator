@@ -4,6 +4,20 @@
 
 ### Any important notes from check-ins
 - Save calculation files as 02a,b,c,etc
--------------------------------------------
+- 
+------------------------------------------
+
 ### Running list of things to discuss
 - Add ideas,topics,etc here
+- 
+___________________________________________
+
+### Miscellaneous things and stuff
+
+[Basic writing and formatting syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+
+$\textcolor{purple}{\text{a reminder on how to change the color of text}}$
+
+- [ ] checklist
+- [x] cheeeeck! 
+
