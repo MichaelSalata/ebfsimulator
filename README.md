@@ -2,7 +2,8 @@
 
 # Micaelan/Chris check-in meetings
 
-## Running list of things to discuss
+### Any important notes from check-ins
 - Save calculation files as 02a,b,c,etc
 -------------------------------------------
+### Running list of things to discuss
 - Add ideas,topics,etc here
