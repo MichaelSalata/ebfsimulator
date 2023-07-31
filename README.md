@@ -45,7 +45,8 @@ ___________________________________________
 | School location shapefile | 17  | SY07-SY23 
 | School boundary shapefile | 17 | SY07-SY23
 | Capital budgets | 28 | SY96-SY23
-| Total | 227 |
+| Employee position files | 10 | SY13-SY22 | Filed quarterly 
+| Total | 237 |
 
 **ISBE's data**
 SY1997-SY2022 - 
