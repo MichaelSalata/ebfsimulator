@@ -15,7 +15,8 @@ ___________________________________________
 
 ### Miscellaneous things and stuff
 
-| Dataset | Number of years | Years | Notes |
+**CPS' data**
+| Dataset | Number of 'separate' datasets | Years | Notes |
 |---------|-----------------|-------|-------|
 |LEP,SPED,LI,IEP report| 14 | SY10-SY23|
 |Racial/ethnic survey | 24 | SY00-SY23|
@@ -32,7 +33,22 @@ ___________________________________________
 |Mobility Rates| 1 |
 |Suspensions and Expulsions| 1 |
 | Accountability reports | 9 | SY04-SY20 | School Progress Reports | "To view a School Progress Report,visit the "Downloads" tab on any school's profile page, accessible from cps.edu/findaschool"  | see note 4 |
-| Assessment reports | 13 |
+| Assessment reports | 13 | 
+|CPS School Profile API Documentation | 34 |
+|CPS School Actions API Documentation | 4 |
+|CPS Calendar API Documentation	| 3 |
+|CPS District API Documentation	| 5 |
+|CPS Health API Documentation	| 30 | | data on COVID and vaccination rates
+|CPS LSC API Documentation	| 6 |
+|CPS Facilities API Documentation | NA |
+|CPS PRTO API Documentation | NA | | People trained in physical restraint and timeout. This one might require iterating through school ids |
+| School location shapefile | 17  | SY07-SY23 
+| School boundary shapefile | 17 | SY07-SY23
+| Capital budgets | 28 | SY96-SY23
+| Total | 227 |
+
+**ISBE's data**
+SY1997-SY2022 - 
 
 
 **Notes on CPS data:**
