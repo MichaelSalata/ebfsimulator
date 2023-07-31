@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Created on Thu Jul 20 15:49:34 2023
-
-@author: Micaelan Valesky
+Updated on Fri Jul 28 11:57:34 2023
+@author: Micaelan Valesky ()
+@updating author: Chris Poulos ()
 """
 
 import pandas as pd
@@ -12,7 +13,6 @@ pd.options.display.float_format = '{:.2f}'.format
 
 # Load the Excel file
 file_path = r"C:\Users\cdpou\Documents\GitHub\ebfsimulator\RawData\EBF_fy2022_FullCalcRevised_2023-07-28.xlsx"
-    
 path = r"C:\Users\cdpou\Documents\GitHub\ebfsimulator\CleanData\Inputs"
 # FUNCTIONS ##################################################################
 def cleanSet(df, newnames, colDropIdx):
