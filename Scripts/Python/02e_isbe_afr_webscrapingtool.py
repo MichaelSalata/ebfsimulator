@@ -28,10 +28,11 @@ def run(playwright: Playwright) -> None:
     page.goto("https://cerberus.isbe.net")
     page.fill('input#username','finread')
     page.click('button[type=submit]')
+    page.goto("https://cerberus.isbe.net/file/d/AFR/")
 
     # Loop through each year: 
     
-    for year in range(2022):
+    for year in range(2021,2020):
 
         # Create a folder for the year and make it the path
 
@@ -57,7 +58,7 @@ def run(playwright: Playwright) -> None:
 
         district_list = []
 
-        for x in range(0,10):
+        for x in range(0,1000):
 
             if str(page.locator('a.f').nth(x).inner_text())[2:] == str(endhere[2:]):
                 break
