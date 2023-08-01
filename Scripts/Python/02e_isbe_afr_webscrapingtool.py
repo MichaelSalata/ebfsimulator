@@ -31,7 +31,7 @@ def run(playwright: Playwright) -> None:
 
     # Loop through each year: 
     
-    for year in range(2018,2019):
+    for year in range(2022):
 
         # Create a folder for the year and make it the path
 
@@ -57,7 +57,7 @@ def run(playwright: Playwright) -> None:
 
         district_list = []
 
-        for x in range(0,1000):
+        for x in range(0,10):
 
             if str(page.locator('a.f').nth(x).inner_text())[2:] == str(endhere[2:]):
                 break

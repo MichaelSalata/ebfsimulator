@@ -33,4 +33,3 @@ il_fy23_adjusted_otr_clean = il_fy23_adjusted_otr_clean.drop(['delete5',
                                                               'delete9',
                                                               'delete13'],
                                                              axis = 1)
-
