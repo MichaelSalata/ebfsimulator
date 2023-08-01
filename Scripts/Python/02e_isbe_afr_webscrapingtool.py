@@ -32,7 +32,7 @@ def run(playwright: Playwright) -> None:
 
     # Loop through each year: 
     
-    for year in range(2021,2020):
+    for year in range(2021,2022):
 
         # Create a folder for the year and make it the path
 
