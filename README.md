@@ -5,6 +5,7 @@
 ### Any important notes from check-ins
 - Save calculation files as 02a,b,c,etc
 - MG finished racial surveys
+- il_fy22_roe_li_data_raw has the ROE RCDT crosswalk
 ------------------------------------------
 
 ### Running list of things to discuss 
