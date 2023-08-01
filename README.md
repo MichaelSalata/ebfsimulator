@@ -4,13 +4,15 @@
 
 ### Any important notes from check-ins
 - Save calculation files as 02a,b,c,etc
-- 
+- MG finished racial surveys
+- il_fy22_roe_li_data_raw has the ROE RCDT crosswalk
 ------------------------------------------
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- Micaelan did you finish joining the Low english proficiency, sped, low income, IEP report data and the 20th day membership report data?
-- 
+- delete total rows in input script when there are totals.
+
+
 ___________________________________________
 
 ### Miscellaneous things and stuff
@@ -18,7 +20,7 @@ ___________________________________________
 **CPS' data**
 | Dataset | Number of 'separate' datasets | Years | Notes |
 |---------|-----------------|-------|-------|
-|LEP,SPED,LI,IEP report| 14 | SY10-SY23|
+|LEP,SPED,LI,IEP report| 14 | SY10-SY23| |
 |Racial/ethnic survey | 24 | SY00-SY23|
 |20th day membership report |18|SY06-SY23 |
 |Cohort Graduation and Dropout Rates, 2020 Method| 1 |
