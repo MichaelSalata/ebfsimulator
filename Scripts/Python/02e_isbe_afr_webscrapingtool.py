@@ -36,7 +36,7 @@ def run(playwright: Playwright) -> None:
 
         # Create a folder for the year and make it the path
 
-        directory = "C:/Users/cdpou/Desktop/dl_test/"+str(year)
+        directory = "C:/Users/New Hire/Desktop/dl_test/"+str(year)
 
         os.mkdir(directory)
 
