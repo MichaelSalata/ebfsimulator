@@ -143,27 +143,28 @@ fte_guide = {}
 
 # let's make a list of all variable names we have thus far
 # inputs
-varnames = []
-for k,v in dfdict.items():
-    dfcols = list(dfdict[k].columns)
-    varnames.append((k,dfcols))
+# varnames = []
+# for k,v in dfdict.items():
+#     dfcols = list(dfdict[k].columns)
+#     varnames.append((k,dfcols))
 
-for k,v in fte_coreteacher.items():
-    dfcols = list(fte_coreteacher[k].columns)
-    varnames.append((k,dfcols))
+# for k,v in fte_coreteacher.items():
+#     dfcols = list(fte_coreteacher[k].columns)
+#     varnames.append((k,dfcols))
     
-for k,v in fte_instruc_facil.items():
-    dfcols = list(fte_instruc_facil[k].columns)
-    varnames.append((k,dfcols))
+# for k,v in fte_instruc_facil.items():
+#     dfcols = list(fte_instruc_facil[k].columns)
+#     varnames.append((k,dfcols))
 
-for k,v in fte_tutor.items():
-    dfcols = list(fte_tutor[k].columns)
-    varnames.append((k,dfcols))
+# for k,v in fte_tutor.items():
+#     dfcols = list(fte_tutor[k].columns)
+#     varnames.append((k,v,dfcols))
 
 
-varnames.append(('fte_spec_teach',list(fte_spec_teach.columns),
-                 'instruc_Facil_cost',list(instruc_facil_cost.columns),
-                 'spec_teach_cost',list(spec_teach_cost.columns)))
+# varnames.append(('fte_spec_teach',list(fte_spec_teach.columns),
+#                  'instruc_Facil_cost',list(instruc_facil_cost.columns),
+#                  'spec_teach_cost',list(spec_teach_cost.columns)))
+
  
 
 
