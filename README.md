@@ -14,9 +14,9 @@
 - 
 
 # To dos:
-- [] Confirm w Kevin that long data structure in the way to go.
-- [] Review EBF variables, change ISBE EBF data based on long data and consistency across ISBE and CPS data. 
-- [] Scope out work for DSI students.
+- [ ] Confirm w Kevin that long data structure in the way to go.
+- [ ] Review EBF variables, change ISBE EBF data based on long data and consistency across ISBE and CPS data. 
+- [ ] Scope out work for DSI students.
 ___________________________________________
 
 ### Miscellaneous things and stuff
