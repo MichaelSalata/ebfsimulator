@@ -6,13 +6,17 @@
 - Save calculation files as 02a,b,c,etc
 - MG finished racial surveys
 - il_fy22_roe_li_data_raw has the ROE RCDT crosswalk
+- What is more efficient data structure long (panel data, columns) or wide? We are leaning towards wide. **Note for Jose: we can always transform it to wide for exports**
+- Kevin tips - long data, use numpy 
 ------------------------------------------
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
 - 
 
-
+# To dos:
+- [ ] Review EBF variables, change ISBE EBF data based on long data and consistency across ISBE and CPS data. 
+- [ ] Scope out work for DSI students.
 ___________________________________________
 
 ### Miscellaneous things and stuff
