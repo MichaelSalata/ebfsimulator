@@ -6,15 +6,17 @@
 - Save calculation files as 02a,b,c,etc
 - MG finished racial surveys
 - il_fy22_roe_li_data_raw has the ROE RCDT crosswalk
+- What is more efficient data structure long (panel data, columns) or wide? We are leaning towards wide. **Note for Jose: we can always transform it to wide for exports**
+- Kevin tips - long data, use numpy 
 ------------------------------------------
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- delete total rows in input script when there are totals.
-- help problem solving an issue on the AFR script. The AFR excel files are sometimes up loaded multiple times. In 2022, the revised uploads ended in _2 or (2). In prior years, they ended in (revised - #). I'm trying to find a way to automate selecting the most recent upload. For one year this would be easy but I'd like to write it so that it covers revised uploads in all the years.
-- thought on DSI - why don't we co-lead the students? that way if one of us gets swamped with something else the other can stand in during the weekly meetings. plus from an operational standpoint it'd be good for both of us to know what's going on with the data cleaning -- issues arisings and such.
+- 
 
-
+# To dos:
+- [ ] Review EBF variables, change ISBE EBF data based on long data and consistency across ISBE and CPS data. 
+- [ ] Scope out work for DSI students.
 ___________________________________________
 
 ### Miscellaneous things and stuff
