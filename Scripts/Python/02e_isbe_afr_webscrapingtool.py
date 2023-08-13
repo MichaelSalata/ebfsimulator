@@ -7,6 +7,8 @@
 #           3) Downloads the files in the list, 
 #           4) Cleans the files and creates a new dataset with EBF or (prior to EBF) GSA spending by fund, district, and year. 
 
+import sys
+sys.path.append('C:\\Users\\New Hire\\Documents\\Lib\\site-packages')
 import re
 import numpy as np
 import os
@@ -36,7 +38,7 @@ def run(playwright: Playwright) -> None:
 
         # Create a folder for the year and make it the path
 
-        directory = "C:/Users/cdpou/Desktop/dl_test/"+str(year)
+        directory = "C:/Users/New Hire/Desktop/dl_test/"+str(year)
 
         os.mkdir(directory)
 
