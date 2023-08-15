@@ -12,7 +12,7 @@
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- MG, scrape PDFs?
+- MG, what is the likelihood of scraping PDFs?
 ___________________________________________
 
 ### Miscellaneous things and stuff
@@ -55,7 +55,7 @@ SY1997-SY2022 -
 
 ** Needed CPS data sets **
 
-| Dataset | Years needed | Notes<sub>1<\sub>|
+| Dataset | Years needed | Notes <sub>1|
 |---------|-------|------|
 | Limited English Proficiency, Special Ed, Low Income, IEP Report | SY11995-96 - SY2008-09 |
 | Racial/ethnic reports | SY1995-96 SY1998-99 |
@@ -67,7 +67,8 @@ SY1997-SY2022 -
 | Attendance boundary shapefiles | SY1995-96 SY2006-07 | Alternatively pdfs of the boundaries (I know using GIS we can georeference images) |
 | RCDTS - School ID crosswalks | SY1995-96 - SY2022-23 | ISBE keeps only the current crosswalk in their [Directory of Educational Entities](https://www.isbe.net/pages/data-analysis-directories.aspx) <br>but since CPS has to report to ISBE they presumably have the crosswalk somewhere. | 
 | School ID - Budget Unit crosswalks | SY1995-96 - SY2022-23 |
-***1) General note on hierachyt of data format preference: 1) some type of electronic data structure that is easily transformed into a table - csv, txt, etc. 2) pdfs/images.
+
+*** 1. General note on hierachy of data format preference: 1) some type of electronic data structure that is easily transformed into a table - csv, txt, etc. 2) pdfs/images.
 
 **Notes on CPS data:**
 1. unit id (CPS): A 4 digit numeric id for each school, central office department, area office, or other special operating entity [(CPS FY 2010 budget, p. 324)](https://www.cps.edu/globalassets/cps-pages/about-cps/finance/budget/budget-2010/0910_budget.pdf). This **is not** a budget unit ID (re: in budgets, 6 digit alpha-numeric unique id beginning with "U") or a department/unit number (re: employee position files, a 5 digit numeric unique id -- the budget id sans the "U").
