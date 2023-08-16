@@ -12,11 +12,7 @@
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- 
-
-# To dos:
-- [ ] Review EBF variables, change ISBE EBF data based on long data and consistency across ISBE and CPS data. 
-- [ ] Scope out work for DSI students.
+- Things to think about in data/structing - years (we've talked about), also school versus distict (school level will be CPS EBF unlocked specific and district will be the state level EBF unlocked). This should (I think) exist in one place but it doesn't have to.
 ___________________________________________
 
 ### Miscellaneous things and stuff
@@ -41,7 +37,7 @@ ___________________________________________
 | Accountability reports | 9 | SY04-SY20 | School Progress Reports | "To view a School Progress Report,visit the "Downloads" tab on any school's profile page, accessible from cps.edu/findaschool"  | see note 4 |
 | Assessment reports | 13 | 
 |CPS School Profile API Documentation | 34 |
-|CPS School Actions API Documentation | 4 |
+|CPS School Actions API Documentation | 4 | | 
 |CPS Calendar API Documentation	| 3 |
 |CPS District API Documentation	| 5 |
 |CPS Health API Documentation	| 30 | | data on COVID and vaccination rates
@@ -57,6 +53,22 @@ ___________________________________________
 **ISBE's data**
 SY1997-SY2022 - 
 
+** Needed CPS data sets **
+
+| Dataset | Years needed | Notes <sub>1|
+|---------|-------|------|
+| Limited English Proficiency, Special Ed, Low Income, IEP Report | SY11995-96 - SY2008-09 |
+| Racial/ethnic reports | SY1995-96 SY1998-99 |
+| 20th day membership report | SY1995-96 - SY2004-05 |
+| 5-year capital improvement plans<br>/capital spending budgets | SY1995-96 - SY2022-2023 | These are presumably available in some accessible <br> data format - CPS has an interactive capital budget <br>page that draws on this info SY2014-present. Awhile back a CTU researcher <br> shared her capital data with me she had it going back to 1995-96, <br>so I imagine it's available. Alternatively PDFs. |
+| Employee Position Files | SY/FY?1995 - 2013 | PDFS are available online 2009-2013, csv/excel files are downloadable after |
+| Operations budgets | SY1995-96 - SY2014-15 | These are available to download SY2015-16 - present and on an interactive platfrom SY2013-14 to SY2014-15.  Alternatively PDFs. |
+| School location shapefiles | SY1995-96 SY2006-07 | Alternatively addresses to geocode |
+| Attendance boundary shapefiles | SY1995-96 SY2006-07 | Alternatively pdfs of the boundaries (I know using GIS we can georeference images) |
+| RCDTS - School ID crosswalks | SY1995-96 - SY2022-23 | ISBE keeps only the current crosswalk in their [Directory of Educational Entities](https://www.isbe.net/pages/data-analysis-directories.aspx) <br>but since CPS has to report to ISBE they presumably have the crosswalk somewhere. | 
+| School ID - Budget Unit crosswalks | SY1995-96 - SY2022-23 |
+
+*** 1. General note on hierachy of data format preference: 1) some type of electronic data structure that is easily transformed into a table - csv, txt, etc. 2) pdfs/images.
 
 **Notes on CPS data:**
 1. unit id (CPS): A 4 digit numeric id for each school, central office department, area office, or other special operating entity [(CPS FY 2010 budget, p. 324)](https://www.cps.edu/globalassets/cps-pages/about-cps/finance/budget/budget-2010/0910_budget.pdf). This **is not** a budget unit ID (re: in budgets, 6 digit alpha-numeric unique id beginning with "U") or a department/unit number (re: employee position files, a 5 digit numeric unique id -- the budget id sans the "U").
