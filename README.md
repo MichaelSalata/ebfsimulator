@@ -12,7 +12,7 @@
 
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- MG, what is the likelihood of scraping PDFs?
+- Things to think about in data/structing - years (we've talked about), also school versus distict (school level will be CPS EBF unlocked specific and district will be the state level EBF unlocked). This should (I think) exist in one place but it doesn't have to.
 ___________________________________________
 
 ### Miscellaneous things and stuff
