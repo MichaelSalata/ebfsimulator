@@ -60,8 +60,7 @@ desc = dfdict['enroll_all'].loc[:,'distid':'orgtype']
 #TODO: merge all calculation and descriptor columns into one frame
 #TODO: make a function to minimize repetition in like calculations?
 
-# FTE core teachers to students by grade - taking into account income
-#   copying formula from EBF excel sheet
+
 gradestrings = ['k_3', '4_8', '9_12']
 fte_coreteacher = {}
 
@@ -69,6 +68,8 @@ fte_coreteacher = {}
 temp = pd.DataFrame(dfdict['CIclasssizeCV'].iloc[1,:]).T
 dfdict['CIclasssizeCV'] = pd.concat([dfdict['CIclasssizeCV'], temp], ignore_index=True)
 
+# FTE core teachers to students by grade - taking into account income
+#   copying formula from EBF excel sheet
 for i,gsi in enumerate(gradestrings):
     fte_coreteacher[gsi] =  pd.DataFrame(np.floor(((dfdict['enroll_li'][f'enroll_{gsi}_li'] /
                                      dfdict['CIclasssizeCV'].iloc[i,1]) +
