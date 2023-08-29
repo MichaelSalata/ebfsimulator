@@ -149,7 +149,7 @@ class controlvar():
         #   Nurse
         self.Nuravgsalary_elem_pk_5 = cvdf['avgsalaryCV'].iloc[0,6]
         self.Nuravgsalary_mid_6_8 = cvdf['avgsalaryCV'].iloc[0,6]
-        self.Nuravgsalary_elem_hs_9_12 = cvdf['avgsalaryCV'].iloc[1,6]
+        self.Nuravgsalary_hs_9_12 = cvdf['avgsalaryCV'].iloc[1,6]
         
         #   Principal
         self.Prinavgsalary_elem_pk_5 = cvdf['avgsalaryCV'].iloc[0,7]
@@ -186,7 +186,7 @@ class coreInvestments():
             gradestr2 = ['elem_pk_5', 'mid_6_8', 'hs_9_12']
             for i,gsi2 in enumerate(gradestr2):
                 emptyDict[gsi2] = pd.DataFrame(np.floor((self.source['enroll_all'].loc[:,f'enroll_school_{gsi2}']
-                                                               / f'{self}.{CIinvestRolePrefix}_{gsi2}')*100)/100) # will e.g. self.f'{CIinvrole}_{gradestr2}' work?
+                                                                / f'{self}.{CIinvestRolePrefix}_{gsi2}')*100)/100) # will e.g. self.f'{CIinvrole}_{gradestr2}' work?
                 emptyDict[gsi2] = emptyDict[gsi2].rename(columns={f'enroll_school_{gsi2}' : f'{gsi2}'})
             return emptyDict # no longer empty, despite name
 
@@ -231,10 +231,10 @@ class coreInvestments():
         
         for i,gsi in enumerate(gradestrings):
             fte_coreteacher[gsi] =  pd.DataFrame(np.floor(((self.source['enroll_li'][f'enroll_{gsi}_li'] /
-                                             LIcv[i]) +
+                                              LIcv[i]) +
                                             (self.source['enroll_li'].loc[:,f'enroll_{gsi}_noli'] /
-                                             nonLIcv))*100)/100,
-                                               columns = [f'{gsi}'])
+                                              nonLIcv))*100)/100,
+                                                columns = [f'{gsi}'])
 
         # Core teacher cost
         coreteacher_cost = pd.DataFrame(np.floor(((fte_coreteacher['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary_elem_pk_5)
@@ -252,8 +252,8 @@ class coreInvestments():
         # = fte_coreteacher['grade']*avgsalaryCV[0 or 1]*CIinvestmentsCV[0, 1, or 2]
         # Specialist teacher cost
         spec_teach_cost = pd.DataFrame(np.floor(((fte_coreteacher['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary_elem_pk_5 * self.cv.SPinvestments_elem_pk_5)
-                                                 + (fte_coreteacher['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary_mid_6_8 * self.cv.SPinvestments_mid_6_8)
-                                                 + (fte_coreteacher['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary_hs_9_12 * self.cv.SPinvestments_hs_9_12))
+                                                  + (fte_coreteacher['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary_mid_6_8 * self.cv.SPinvestments_mid_6_8)
+                                                  + (fte_coreteacher['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary_hs_9_12 * self.cv.SPinvestments_hs_9_12))
                                                 * 100) / 100, columns = ['SpecTeachCost'])
         
         # FTE Instructional Facilitator
@@ -271,7 +271,7 @@ class coreInvestments():
         tutor_cost = fteStaffCost(fte_tutor, 'CTavgsalary' 'TutorCost')
 
         #TODO: remember to come back to the FTE for core investment
-        #   special population teacher positions
+        #   special population teacher positions -> requires additional investments calc
 
         # FTE Guidance Counselor
         fte_guide = {}
@@ -301,19 +301,19 @@ class coreInvestments():
 
         # FTE Principal
         fte_principal = {}
-        fte_principal = fteStaffCalc(fte_principal, 9)
-        principal_cost = fteStaffCost(fte_principal, 'avgsalaryCV', 7, 'PrincipalCost')
+        fte_principal = fteStaffCalc(fte_principal, 'Prininvestments')
+        principal_cost = fteStaffCost(fte_principal, 'Prinavgsalary', 'PrincipalCost')
 
         # FTE Assistant Principal
         fte_asprincipal = {}
-        fte_asprincipal = fteStaffCalc(fte_asprincipal, 10)
-        asprincipal_cost = fteStaffCost(fte_asprincipal, 'avgsalaryCV', 8,
+        fte_asprincipal = fteStaffCalc(fte_asprincipal, 'APinvestments')
+        asprincipal_cost = fteStaffCost(fte_asprincipal, 'APavgsalary',
                                         'AssistantPrincipalCost')
 
         # FTE School Site Staff
         fte_schsite = {}
-        fte_schsite = fteStaffCalc(fte_schsite, 11)
-        schsite_cost = fteStaffCost(fte_schsite, 'assumedsalaryCV', 1,
+        fte_schsite = fteStaffCalc(fte_schsite, 'SSSinvestments')
+        schsite_cost = fteStaffCost(fte_schsite, 'SSSassumedsalary', 1,
                                     'SchoolSiteStaffCost')
 
         # FTE for Core Investment "Teacher" Positions
