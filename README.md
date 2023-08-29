@@ -9,7 +9,7 @@
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
 - Set up CPS data meeting
-- 
+- Target dates for CPS EBF unlocked (school-level) & Illinois EBF unlocked (district-level).
 ___________________________________________
 
 ### Miscellaneous things and stuff
