@@ -10,6 +10,7 @@
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
 - Set up CPS data meeting
 - Target dates for CPS EBF unlocked (school-level) & Illinois EBF unlocked (district-level).
+- Chris to do: prior to DSI start date create a process for downloading and documenting data, figure out Micaelan's preferred process/workspace for coding purposes.
 ___________________________________________
 
 ### Miscellaneous things and stuff
