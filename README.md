@@ -2,17 +2,15 @@
 
 # Micaelan/Chris check-in meetings
 
-### Any important notes from check-ins
-- Save calculation files as 02a,b,c,etc
-- MG finished racial surveys
-- il_fy22_roe_li_data_raw has the ROE RCDT crosswalk
-- What is more efficient data structure long (panel data, columns) or wide? We are leaning towards wide. **Note for Jose: we can always transform it to wide for exports**
-- Kevin tips - long data, use numpy 
+### Notes to keep in mind/outstanding questions
+- il_fy22_roe_li_data_raw has the ROE RCDT crosswalk (I believe ROEs are aggregates of districts)
+- Figure out data structure for inputs
 ------------------------------------------
-
 ### Running list of things to discuss 
 ### <sup> (_we can delete if/when the list begins to extend until infinity_) <sup>
-- Things to think about in data/structing - years (we've talked about), also school versus distict (school level will be CPS EBF unlocked specific and district will be the state level EBF unlocked). This should (I think) exist in one place but it doesn't have to.
+- Set up CPS data meeting
+- Target dates for CPS EBF unlocked (school-level) & Illinois EBF unlocked (district-level).
+- Chris to do: prior to DSI start date create a process for downloading and documenting data, figure out Micaelan's preferred process/workspace for coding purposes.
 ___________________________________________
 
 ### Miscellaneous things and stuff
