@@ -174,7 +174,7 @@ def run(playwright: Playwright) -> None:
                                                  'sfyfund' : sfyfund,
                                                  'totfund' : totfund})
 
-                        df_table['year'] = 2022
+                        df_table['year'] = int(year)
                         df_table['distnum'] = pre[:11]
                         print(pre[:11])
                         rcdts,name = pre.split(' ',1)
