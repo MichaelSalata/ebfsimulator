@@ -1,0 +1,397 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Aug 15 13:58:20 2023
+
+@author: Micaelan Valesky
+"""
+
+import pandas as pd
+import numpy as np
+import os
+
+path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\ILFY23"
+files = os.listdir(path)
+
+cvdfdict = {}
+for file in files:
+    #read in cv files
+    if "controlvariable" in file:
+        df = pd.read_csv(f"{path}\{file}")
+        #trim file title
+        keyname = file.removesuffix('_controlvariable.csv')
+        keyname = f"{keyname}CV"
+        #slap that in a df dict
+        cvdfdict[keyname] = df
+        
+sourcedf = {}
+for file in files:
+    #read in file
+    if ("il" in file) | ("clean" in file):
+        df = pd.read_csv(f"{path}\{file}")
+        #trim '.csv' from file title
+        keyname = file.removesuffix('.csv')
+        #trim file names for ease of use
+        if "il" in keyname:
+            keyname = keyname.removeprefix('il_fy23_')
+            df = df.sort_values(by='distid', ignore_index=True)
+        if "clean" in keyname:
+            keyname = keyname.removesuffix('_clean')
+            df = df.sort_values(by='distid', ignore_index=True)
+    
+        sourcedf[keyname] = df
+
+class controlvar():
+    
+
+    def __init__(self, cvdf):
+        # class size variables #############################
+        self.classsizek_3_li = cvdf['CIclasssizeCV'].iloc[0,1]
+        self.classsizek_3_noli = cvdf['CIclasssizeCV'].iloc[0,2]
+        self.classsize4_8_li = cvdf['CIclasssizeCV'].iloc[1,1]
+        self.classsize4_8_noli = cvdf['CIclasssizeCV'].iloc[1,2]
+        self.classsize9_12_li = cvdf['CIclasssizeCV'].iloc[1,1]
+        self.classsize9_12_noli = cvdf['CIclasssizeCV'].iloc[1,2]
+        
+        # prototypical school variables ####################
+        self.protoschpk_5 = cvdf['protoschoolCV'].iloc[0,1]
+        self.protosch6_8 = cvdf['protoschoolCV'].iloc[1,1]
+        self.protosch9_12 = cvdf['protoschoolCV'].iloc[2,1]   
+        
+        # CI investments variables #########################
+        #   Instructional Facilitator
+        self.IFinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,2],
+                              'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,2],
+                              'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,2]}
+        
+        #   Specialists percent of core teachers
+        self.SPinvestments = {"elem_pk_5" : cvdf['CIinvestmentsCV'].iloc[0,1],
+                              'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,1,],
+                              'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,1]}
+        
+        #   Core Intervention Teacher
+        self.CITinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,3],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,3],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,3]}
+        
+        #   Guidance Counselor
+        self.GCinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,4],
+                              'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,4],
+                              'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,4]}
+        # self.GCinvestments_elem_pk_5 = cvdf['CIinvestmentsCV'].iloc[0,4]
+        # self.GCinvestments_mid_6_8 = cvdf['CIinvestmentsCV'].iloc[1,4]
+        # self.GCinvestments_hs_9_12 = cvdf['CIinvestmentsCV'].iloc[2,4]
+        
+        #   Nurse
+        self.Nurinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,5],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,5],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,5]}
+        
+        #   Supervisory Aide
+        self.SuAinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,6],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,6],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,6]}
+        
+        #   Librarian
+        self.Libinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,7],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,7],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,7]}
+        
+        #   Librarian Aide
+        self.LibAinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,8],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,8],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,8]}
+        
+        #   Principal
+        self.Prininvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,9],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,9],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,9]}
+        
+        #   Assistant Principal
+        self.APinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,10],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,10],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,10]}
+        
+        #   School Site Staff
+        self.SSSinvestments = {'elem_pk_5' : cvdf['CIinvestmentsCV'].iloc[0,11],
+                               'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,11],
+                               'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,11]}
+        
+        # average salary variables #########################
+        # for ease of calling later, there is some redundancy here
+        #   avg salary is binned as k-8, 9-12, though calcs are based on
+        #   either pk-5, 6-8, 9-12. Redundancy in attributes here is
+        #   easier for looping later, and comp time for this is miniscule
+        #   TODO: REMEMBER THIS NOTE WHEN MAKING SLIDERS/FILTERS
+        #   EVEN IF PK IS IN VARIABLE NAME, IS NOT INCLUDED IN SALARY AVG
+        
+        #   Core Teacher
+        self.CTavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,1],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,1],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,1]}
+        
+        #   Guidance Counselor
+        self.GCavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,2],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,2],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,2]}
+        
+        #   Social Worker
+        self.SWavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,3],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,3],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,3]}
+        
+        #   School Psychologist
+        self.Psychavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,4],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,4],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,4]}
+        
+        #   Librarian / Media Specialist
+        self.LibMedavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,5],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,5],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,5]}
+        
+        #   Nurse
+        self.Nuravgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,6],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,6],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,6]}
+        
+        #   Principal
+        self.Prinavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,7],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,7],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,7]}
+        
+        #   Assistant Principal
+        self.APavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,8],
+                            'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,8],
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,8]}
+        
+        #   School Site Staff
+        self.SSSassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,1],
+                            'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,1],
+                            'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,1]}
+        
+        #   Non-Instructional Assistant and Instructional Assistant
+        self.IAassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,2],
+                            'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,2],
+                            'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,2]}
+
+# maybe I should make each control var type a subclass, inheriting cvdf['table'],
+#   and just setting the iloc?
+
+class coreInvestments():
+    
+    def __init__(self, cvobject, sourceData):
+        self.cv = cvobject
+        self.source = sourceData
+        self.CTfte = 99
+        self.CTcost = 99
+        self.SPedfte = 00
+        self.SPedcost = 99
+        self.IFfte = 99
+        self.IFcost = 99
+        self.TUTfte = 99
+        self.TUTcost = 99
+        self.Nurfte = 99
+        self.Nurcost = 99
+        self.GCfte = 99
+        self.GCcost = 99
+        self.SuAfte = 99
+        self.SuAcost = 99
+        self.Libfte = 99
+        self.Libcost = 99
+        self.LibAfte = 99
+        self.LibAcost = 99
+        self.Prinfte = 99
+        self.Princost = 99
+        self.APfte = 99
+        self.APcost = 99
+        self.SSSfte = 99
+        self.SSScost = 99
+        # will need to add attributes for FTE CI "teacher" positions,
+        # FTE special population "teacher" positions, FTE for instructional assistant positions,
+        # Substitute Teacher cost, Total Cost, and Total Salary Cost
+        #   all of these are dependent upon Additional Investments
+    
+    def test(self, CIinvestPrefix):
+        print(dir(self.cv))
+        blah = [i for i in dir(self.cv) if i.startswith(f'{CIinvestPrefix}')]
+        print(blah)
+        
+    def run(self):
+        
+        def fteStaffCalc(emptyDict, selfInvestPrefix):
+            gradestr2 = ['elem_pk_5', 'mid_6_8', 'hs_9_12']
+            
+            for i,gsi2 in enumerate(gradestr2):
+                emptyDict[gsi2] = pd.DataFrame(np.floor((self.source['enroll_all'].loc[:,f'enroll_school_{gsi2}'] / selfInvestPrefix[f'{gsi2}'])*100)/100)
+                emptyDict[gsi2] = emptyDict[gsi2].rename(columns={f'enroll_school_{gsi2}' : f'{gsi2}'})
+            return emptyDict # no longer empty, despite name
+
+        def fteStaffCost(fteDict, selfSalaryPrefix, outputColName):
+            """
+            
+
+            Parameters
+            ----------
+            fteDict : dict
+                DESCRIPTION.
+            CVSalType : attribute
+                Either 'self.[position prefix]avgsalary' or 'self.[position prefix]assumedsalary'.
+                E.g. -> 'CTavgsalary' or 'schSiteStaffassumedsalary'
+            outputColName : str
+                Name of the output column. E.g. -> 'LibrarianCost'.
+
+            Returns
+            -------
+            cost : pd dataframe
+                Single column dataframe of position's cost across schools.
+
+            """
+            
+            cost = pd.DataFrame(np.floor(((fteDict['elem_pk_5'].iloc[:,0] * selfSalaryPrefix['elem_pk_5'])# dfdict[CVdfname].iloc[0,CVColidx])
+                                  + (fteDict['mid_6_8'].iloc[:,0] * selfSalaryPrefix['mid_6_8'])
+                                  + (fteDict['hs_9_12'].iloc[:,0] * selfSalaryPrefix['hs_9_12']))*100)/100,
+                                              columns = [outputColName])
+            return cost
+        
+        
+        
+        gradestrings = ['k_3', '4_8', '9_12']
+        fte_coreteacher = {}
+        
+        # WHAT DOES THIS CALCULATION DO?
+        #   -> floor((LI ase from enroll-li[li] of respective grade window DIVIDED BY
+        #       class size of that li grade window) PLUS (non-LI ase from
+        #       enroll-li[noli] of grade window DIVIDED by class size of grade window)
+        #       MULTIPLIED BY 100) DIVIDED BY 100
+        LIcv = [self.cv.classsizek_3_li, self.cv.classsize4_8_li, self.cv.classsize9_12_li]
+        nonLIcv = [self.cv.classsizek_3_noli, self.cv.classsize4_8_noli, self.cv.classsize9_12_noli]
+        
+        for i,gsi in enumerate(gradestrings):
+            fte_coreteacher[gsi] =  pd.DataFrame(np.floor(((self.source['enroll_li'][f'enroll_{gsi}_li'] / LIcv[i]) +
+                                            (self.source['enroll_li'].loc[:,f'enroll_{gsi}_noli'] / nonLIcv[i]))*100)/100,
+                                                columns = [f'{gsi}'])
+
+        self.CTfte = fte_coreteacher
+        # Core teacher cost
+        self.CTcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'])
+                                            + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary['mid_6_8'])
+                                            + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary['hs_9_12']))
+                                            * 100) / 100, columns = ['coreteacher'])
+
+
+        # Specialist teacher FTE
+        self.SPedfte = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.SPinvestments['elem_pk_5'])
+                                                + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.SPinvestments['mid_6_8'])
+                                                + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.SPinvestments['hs_9_12']))
+                                                * 100) / 100, columns = ['fte_spec_teach'])
+
+        # = fte_coreteacher['grade']*avgsalaryCV[0 or 1]*CIinvestmentsCV[0, 1, or 2]
+        # Specialist teacher cost
+        self.SPedcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'] * self.cv.SPinvestments['elem_pk_5'])
+                                                  + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary['mid_6_8'] * self.cv.SPinvestments['mid_6_8'])
+                                                  + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary['hs_9_12'] * self.cv.SPinvestments['hs_9_12']))
+                                                * 100) / 100, columns = ['SpecTeachCost'])
+        
+        # FTE Instructional Facilitator
+        # making a function for this section, as the same math is repeated
+        fte_instruc_facil = {}
+        self.IFfte = fteStaffCalc(fte_instruc_facil, self.cv.IFinvestments)
+
+        #TODO: fix rounding settings for pandas
+
+        self.IFcost = fteStaffCost(self.IFfte, self.cv.CTavgsalary,
+                                   'InstructFacilCost')
+          
+        # FTE Core Intervention Teacher (tutor)
+        fte_tutor = {}
+        self.TUTfte = fteStaffCalc(fte_tutor, self.cv.CITinvestments)
+        self.TUTcost = fteStaffCost(self.TUTfte, self.cv.CTavgsalary, 'TutorCost')
+
+        #TODO: remember to come back to the FTE for core investment
+        #   special population teacher positions -> requires additional investments calc
+
+        # FTE Guidance Counselor
+        fte_guide = {}
+        self.GCfte = fteStaffCalc(fte_guide, self.cv.GCinvestments)
+        self.GCcost = fteStaffCost(self.GCfte, self.cv.GCavgsalary, "GuidanceCounselorCost")
+
+        # FTE Nurse
+        fte_nurse = {}
+        self.Nurfte = fteStaffCalc(fte_nurse, self.cv.Nurinvestments)
+        self.Nurcost = fteStaffCost(self.Nurfte, self.cv.Nuravgsalary, 'NurseCost')
+
+        # FTE Supervisory Aide
+        fte_super_aide = {}
+        self.SuAfte = fteStaffCalc(fte_super_aide, self.cv.SuAinvestments)
+        self.SuAcost = fteStaffCost(self.SuAfte, self.cv.IAassumedsalary, "SupervisoryAideCost")
+
+        # FTE Librarian
+        fte_librarian = {}
+        self.Libfte = fteStaffCalc(fte_librarian, self.cv.Libinvestments)
+        self.Libcost = fteStaffCost(self.Libfte, self.cv.LibMedavgsalary, 'LibrarianCost')
+
+        # FTE Librarian Aide / Media Tech
+        fte_libaid_medtec = {}
+        self.LibAfte = fteStaffCalc(fte_libaid_medtec, self.cv.LibAinvestments)
+        self.LibAcost = fteStaffCost(self.LibAfte, self.cv.IAassumedsalary,
+                                          'LibrarianAide_MediaTechCost')
+
+        # FTE Principal
+        fte_principal = {}
+        self.Prinfte = fteStaffCalc(fte_principal, self.cv.Prininvestments)
+        self.Princost = fteStaffCost(self.Prinfte, self.cv.Prinavgsalary, 'PrincipalCost')
+
+        # FTE Assistant Principal
+        fte_asprincipal = {}
+        self.APfte = fteStaffCalc(fte_asprincipal, self.cv.APinvestments)
+        self.APcost = fteStaffCost(self.APfte, self.cv.APavgsalary,
+                                        'AssistantPrincipalCost')
+
+        # FTE School Site Staff
+        fte_schsite = {}
+        self.SSSfte = fteStaffCalc(fte_schsite, self.cv.SSSinvestments)
+        self.SSScost = fteStaffCost(self.SSSfte, self.cv.SSSassumedsalary,
+                                    'SchoolSiteStaffCost')
+
+        # FTE for Core Investment "Teacher" Positions
+        fte_CIteachpos = (self.CTfte['k_3'].iloc[:,0] + self.CTfte['4_8'].iloc[:,0] +
+                          self.CTfte['9_12'].iloc[:,0] + self.Nurfte['elem_pk_5'].iloc[:,0] +
+                          self.Nurfte['hs_9_12'].iloc[:,0] + self.Nurfte['mid_6_8'].iloc[:,0] +
+                          self.TUTfte['elem_pk_5'].iloc[:,0] + self.TUTfte['hs_9_12'].iloc[:,0] +
+                          self.TUTfte['mid_6_8'].iloc[:,0] + self.IFfte['elem_pk_5'].iloc[:,0] +
+                          self.IFfte['hs_9_12'].iloc[:,0] +
+                          self.IFfte['mid_6_8'].iloc[:,0])
+
+        # total cost - INCOMPLETE WITHOUT "TEACHER" POSITIONS
+        total = [self.APcost.iloc[:,0], self.GCcost.iloc[:,0],
+                self.IFcost.iloc[:,0], self.LibAcost.iloc[:,0],
+                self.Libcost.iloc[:,0], self.Nurcost.iloc[:,0],
+                self.Princost.iloc[:,0],
+                self.SSScost.iloc[:,0], self.SPedcost.iloc[:,0],
+                self.SuAcost.iloc[:,0], self.TUTcost.iloc[:,0],
+                self.CTcost.iloc[:,0]]
+
+
+basecv = controlvar(cvdfdict)
+baseCI = coreInvestments(basecv, sourcedf)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
