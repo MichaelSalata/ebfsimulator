@@ -11,6 +11,7 @@
 - Set up CPS data meeting
 - Target dates for CPS EBF unlocked (school-level) & Illinois EBF unlocked (district-level).
 - Chris to do: prior to DSI start date create a process for downloading and documenting data, figure out Micaelan's preferred process/workspace for coding purposes.
+- MVG: determine file structure for data (maybe get rid of "EBFbasecalculationoutput" and "EBFCalculations" folders from the CleanData folder, as these have nothing in them
 ___________________________________________
 
 ### Miscellaneous things and stuff
