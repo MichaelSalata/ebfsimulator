@@ -16,47 +16,15 @@ import plotly.express as px
 import dash_bootstrap_components as dbc
 import OOPmodel as model
 
-# import numpy as np
-# import os
-
-# path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\ILFY23"
-# files = os.listdir(path)
-
-# cvdfdict = {}
-# for file in files:
-#     #read in cv files
-#     if "controlvariable" in file:
-#         df = pd.read_csv(f"{path}\{file}")
-#         #trim file title
-#         keyname = file.removesuffix('_controlvariable.csv')
-#         keyname = f"{keyname}CV"
-#         #slap that in a df dict
-#         cvdfdict[keyname] = df
-        
-# sourcedf = {}
-# for file in files:
-#     #read in file
-#     if ("il" in file) | ("clean" in file):
-#         df = pd.read_csv(f"{path}\{file}")
-#         #trim '.csv' from file title
-#         keyname = file.removesuffix('.csv')
-#         #trim file names for ease of use
-#         if "il" in keyname:
-#             keyname = keyname.removeprefix('il_fy23_')
-#             df = df.sort_values(by='distid', ignore_index=True)
-#         if "clean" in keyname:
-#             keyname = keyname.removesuffix('_clean')
-#             df = df.sort_values(by='distid', ignore_index=True)
-    
-#         sourcedf[keyname] = df
-
-
 #### Stylesheet ########################################################
 #dbc_css = "https://cdn.jsdelivr.net/gh/AnnMarieW/dash-bootstrap-templates/dbc.min.css"
 
 #### App Instance #####################################################
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
 
+#### Mutable models (EBF calculations) #################################
+controlVar = model.controlvar(model.cvdfdict)
+coreInvest = model.coreInvestments(controlVar, model.sourcedf)
 
 #### Navbar ############################################################
 # Input
@@ -95,21 +63,97 @@ def about_popover(n, is_open, active):
 
 
 #### Body ##############################################################
-# Input
-inputs = dbc.FormGroup([
-    dcc.Input(id="proto-sch", placeholder="Number of 9-12 Grade Students per School",
-              type="number", value=model.basecv.protosch9_12)])
+# Inputs
+classSizeInput = html.Div(
+    [
+     dbc.Label("Number of Students Per Low-Income Class"), #what on earth does this even mean? should know rationale
+     dcc.Input(id="k3-li-classSize", placeholder="Number of Students",
+               type="number", value=controlVar.classsizek_3_li),
+     html.Br(),
+     dbc.FormText("Grades K-3, Low-income"),
+     dbc.FormFeedback("Please enter a whole number.", type="invalid"),
+     
+     html.Br(),html.Br(),
+     
+     dcc.Input(id="412-li-classSize", placeholder="Number of Students",
+               type="number", value=controlVar.classsize4_8_li),
+     html.Br(),
+     dbc.FormText("Grades 4-12, Low-income"),
+     dbc.FormFeedback("Please enter a whole number.", type="invalid"),
+     
+     html.Br(),html.Br(),
+     ## run button
+     dbc.Button("run", id="run", color="primary")
+     
+     ]
+    )
+
+graphPane = html.Div([
+    html.H4('This is where a graph goes'),
+    dcc.Graph(id='graph')
+    ])
+
+# Graph output
+@app.callback(
+        Output(component_id='graph', component_property='figure'),
+        Input(component_id='run', component_property='n_clicks'),
+        State(component_id='k3-li-classSize', component_property='value'),
+        State(component_id='412-li-classSize', component_property='value')
+    )
+def results(n_clicks, li_k3_classsize, li_412_classsize):
+    # save input as new control variable value
+    controlVar.classsizek_3_li = li_k3_classsize
+    controlVar.classsize4_8_li = li_412_classsize
+    
+    # maintain low income to non low income ratio?
+    # note that the model will save 4-8 as 9-12 class size as well, 
+    #   as these are the same in the EBF doc
+    nonlik3 = round((controlVar.classsizek_3_li*100)/75)
+    nonli412 = round((controlVar.classsize4_8_li*100)/80)
+    
+    controlVar.classsizek_3_noli = nonlik3
+    controlVar.classsize4_8_noli = nonli412
+    
+    # run core investments calc
+    coreInvest = model.coreInvestments(controlVar, model.sourcedf)
+    
+    # for testing purposes, just grab the first ten schools
+    sampledata = coreInvest.CTcost.iloc[0:10,:]
+    fig = px.histogram(sampledata, x='distname', y='coreteacher')
+    fig.update_layout(yaxis_title='Total Core Teacher Cost',
+                      xaxis_title='District',
+                      transition_duration=500)
+    
+    return fig
+    
+    
+
+# Body Layout Object
+body = dbc.Row([
+    ## User adjustment inputs
+    dbc.Col(md=3, children=[
+        classSizeInput,
+        html.Br(), html.Br(), html.Br(),
+        ]),
+    # Graphing pane
+    dbc.Col(children=[
+        graphPane,
+        html.Br(), html.Br(), html.Br()])
+    ])
 
 #### App Layout ########################################################
 app.layout = dbc.Container(fluid=True, children=[
     html.H1("EBF Simulator", id="nav-pills"),
     navbar,
     html.Br(),html.Br(),html.Br(),
+    body
     ])
 
-app.run(host='127.0.0.1', port='7080', proxy=None, debug=False)
+app.run(host='127.0.0.1', port='7080', proxy=None, debug=True)
 # if __name__ == '__main__':
 #     app.run_server(host="0.0.0.0", port="8050")
+
+
 
 
 
