@@ -9,6 +9,9 @@ Created on Tue Sep  5 14:53:17 2023
 #   this, as python will need to be in your PATH; MVG uses git bash to run)
 # then navigate to local host IP (127.0.0.1:8050) in your browser
 
+# be able to graph differences based on different assumptions (base vs. edited)
+# adequacy target
+
 import dash
 from dash import Dash, html, dash_table, dcc, callback, Output, Input, State
 import pandas as pd
@@ -22,9 +25,9 @@ import OOPmodel as model
 #### App Instance #####################################################
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
 
-#### Mutable models (EBF calculations) #################################
-controlVar = model.controlvar(model.cvdfdict)
-coreInvest = model.coreInvestments(controlVar, model.sourcedf)
+#### Mutable 2023 models (EBF calculations) #################################
+controlVar = model.controlvar(model.cvdfdict_all['FY2023_CV'])
+coreInvest = model.coreInvestments(controlVar, model.sourcedf_all['FY2023_source'])
 
 #### Navbar ############################################################
 # Input

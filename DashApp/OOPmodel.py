@@ -8,37 +8,75 @@ Created on Tue Aug 15 13:58:20 2023
 import pandas as pd
 import numpy as np
 import os
+import re
 
-path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\ILFY23"
-files = os.listdir(path)
+#THIS IS UPDATING AS OF 9/25, CODE WILL NOT RUN RIGHT NOW
+path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\DistrictLevel"
+folders = os.listdir(path)
 
-cvdfdict = {}
-for file in files:
+#TODO: combine the codes that create the cvdfdict and sourcedf into one
+#   getData function, then add logic to differentiate sets into separate years
+#   Then, controlvar and coreInvestments should still work as-is. Should spot-
+#   check to make sure all self.loc[] attributes have the same locs across
+#   years.
+# Will need to bake in a way to filter by year in dashMain callbacks?
+# maybe slap all source data and cvdfdicts in respective dictionaries,
+# separated by year? Then use dict[year] where needed in class initiations
+# can concat vertically when looking at multi-year data in dashMain
+
+# jk, I'm going to include a year variable and separate by year in a dict.
+# slap years on at the end with the descriptive info?
+
+
+# MAKE DATA DICTIONARIES
+cvdfdict_all = {}
+
+for folder in folders:
+    tempdict = {}
+    files = os.listdir(f'{path}\{folder}')
+    year = folder[4:6]
+    rootkey = f'FY20{year}_CV'
+    for file in files:
     #read in cv files
-    if "controlvariable" in file:
-        df = pd.read_csv(f"{path}\{file}")
-        #trim file title
-        keyname = file.removesuffix('_controlvariable.csv')
-        keyname = f"{keyname}CV"
-        #slap that in a df dict
-        cvdfdict[keyname] = df
+        if "controlvariable" in file:
+            df = pd.read_csv(f"{path}\{folder}\{file}")
+            #trim file title
+            keyname = file.removesuffix('_controlvariable.csv')
+            keyname = keyname.removeprefix(f'FY20{year}_')
+            keyname = f"{keyname}CV"
+            #slap that in a dict, then put that dict in a dict
+            
+            tempdict[keyname] = df
+            
+        cvdfdict_all[rootkey] = tempdict
         
-sourcedf = {}
-for file in files:
-    #read in file
-    if ("il" in file) | ("clean" in file):
-        df = pd.read_csv(f"{path}\{file}")
-        #trim '.csv' from file title
-        keyname = file.removesuffix('.csv')
-        #trim file names for ease of use
-        if "il" in keyname:
-            keyname = keyname.removeprefix('il_fy23_')
+sourcedf_all = {}
+
+for folder in folders:
+    tempdict = {}
+    files = os.listdir(f'{path}\{folder}')
+    year = folder[4:6]
+    #make dictionary key based on that year
+    rootkey = f'FY20{year}_source'
+   
+    for file in files:
+        #read in only source data files
+        if "clean" in file:
+            df = pd.read_csv(f"{path}\{folder}\{file}")
+            #trim file title
+            keyname = file.removesuffix('_clean.csv')
+            keyname = keyname.removeprefix(f'FY20{year}_')
+            if "il_" in keyname:
+                keyname = keyname.removeprefix(f"il_fy{year}_")
+            #sort by ID
             df = df.sort_values(by='distid', ignore_index=True)
-        if "clean" in keyname:
-            keyname = keyname.removesuffix('_clean')
-            df = df.sort_values(by='distid', ignore_index=True)
-    
-        sourcedf[keyname] = df
+            #make dict for big dictionary
+            
+            tempdict[keyname] = df
+            
+            #slap that dict in a dict
+            
+        sourcedf_all[rootkey] = tempdict
 
 class controlvar():
     
@@ -49,8 +87,8 @@ class controlvar():
         self.classsizek_3_noli = cvdf['CIclasssizeCV'].iloc[0,2]
         self.classsize4_8_li = cvdf['CIclasssizeCV'].iloc[1,1]
         self.classsize4_8_noli = cvdf['CIclasssizeCV'].iloc[1,2]
-        self.classsize9_12_li = cvdf['CIclasssizeCV'].iloc[1,1]
-        self.classsize9_12_noli = cvdf['CIclasssizeCV'].iloc[1,2]
+        self.classsize9_12_li = self.classsize4_8_li
+        self.classsize9_12_noli = self.classsize4_8_noli
         
         # prototypical school variables ####################
         self.protoschpk_5 = cvdf['protoschoolCV'].iloc[0,1]
@@ -210,13 +248,6 @@ class coreInvestments():
         # FTE special population "teacher" positions, FTE for instructional assistant positions,
         # Substitute Teacher cost, Total Cost, and Total Salary Cost
         #   all of these are dependent upon Additional Investments
-    
-    def test(self, CIinvestPrefix):
-        print(dir(self.cv))
-        blah = [i for i in dir(self.cv) if i.startswith(f'{CIinvestPrefix}')]
-        print(blah)
-        
-    def run(self):
         
         def fteStaffCalc(emptyDict, selfInvestPrefix):
             gradestr2 = ['elem_pk_5', 'mid_6_8', 'hs_9_12']
@@ -259,7 +290,7 @@ class coreInvestments():
         fte_coreteacher = {}
         
         # WHAT DOES THIS CALCULATION DO?
-        #   -> floor((LI ase from enroll-li[li] of respective grade window DIVIDED BY
+        #   -> floor((LI calculated total from enroll-li[li] of respective grade window DIVIDED BY
         #       class size of that li grade window) PLUS (non-LI ase from
         #       enroll-li[noli] of grade window DIVIDED by class size of grade window)
         #       MULTIPLIED BY 100) DIVIDED BY 100
@@ -370,10 +401,218 @@ class coreInvestments():
                 self.SSScost.iloc[:,0], self.SPedcost.iloc[:,0],
                 self.SuAcost.iloc[:,0], self.TUTcost.iloc[:,0],
                 self.CTcost.iloc[:,0]]
+        
+        #merge dist id and dist name to attributes
+        attributes = vars(self)
+        #TODO: add years to distDescriptors based on dict key for set
+        #   undergoing calculation
+        distDescriptors = self.source['enroll_all'].iloc[:,0:2]
+        for key in attributes.keys():
+            if key in ('cv','source'):
+                continue
+            if type(attributes[key]) is dict:
+                for i in attributes[key].keys():
+                    attributes[key][i] = pd.merge(distDescriptors,
+                                                  attributes[key][i],
+                                                  left_index=True,
+                                                  right_index=True)
+            elif key != 'cv' and key != 'source':
+                attributes[key] = pd.merge(distDescriptors,
+                                           attributes[key],
+                                            left_index=True,
+                                            right_index=True)
+            
+            
+        #return self
+    
+    def test(self, CIinvestPrefix):
+        print(dir(self.cv))
+        blah = [i for i in dir(self.cv) if i.startswith(f'{CIinvestPrefix}')]
+        print(blah)
+    
+    # def run(self):
+        
+    #     def fteStaffCalc(emptyDict, selfInvestPrefix):
+    #         gradestr2 = ['elem_pk_5', 'mid_6_8', 'hs_9_12']
+            
+    #         for i,gsi2 in enumerate(gradestr2):
+    #             emptyDict[gsi2] = pd.DataFrame(np.floor((self.source['enroll_all'].loc[:,f'enroll_school_{gsi2}'] / selfInvestPrefix[f'{gsi2}'])*100)/100)
+    #             emptyDict[gsi2] = emptyDict[gsi2].rename(columns={f'enroll_school_{gsi2}' : f'{gsi2}'})
+    #         return emptyDict # no longer empty, despite name
+
+    #     def fteStaffCost(fteDict, selfSalaryPrefix, outputColName):
+    #         """
+            
+
+    #         Parameters
+    #         ----------
+    #         fteDict : dict
+    #             DESCRIPTION.
+    #         CVSalType : attribute
+    #             Either 'self.[position prefix]avgsalary' or 'self.[position prefix]assumedsalary'.
+    #             E.g. -> 'CTavgsalary' or 'schSiteStaffassumedsalary'
+    #         outputColName : str
+    #             Name of the output column. E.g. -> 'LibrarianCost'.
+
+    #         Returns
+    #         -------
+    #         cost : pd dataframe
+    #             Single column dataframe of position's cost across schools.
+
+    #         """
+            
+    #         cost = pd.DataFrame(np.floor(((fteDict['elem_pk_5'].iloc[:,0] * selfSalaryPrefix['elem_pk_5'])# dfdict[CVdfname].iloc[0,CVColidx])
+    #                               + (fteDict['mid_6_8'].iloc[:,0] * selfSalaryPrefix['mid_6_8'])
+    #                               + (fteDict['hs_9_12'].iloc[:,0] * selfSalaryPrefix['hs_9_12']))*100)/100,
+    #                                           columns = [outputColName])
+    #         return cost
+        
+        
+        
+    #     gradestrings = ['k_3', '4_8', '9_12']
+    #     fte_coreteacher = {}
+        
+    #     # WHAT DOES THIS CALCULATION DO?
+    #     #   -> floor((LI ase from enroll-li[li] of respective grade window DIVIDED BY
+    #     #       class size of that li grade window) PLUS (non-LI ase from
+    #     #       enroll-li[noli] of grade window DIVIDED by class size of grade window)
+    #     #       MULTIPLIED BY 100) DIVIDED BY 100
+    #     LIcv = [self.cv.classsizek_3_li, self.cv.classsize4_8_li, self.cv.classsize9_12_li]
+    #     nonLIcv = [self.cv.classsizek_3_noli, self.cv.classsize4_8_noli, self.cv.classsize9_12_noli]
+        
+    #     for i,gsi in enumerate(gradestrings):
+    #         fte_coreteacher[gsi] =  pd.DataFrame(np.floor(((self.source['enroll_li'][f'enroll_{gsi}_li'] / LIcv[i]) +
+    #                                         (self.source['enroll_li'].loc[:,f'enroll_{gsi}_noli'] / nonLIcv[i]))*100)/100,
+    #                                             columns = [f'{gsi}'])
+
+    #     self.CTfte = fte_coreteacher
+    #     # Core teacher cost
+    #     self.CTcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'])
+    #                                         + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary['mid_6_8'])
+    #                                         + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary['hs_9_12']))
+    #                                         * 100) / 100, columns = ['coreteacher'])
 
 
-basecv = controlvar(cvdfdict)
-baseCI = coreInvestments(basecv, sourcedf)
+    #     # Specialist teacher FTE
+    #     self.SPedfte = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.SPinvestments['elem_pk_5'])
+    #                                             + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.SPinvestments['mid_6_8'])
+    #                                             + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.SPinvestments['hs_9_12']))
+    #                                             * 100) / 100, columns = ['fte_spec_teach'])
+
+    #     # = fte_coreteacher['grade']*avgsalaryCV[0 or 1]*CIinvestmentsCV[0, 1, or 2]
+    #     # Specialist teacher cost
+    #     self.SPedcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'] * self.cv.SPinvestments['elem_pk_5'])
+    #                                               + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary['mid_6_8'] * self.cv.SPinvestments['mid_6_8'])
+    #                                               + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary['hs_9_12'] * self.cv.SPinvestments['hs_9_12']))
+    #                                             * 100) / 100, columns = ['SpecTeachCost'])
+        
+    #     # FTE Instructional Facilitator
+    #     # making a function for this section, as the same math is repeated
+    #     fte_instruc_facil = {}
+    #     self.IFfte = fteStaffCalc(fte_instruc_facil, self.cv.IFinvestments)
+
+    #     #TODO: fix rounding settings for pandas
+
+    #     self.IFcost = fteStaffCost(self.IFfte, self.cv.CTavgsalary,
+    #                                'InstructFacilCost')
+          
+    #     # FTE Core Intervention Teacher (tutor)
+    #     fte_tutor = {}
+    #     self.TUTfte = fteStaffCalc(fte_tutor, self.cv.CITinvestments)
+    #     self.TUTcost = fteStaffCost(self.TUTfte, self.cv.CTavgsalary, 'TutorCost')
+
+    #     #TODO: remember to come back to the FTE for core investment
+    #     #   special population teacher positions -> requires additional investments calc
+
+    #     # FTE Guidance Counselor
+    #     fte_guide = {}
+    #     self.GCfte = fteStaffCalc(fte_guide, self.cv.GCinvestments)
+    #     self.GCcost = fteStaffCost(self.GCfte, self.cv.GCavgsalary, "GuidanceCounselorCost")
+
+    #     # FTE Nurse
+    #     fte_nurse = {}
+    #     self.Nurfte = fteStaffCalc(fte_nurse, self.cv.Nurinvestments)
+    #     self.Nurcost = fteStaffCost(self.Nurfte, self.cv.Nuravgsalary, 'NurseCost')
+
+    #     # FTE Supervisory Aide
+    #     fte_super_aide = {}
+    #     self.SuAfte = fteStaffCalc(fte_super_aide, self.cv.SuAinvestments)
+    #     self.SuAcost = fteStaffCost(self.SuAfte, self.cv.IAassumedsalary, "SupervisoryAideCost")
+
+    #     # FTE Librarian
+    #     fte_librarian = {}
+    #     self.Libfte = fteStaffCalc(fte_librarian, self.cv.Libinvestments)
+    #     self.Libcost = fteStaffCost(self.Libfte, self.cv.LibMedavgsalary, 'LibrarianCost')
+
+    #     # FTE Librarian Aide / Media Tech
+    #     fte_libaid_medtec = {}
+    #     self.LibAfte = fteStaffCalc(fte_libaid_medtec, self.cv.LibAinvestments)
+    #     self.LibAcost = fteStaffCost(self.LibAfte, self.cv.IAassumedsalary,
+    #                                       'LibrarianAide_MediaTechCost')
+
+    #     # FTE Principal
+    #     fte_principal = {}
+    #     self.Prinfte = fteStaffCalc(fte_principal, self.cv.Prininvestments)
+    #     self.Princost = fteStaffCost(self.Prinfte, self.cv.Prinavgsalary, 'PrincipalCost')
+
+    #     # FTE Assistant Principal
+    #     fte_asprincipal = {}
+    #     self.APfte = fteStaffCalc(fte_asprincipal, self.cv.APinvestments)
+    #     self.APcost = fteStaffCost(self.APfte, self.cv.APavgsalary,
+    #                                     'AssistantPrincipalCost')
+
+    #     # FTE School Site Staff
+    #     fte_schsite = {}
+    #     self.SSSfte = fteStaffCalc(fte_schsite, self.cv.SSSinvestments)
+    #     self.SSScost = fteStaffCost(self.SSSfte, self.cv.SSSassumedsalary,
+    #                                 'SchoolSiteStaffCost')
+
+    #     # FTE for Core Investment "Teacher" Positions
+    #     fte_CIteachpos = (self.CTfte['k_3'].iloc[:,0] + self.CTfte['4_8'].iloc[:,0] +
+    #                       self.CTfte['9_12'].iloc[:,0] + self.Nurfte['elem_pk_5'].iloc[:,0] +
+    #                       self.Nurfte['hs_9_12'].iloc[:,0] + self.Nurfte['mid_6_8'].iloc[:,0] +
+    #                       self.TUTfte['elem_pk_5'].iloc[:,0] + self.TUTfte['hs_9_12'].iloc[:,0] +
+    #                       self.TUTfte['mid_6_8'].iloc[:,0] + self.IFfte['elem_pk_5'].iloc[:,0] +
+    #                       self.IFfte['hs_9_12'].iloc[:,0] +
+    #                       self.IFfte['mid_6_8'].iloc[:,0])
+
+    #     # total cost - INCOMPLETE WITHOUT "TEACHER" POSITIONS
+    #     total = [self.APcost.iloc[:,0], self.GCcost.iloc[:,0],
+    #             self.IFcost.iloc[:,0], self.LibAcost.iloc[:,0],
+    #             self.Libcost.iloc[:,0], self.Nurcost.iloc[:,0],
+    #             self.Princost.iloc[:,0],
+    #             self.SSScost.iloc[:,0], self.SPedcost.iloc[:,0],
+    #             self.SuAcost.iloc[:,0], self.TUTcost.iloc[:,0],
+    #             self.CTcost.iloc[:,0]]
+        
+    #     #merge dist id and dist name to attributes
+    #     attributes = vars(self)
+    #     distDescriptors = self.source['enroll_all'].iloc[:,0:2]
+    #     for key in attributes.keys():
+    #         if type(attributes[key]) is dict:
+    #             for i in attributes[key].keys():
+    #                 attributes[key][i] = pd.merge(distDescriptors,
+    #                                               attributes[key][i],
+    #                                               left_index=True,
+    #                                               right_index=True)
+    #         elif key != 'cv' and key != 'source':
+    #             attributes[key] = pd.merge(distDescriptors,
+    #                                        attributes[key],
+    #                                         left_index=True,
+    #                                         right_index=True)
+            
+            
+    #     return self
+    
+
+
+#TODO: DECIDE HOW TO INIT CALCS; CHOOSE MOST RECENT YEAR?
+# basecv = controlvar(cvdfdict)
+# initCI = coreInvestments(basecv, sourcedf)
+# mutableCI = coreInvestments(basecv, sourcedf)
+
+#TODO: REMEMBER TO MERGE / DO ALL CALCS ON DISTID, AS SOME SOURCE
+#   DATA WILL BE MISSING (LEN(SOURCE) < LEN(CALCTABLE))
 
 
 
