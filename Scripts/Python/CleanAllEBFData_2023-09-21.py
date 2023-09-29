@@ -13,10 +13,20 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\RawData\EBFCalcWorkbooks\EBF_fy2022_FullCalcRevised_2023-07-28.xlsx"
-save_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\DistrictLevel\ILFY22"
-#set to fiscal year of data extract. this is useful later
-year = 2022
+file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
+save_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\DistrictLevel\ILFY23"
+
+
+
+##################### IMPORTANT NOTE ########################################
+# You will receive a prompt in the console to input the year of the data
+# you're extracting. Please type the year in four-digit, 20XX format,
+# then press enter.
+
+year = input('What is the fiscal year associated with the data you are extracting?\nEnter as 20XX format.\n')
+year = int(year)
+#year = 2022
+
 # FUNCTIONS ##################################################################
 def cleanSet(df, newnames, colDropIdx):
     df = df.drop(df.columns[colDropIdx:], axis=1)
@@ -25,6 +35,8 @@ def cleanSet(df, newnames, colDropIdx):
 
 # CLEANING ###################################################################
 #name : (sheet_name, skiprows, nrows), column names
+# WILL NEED TO KEEP AN EYE ON SKIPROWS AND NROWS ACROSS YEARS, LOOK FOR
+#   CHANGES
 excel_data_loc = {
     "protoschool" : ((2, 2, 3),["prototypical_school", "ideal_size"]),
     "avgsalary"   : ((2, 7, 4),["grade", "core_teacher", "guidance_counselor", "social_worker",
@@ -47,7 +59,7 @@ excel_data_loc = {
                                          "english_learner_core_teacher"]),
     "AIsped" : ((2, 70, 4),["grade", "sped_core_teacher", "instructional_assistant", "pyschologist"])}
 
-df_dict = {}
+cv_dict = {}
 
 for name, params in excel_data_loc.items():
     (sheet_name, skiprows, nrows), col_names = params
@@ -60,7 +72,7 @@ for name, params in excel_data_loc.items():
     tmpdf = tmpdf.drop(tmpdf.columns[num_cols:], axis=1)
     tmpdf.columns = col_names
     
-    df_dict[name] = tmpdf
+    cv_dict[name] = tmpdf
     
 
 # this
@@ -71,6 +83,9 @@ for name, params in excel_data_loc.items():
 # il_fy23_cvs_assumedsalary_raw = df_dict["assumedsalary"]
 # how to access things in dictframe
 #   df_dict["protoschool"].loc[:,"ideal_size"]
+
+# list of dataframes (for easy export later)
+dictOfDfs = {}
 
 ## ENROLL-ALL ###############################################################
 
@@ -104,6 +119,7 @@ enroll_all_clean = enroll_all_raw.drop(['delete1','delete2',
 # Remove raw dataframe
 del enroll_all_raw
 
+dictOfDfs["enroll_all_clean"] = enroll_all_clean
 
 ## ENROLL- LOW INCOME ###############################################
 
@@ -131,6 +147,8 @@ enroll_li_clean = enroll_li_raw.drop(['delete14','delete18',
 # delete raw frame
 del enroll_li_raw
 
+dictOfDfs["enroll_li_clean"] = enroll_li_clean
+
 
 ## ENROLL - LI - ROE ##########################################################
 
@@ -145,6 +163,8 @@ new_names = [
 # Rename columns
 enroll_li_roe_clean.columns = new_names
 
+dictOfDfs["enroll_li_roe_clean"] = enroll_li_roe_clean
+
 
 # ROE-LI Data ################################################################
 
@@ -156,6 +176,8 @@ new_names = ["roenum", "distid", "distname", "tot_ase", "li_per", "tot_li"]
 
 # Rename columns
 roe_li_data_clean.columns = new_names
+
+dictOfDfs["roe_li_data_clean"] = roe_li_data_clean
 
 
 ## ENROLL - EL ###############################################################
@@ -181,6 +203,7 @@ enroll_el_clean = enroll_el_clean.drop(['delete6', 'delete8'],
 
 del enroll_el_raw
 
+dictOfDfs["enroll_el_clean"] = enroll_el_clean
 
 ## REGION FACTOR ############################################################
 
@@ -209,6 +232,8 @@ region_factor_clean = region_factor_clean.drop(['delete12',
 # drop total row
 region_factor_clean = region_factor_clean.drop([len(region_factor_clean)-1])
 
+dictOfDfs["region_factor_clean"] = region_factor_clean
+
 
 ## ADJUSTED OTR ##############################################################
 
@@ -235,6 +260,8 @@ adjusted_otr_clean = adjusted_otr_clean.drop(['delete5',
 
 # drop total row
 adjusted_otr_clean = adjusted_otr_clean.drop([len(adjusted_otr_clean)-1])
+
+dictOfDfs["adjusted_otr_clean"] = adjusted_otr_clean
 
 
 ## ADJUSTED_EAV ##############################################################
@@ -273,6 +300,7 @@ adjusted_eav_clean = adjusted_eav_clean.drop(['delete3',
 # drop totals row
 adjusted_eav_clean = adjusted_eav_clean.drop([len(adjusted_eav_clean)-1])
 
+dictOfDfs["adjusted_eav_clean"] = adjusted_eav_clean
 
 # REAL EAV CALC ###############################################################
 
@@ -296,15 +324,16 @@ real_eav_clean.columns = new_names
 # drop totals row
 real_eav_clean = real_eav_clean.drop([len(real_eav_clean)-1])
 
+dictOfDfs["real_eav_clean"] = real_eav_clean
+
 
 # PTELL EAV CALC #############################################################
 
 # Read data from the "PTELL EAV CALC" sheet, skipping the first 5 rows and reading only 851 rows
 ptell_eav_clean = pd.read_excel(file_path, sheet_name='PTELL EAV CALC', skiprows=5)
 
-#2022 has one wonky blank column at the end that gets read in
-if year == 2022:
-    ptell_eav_clean = ptell_eav_clean.iloc[:, 0:-1]
+#2022 and 2023 have one wonky blank column at the end that gets read in
+ptell_eav_clean = ptell_eav_clean.iloc[:, 0:-1]
 
 years = [year-4, year-3, year-2, year-1]
 # New column names
@@ -320,6 +349,9 @@ ptell_eav_clean.columns = new_names
 #drop totals row
 ptell_eav_clean = ptell_eav_clean.drop([len(ptell_eav_clean)-1])
 
+dictOfDfs["ptell_eav_clean"] = ptell_eav_clean
+
+
 ## FY XX BFM #################################################################
 
 # Read data from the "FY 21 BFM" sheet, skipping the first 5 rows and reading only 927 rows
@@ -327,9 +359,15 @@ yearstr = str(year-1)
 bfm_prevYear_clean = pd.read_excel(file_path, sheet_name=f"FY {yearstr[2:]} BFM", skiprows=5)
 
 # drop stupid spacer columns
-bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
-                                                     'Unnamed: 8',
-                                                     'Unnamed: 10'],
+#   2022 has an extra one
+if year == 2022:
+    bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
+                                                         'Unnamed: 8',
+                                                         'Unnamed: 10'],
+                                                         axis = 1)
+else:
+    bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
+                                                     'Unnamed: 8'],
                                                      axis = 1)
 
 years = year-1
@@ -351,6 +389,45 @@ bfm_prevYear_clean.columns = new_names
 
 # drop totals row
 bfm_prevYear_clean = bfm_prevYear_clean.drop([len(bfm_prevYear_clean)-1])
+
+dictOfDfs["bfm_prevYear_clean"] = bfm_prevYear_clean
+
+
+# EXPORT TO CSV #############################################################
+
+x = input("Do you want to export the EBF data and control variables to CSVs?\nEnter 'y' or 'n'.\n")
+
+if x == 'y':
+    #export underlying data
+    for key in dictOfDfs.keys():
+        df = dictOfDfs[key]
+        df.to_csv(f"{save_path}\FY{str(year)}_{key}.csv", index=False)
+        
+    #export control variables
+    for key in cv_dict.keys():
+        df = cv_dict[key]
+        #print(key)
+        df.to_csv(f"{save_path}\FY{str(year)}_{key}_controlvariable.csv", index=False)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

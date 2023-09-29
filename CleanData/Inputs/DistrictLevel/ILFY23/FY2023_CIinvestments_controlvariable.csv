@@ -1,0 +1,4 @@
+grade,specialists_per_of_coreteachers,instructional_facilitators,core_intervention_teacher,guidance_counselor,nurse,supervisory_aide,librarian,librarian_aide,principal,assistant_principal,school_site_staff
+Elementary (PK - 5),0.2,200,450,450,750,225,450,300,450,450,225
+Middle,0.2,200,450,250,750,225,450,300,450,450,225
+High School,0.3333,200,600,250,750,200,600,300,600,600,200
