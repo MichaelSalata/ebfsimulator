@@ -33,7 +33,7 @@ def run(playwright: Playwright) -> None:
 
     # Loop through each year: 
     
-    for year in range(2021,2022):
+    for year in range(2018,2019):
 
         # Create a folder for the year and make it the path
 
@@ -143,7 +143,7 @@ def run(playwright: Playwright) -> None:
                                 wkcfund.append(row[9])
                                 trtfund.append(row[10])
                                 sfyfund.append(row[11])
-                                totfund.append(sum(row[3:11]))
+#                                totfund.append(sum(row[3:11]))
 
                         print(acctnum)
                         print(acctnam)
@@ -156,7 +156,7 @@ def run(playwright: Playwright) -> None:
                         print(wkcfund)
                         print(trtfund)
                         print(sfyfund)
-                        print(totfund)
+#                        print(totfund)
 
                         print(df.columns)
 
@@ -170,9 +170,9 @@ def run(playwright: Playwright) -> None:
                                                  'capfund' : capfund,
                                                  'wkcfund' : wkcfund,
                                                  'trtfund' : trtfund,
-                                                 'sfyfund' : sfyfund,
-                                                 'totfund' : totfund})
-
+                                                 'sfyfund' : sfyfund})
+                        df_table.fillna(0, inplace=True)
+                        df_table['totfund'] = df_table[['edufund', 'sfyfund', 'opmfund', 'dbtfund']].sum(axis=1)
                         df_table['year'] = int(year)
                         df_table['distnum'] = pre[:11]
                         print(pre[:11])
