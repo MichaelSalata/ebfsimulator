@@ -9,17 +9,24 @@ import pandas as pd
 import os
 
 # CREATE A REPORT CARD FOLDER TO ITEREARTE THROUGH
-# path = RawData
-# fileList = os.listdir(path)
-# for file in fileList:
-#  filePath = path+file
-#    
 
-filepath = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\RawData"
-path = r"C:\\Users\\New Hire\\Documents\\GitHub\\ebfsimulator\\CleanData"
+path = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\RawData\ISBEReportCard"
 
-df1 = pd.read_excel(filepath+"\ISBE_IRC_19.xlsx",sheet_name="General")
-df2 = pd.read_excel(filepath+"\ISBE_IRC_20.xlsx",sheet_name="General")
+fileList = [x for x in os.listdir(path) if x.startswith("ISBE")]
+
+for file in fileList:
+    filePath = path+file
+    print(filePath)    
+    name,ext = os.path.splitext(file)
+    print(name)
+    a,b,year = name.split("_")
+    year2 = str((int(year)-1))
+    print(year2)
+    if FileNotFoundError():
+        break
+    else:
+        df1 = pd.read_excel(path+"\ISBE_IRC_"+year".xlsx",sheet_name="General")
+        df2 = pd.read_excel(path+"\ISBE_IRC_"+year2".xlsx",sheet_name="General")
 
 irc19 = df1.columns.tolist()
 irc20 = df2.columns.tolist()
