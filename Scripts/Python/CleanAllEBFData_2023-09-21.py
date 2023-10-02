@@ -28,10 +28,10 @@ year = int(year)
 #year = 2022
 
 # FUNCTIONS ##################################################################
-def cleanSet(df, newnames, colDropIdx):
-    df = df.drop(df.columns[colDropIdx:], axis=1)
-    df.columns = newnames
-    return df
+# def cleanSet(df, newnames, colDropIdx):
+#     df = df.drop(df.columns[colDropIdx:], axis=1)
+#     df.columns = newnames
+#     return df
 
 # CLEANING ###################################################################
 #name : (sheet_name, skiprows, nrows), column names
