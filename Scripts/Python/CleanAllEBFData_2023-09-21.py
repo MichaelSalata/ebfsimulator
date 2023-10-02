@@ -13,8 +13,8 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
-save_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\DistrictLevel\ILFY23"
+file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
+save_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel\ILFY23"
 
 
 
