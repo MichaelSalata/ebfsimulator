@@ -215,7 +215,7 @@ class controlvar():
         self.IAassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,2],
                             'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,2],
                             'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,2],
-                            'k_12' : cvdf['assumedsalaryCV'].iloc[2,2]}
+                            'sub_k_12' : cvdf['assumedsalaryCV'].iloc[2,2]}
         
         
         # ADDITIONAL INVESTMENTS STUDENT TO 1 FTE ############################
@@ -669,11 +669,17 @@ class additionalInvestments():
             result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
             return result
         
-        #TODO: WRITE FTE COST FUNCTION
-        def Costcalc()
+        #Define function for total cost of FTE calculation
+        def Costcalc(fteResult, salary):
+            result = np.floor((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100)/100
+            result = result.rename('cost_FTE')
+            result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+            return result
         
         # Intervention Teacher FTE (Low Income)
         self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+        # Intervention Teacher Cost
+        self.INTERcost_li = Costcalc(self.INTERfte_li, self.cv.CTavgsalary)
             
 
         
