@@ -670,7 +670,7 @@ class additionalInvestments():
             return result
         
         #TODO: WRITE FTE COST FUNCTION
-        def 
+        def Costcalc()
         
         # Intervention Teacher FTE (Low Income)
         self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
