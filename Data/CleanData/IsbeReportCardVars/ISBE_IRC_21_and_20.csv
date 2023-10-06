@@ -1,0 +1,869 @@
+,ISBE_IRC_20_in_IRC_21,ISBE_IRC_21_in_IRC_20,ISBE_IRC_20_not_in_IRC_21,ISBE_IRC_21_not_in_IRC_20
+0,# 10th Grade who took Advanced Courses,# 10th Grade who took Advanced Courses,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - American Indian or Alaska Native",# EL Students by Outcome - Dropped Out (CPS only)
+1,# 11th Grade who took Advanced Courses,# 11th Grade who took Advanced Courses,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Asian",# EL Students by Outcome - Dropped Out (CPS only)9
+2,# 12th Grade who took Advanced Courses,# 12th Grade who took Advanced Courses,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Black or African American",# EL Students by Outcome - Dropped Out (Non-CPS Districts)
+3,# 9th Grade on Track,# 9th Grade on Track,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - EL",# EL Students by Outcome - Dropped Out (Non-CPS Districts)16
+4,# 9th Grade who took Advanced Courses ,# 9th Grade who took Advanced Courses ,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Female",# EL Students by Outcome - Graduated (CPS only)
+5,# CRDC Advanced Placement Coursework,# CRDC Advanced Placement Coursework,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Hispanic or Latino",# EL Students by Outcome - Graduated (CPS only)8
+6,# CRDC Chronic Absenteeism,# CRDC Chronic Absenteeism,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - IEP",# EL Students by Outcome - Graduated (Non-CPS Districts)
+7,# CRDC Dual Credit Courses,# CRDC Dual Credit Courses,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Low Income",# EL Students by Outcome - Graduated (Non-CPS Districts)15
+8,# CRDC Enrolled PreK,# CRDC Enrolled PreK,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Male",# EL Students by Outcome - Other Outcomes (CPS only)
+9,# CRDC Expulsions,# CRDC Expulsions,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Native Hawaiian or Other Pacific Islander",# EL Students by Outcome - Other Outcomes (CPS only)10
+10,# CRDC Firearm Incident,# CRDC Firearm Incident,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Total",# EL Students by Outcome - Promoted/Otherwise Retained (CPS only)
+11,# CRDC Homicide Incident,# CRDC Homicide Incident,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - Two or More Race",# EL Students by Outcome - Promoted/Otherwise Retained (CPS only)6
+12,# CRDC IB Course,# CRDC IB Course,"% Students Identified as Gifted, Taught by Gifted-endorsed Teachers  - White",# EL Students by Outcome - Promoted/Otherwise Retained (Non-CPS Districts)
+13,# CRDC In-School Suspensions,# CRDC In-School Suspensions,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - American Indian or Alaska Native",# EL Students by Outcome - Promoted/Otherwise Retained (Non-CPS Districts)13
+14,# CRDC Incidents of Violence,# CRDC Incidents of Violence,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Asian",# EL Students by Outcome - Transferred (CPS only)
+15,# CRDC Out-of-School Suspensions,# CRDC Out-of-School Suspensions,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Black or African American",# EL Students by Outcome - Transferred (CPS only)7
+16,# CRDC Referral to Law Enforcement,# CRDC Referral to Law Enforcement,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - EL",# EL Students by Outcome - Transferred (Non-CPS Districts)
+17,# CRDC School Related Arrests,# CRDC School Related Arrests,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Female",# EL Students by Outcome - Transferred (Non-CPS Districts)14
+18,# CRDC Total Enrollment,# CRDC Total Enrollment,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Hispanic or Latino",# EL Students by Transition Status - Not Transitioned (CPS only)
+19,# CTE Enrollment,# CTE Enrollment,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - IEP",# EL Students by Transition Status - Not Transitioned (CPS only)5
+20,# Graduates enrolled in Community College,# Graduates enrolled in Community College,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Low Income",# EL Students by Transition Status - Not Transitioned (Non-CPS Districts)
+21,# Student Enrollment,# Student Enrollment,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Male",# EL Students by Transition Status - Not Transitioned (Non-CPS Districts)12
+22,# Students who took AP classes Grade 10 - American Indian or Alaska Native,# Students who took AP classes Grade 10 - American Indian or Alaska Native,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Native Hawaiian or Other Pacific Islander",# EL Students by Transition Status - Transitioned (CPS only)
+23,# Students who took AP classes Grade 10 - Asian,# Students who took AP classes Grade 10 - Asian,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Total",# EL Students by Transition Status - Transitioned (CPS only)4
+24,# Students who took AP classes Grade 10 - Black or African American,# Students who took AP classes Grade 10 - Black or African American,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - Two or More Race",# EL Students by Transition Status - Transitioned (Non-CPS Districts)
+25,# Students who took AP classes Grade 10 - Children with Disabilities,# Students who took AP classes Grade 10 - Children with Disabilities,"% of Students Assessed for Giftedness, Taught by Gifted-endorsed Teachers  - White",# EL Students by Transition Status - Transitioned (Non-CPS Districts)11
+26,# Students who took AP classes Grade 10 - EL,# Students who took AP classes Grade 10 - EL,Avg Class Size – All Grades,# Students enrolled in Accelerated Placement - All
+27,# Students who took AP classes Grade 10 - Hispanic or Latino,# Students who took AP classes Grade 10 - Hispanic or Latino,Min per Day English Grade 3,# Students enrolled in Accelerated Placement - Am Ind/Alaska Nat
+28,# Students who took AP classes Grade 10 - IEP,# Students who took AP classes Grade 10 - IEP,Min per Day English Grade 6,# Students enrolled in Accelerated Placement - Asian
+29,# Students who took AP classes Grade 10 - Low Income,# Students who took AP classes Grade 10 - Low Income,Min per Day English Grade 8,# Students enrolled in Accelerated Placement - Black
+30,# Students who took AP classes Grade 10 - Native Hawaiian or Other Pacific Islander,# Students who took AP classes Grade 10 - Native Hawaiian or Other Pacific Islander,Min per Day Math Grade 3,# Students enrolled in Accelerated Placement - CWD
+31,# Students who took AP classes Grade 10 - Non-EL,# Students who took AP classes Grade 10 - Non-EL,Min per Day Math Grade 6,# Students enrolled in Accelerated Placement - EL
+32,# Students who took AP classes Grade 10 - Non-IEP,# Students who took AP classes Grade 10 - Non-IEP,Min per Day Math Grade 8,# Students enrolled in Accelerated Placement - Female
+33,# Students who took AP classes Grade 10 - Non-Low Income,# Students who took AP classes Grade 10 - Non-Low Income,Min per Day Science Grade 3,# Students enrolled in Accelerated Placement - Hawaiian/Pac Islander
+34,# Students who took AP classes Grade 10 - Two or More Races,# Students who took AP classes Grade 10 - Two or More Races,Min per Day Science Grade 6,# Students enrolled in Accelerated Placement - Hispanic
+35,# Students who took AP classes Grade 10 - White,# Students who took AP classes Grade 10 - White,Min per Day Science Grade 8,# Students enrolled in Accelerated Placement - Homeless
+36,# Students who took AP classes Grade 10 Total,# Students who took AP classes Grade 10 Total,Min per Day Social Sciences Grade 3,# Students enrolled in Accelerated Placement - IEP
+37,# Students who took AP classes Grade 11 - American Indian or Alaska Native,# Students who took AP classes Grade 11 - American Indian or Alaska Native,Min per Day Social Sciences Grade 6,# Students enrolled in Accelerated Placement - LowIncome
+38,# Students who took AP classes Grade 11 - Asian,# Students who took AP classes Grade 11 - Asian,Min per Day Social Sciences Grade 8,# Students enrolled in Accelerated Placement - Male 
+39,# Students who took AP classes Grade 11 - Black or African American,# Students who took AP classes Grade 11 - Black or African American,State Representative District,# Students enrolled in Accelerated Placement - MultiRace
+40,# Students who took AP classes Grade 11 - Children with Disabilities,# Students who took AP classes Grade 11 - Children with Disabilities,,# Students enrolled in Accelerated Placement - White
+41,# Students who took AP classes Grade 11 - EL,# Students who took AP classes Grade 11 - EL,,# Students enrolled in Accelerated Placement ELA Only - All
+42,# Students who took AP classes Grade 11 - Hispanic or Latino,# Students who took AP classes Grade 11 - Hispanic or Latino,,# Students enrolled in Accelerated Placement ELA Only - Am Ind/Alaska Nat
+43,# Students who took AP classes Grade 11 - IEP,# Students who took AP classes Grade 11 - IEP,,# Students enrolled in Accelerated Placement ELA Only - Asian
+44,# Students who took AP classes Grade 11 - Low Income,# Students who took AP classes Grade 11 - Low Income,,# Students enrolled in Accelerated Placement ELA Only - Black
+45,# Students who took AP classes Grade 11 - Native Hawaiian or Other Pacific Islander,# Students who took AP classes Grade 11 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Accelerated Placement ELA Only - CWD
+46,# Students who took AP classes Grade 11 - Non-EL,# Students who took AP classes Grade 11 - Non-EL,,# Students enrolled in Accelerated Placement ELA Only - EL
+47,# Students who took AP classes Grade 11 - Non-IEP,# Students who took AP classes Grade 11 - Non-IEP,,# Students enrolled in Accelerated Placement ELA Only - Female
+48,# Students who took AP classes Grade 11 - Non-Low Income,# Students who took AP classes Grade 11 - Non-Low Income,,# Students enrolled in Accelerated Placement ELA Only - Hawaiian/Pac Islander
+49,# Students who took AP classes Grade 11 - Two or More Races,# Students who took AP classes Grade 11 - Two or More Races,,# Students enrolled in Accelerated Placement ELA Only - Hispanic
+50,# Students who took AP classes Grade 11 - White,# Students who took AP classes Grade 11 - White,,# Students enrolled in Accelerated Placement ELA Only - Homeless
+51,# Students who took AP classes Grade 11 Total,# Students who took AP classes Grade 11 Total,,# Students enrolled in Accelerated Placement ELA Only - IEP
+52,# Students who took AP classes Grade 12 - American Indian or Alaska Native,# Students who took AP classes Grade 12 - American Indian or Alaska Native,,# Students enrolled in Accelerated Placement ELA Only - LowIncome
+53,# Students who took AP classes Grade 12 - Asian,# Students who took AP classes Grade 12 - Asian,,# Students enrolled in Accelerated Placement ELA Only - Male 
+54,# Students who took AP classes Grade 12 - Black or African American,# Students who took AP classes Grade 12 - Black or African American,,# Students enrolled in Accelerated Placement ELA Only - MultiRace
+55,# Students who took AP classes Grade 12 - Children with Disabilities,# Students who took AP classes Grade 12 - Children with Disabilities,,# Students enrolled in Accelerated Placement ELA Only - White
+56,# Students who took AP classes Grade 12 - EL,# Students who took AP classes Grade 12 - EL,,# Students enrolled in Accelerated Placement Math Only - All
+57,# Students who took AP classes Grade 12 - Hispanic or Latino,# Students who took AP classes Grade 12 - Hispanic or Latino,,# Students enrolled in Accelerated Placement Math Only - Am Ind/Alaska Nat
+58,# Students who took AP classes Grade 12 - IEP,# Students who took AP classes Grade 12 - IEP,,# Students enrolled in Accelerated Placement Math Only - Asian
+59,# Students who took AP classes Grade 12 - Low Income,# Students who took AP classes Grade 12 - Low Income,,# Students enrolled in Accelerated Placement Math Only - Black
+60,# Students who took AP classes Grade 12 - Native Hawaiian or Other Pacific Islander,# Students who took AP classes Grade 12 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Accelerated Placement Math Only - CWD
+61,# Students who took AP classes Grade 12 - Non-EL,# Students who took AP classes Grade 12 - Non-EL,,# Students enrolled in Accelerated Placement Math Only - EL
+62,# Students who took AP classes Grade 12 - Non-IEP,# Students who took AP classes Grade 12 - Non-IEP,,# Students enrolled in Accelerated Placement Math Only - Female
+63,# Students who took AP classes Grade 12 - Non-Low Income,# Students who took AP classes Grade 12 - Non-Low Income,,# Students enrolled in Accelerated Placement Math Only - Hawaiian/Pac Islander
+64,# Students who took AP classes Grade 12 - Two or More Races,# Students who took AP classes Grade 12 - Two or More Races,,# Students enrolled in Accelerated Placement Math Only - Hispanic
+65,# Students who took AP classes Grade 12 - White,# Students who took AP classes Grade 12 - White,,# Students enrolled in Accelerated Placement Math Only - Homeless
+66,# Students who took AP classes Grade 12 Total,# Students who took AP classes Grade 12 Total,,# Students enrolled in Accelerated Placement Math Only - IEP
+67,# Students who took AP classes Grade 9 - American Indian or Alaska Native,# Students who took AP classes Grade 9 - American Indian or Alaska Native,,# Students enrolled in Accelerated Placement Math Only - LowIncome
+68,# Students who took AP classes Grade 9 - Asian,# Students who took AP classes Grade 9 - Asian,,# Students enrolled in Accelerated Placement Math Only - Male 
+69,# Students who took AP classes Grade 9 - Black or African American,# Students who took AP classes Grade 9 - Black or African American,,# Students enrolled in Accelerated Placement Math Only - MultiRace
+70,# Students who took AP classes Grade 9 - Children with Disabilities,# Students who took AP classes Grade 9 - Children with Disabilities,,# Students enrolled in Accelerated Placement Math Only - White
+71,# Students who took AP classes Grade 9 - EL,# Students who took AP classes Grade 9 - EL,,# Students enrolled in Accelerated Placement Multiple Subjects - All
+72,# Students who took AP classes Grade 9 - Hispanic or Latino,# Students who took AP classes Grade 9 - Hispanic or Latino,,# Students enrolled in Accelerated Placement Multiple Subjects - Am Ind/Alaska Nat
+73,# Students who took AP classes Grade 9 - IEP,# Students who took AP classes Grade 9 - IEP,,# Students enrolled in Accelerated Placement Multiple Subjects - Asian
+74,# Students who took AP classes Grade 9 - Low Income,# Students who took AP classes Grade 9 - Low Income,,# Students enrolled in Accelerated Placement Multiple Subjects - Black
+75,# Students who took AP classes Grade 9 - Native Hawaiian or Other Pacific Islander,# Students who took AP classes Grade 9 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Accelerated Placement Multiple Subjects - CWD
+76,# Students who took AP classes Grade 9 - Non-EL,# Students who took AP classes Grade 9 - Non-EL,,# Students enrolled in Accelerated Placement Multiple Subjects - EL
+77,# Students who took AP classes Grade 9 - Non-IEP,# Students who took AP classes Grade 9 - Non-IEP,,# Students enrolled in Accelerated Placement Multiple Subjects - Female
+78,# Students who took AP classes Grade 9 - Non-Low Income,# Students who took AP classes Grade 9 - Non-Low Income,,# Students enrolled in Accelerated Placement Multiple Subjects - HawaiiPacIslander
+79,# Students who took AP classes Grade 9 - Two or More Races,# Students who took AP classes Grade 9 - Two or More Races,,# Students enrolled in Accelerated Placement Multiple Subjects - Hispanic
+80,# Students who took AP classes Grade 9 - White,# Students who took AP classes Grade 9 - White,,# Students enrolled in Accelerated Placement Multiple Subjects - Homeless
+81,# Students who took AP classes Grade 9 Total,# Students who took AP classes Grade 9 Total,,# Students enrolled in Accelerated Placement Multiple Subjects - IEP
+82,# Students who took Dual Credit classes Grade 10 - American Indian or Alaska Native,# Students who took Dual Credit classes Grade 10 - American Indian or Alaska Native,,# Students enrolled in Accelerated Placement Multiple Subjects - LowIncome
+83,# Students who took Dual Credit classes Grade 10 - Asian,# Students who took Dual Credit classes Grade 10 - Asian,,# Students enrolled in Accelerated Placement Multiple Subjects - Male 
+84,# Students who took Dual Credit classes Grade 10 - Black or African American,# Students who took Dual Credit classes Grade 10 - Black or African American,,# Students enrolled in Accelerated Placement Multiple Subjects - MultiRace
+85,# Students who took Dual Credit classes Grade 10 - Children with Disabilities,# Students who took Dual Credit classes Grade 10 - Children with Disabilities,,# Students enrolled in Accelerated Placement Multiple Subjects - White
+86,# Students who took Dual Credit classes Grade 10 - EL,# Students who took Dual Credit classes Grade 10 - EL,,# Students enrolled in Accelerated Placement Whole Grade - All
+87,# Students who took Dual Credit classes Grade 10 - Hispanic or Latino,# Students who took Dual Credit classes Grade 10 - Hispanic or Latino,,# Students enrolled in Accelerated Placement Whole Grade - Am Ind/Alaska Nat
+88,# Students who took Dual Credit classes Grade 10 - IEP,# Students who took Dual Credit classes Grade 10 - IEP,,# Students enrolled in Accelerated Placement Whole Grade - Asian
+89,# Students who took Dual Credit classes Grade 10 - Low Income,# Students who took Dual Credit classes Grade 10 - Low Income,,# Students enrolled in Accelerated Placement Whole Grade - Black
+90,# Students who took Dual Credit classes Grade 10 - Native Hawaiian or Other Pacific Islander,# Students who took Dual Credit classes Grade 10 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Accelerated Placement Whole Grade - CWD
+91,# Students who took Dual Credit classes Grade 10 - Non-EL,# Students who took Dual Credit classes Grade 10 - Non-EL,,# Students enrolled in Accelerated Placement Whole Grade - EL
+92,# Students who took Dual Credit classes Grade 10 - Non-IEP,# Students who took Dual Credit classes Grade 10 - Non-IEP,,# Students enrolled in Accelerated Placement Whole Grade - Female
+93,# Students who took Dual Credit classes Grade 10 - Non-Low Income,# Students who took Dual Credit classes Grade 10 - Non-Low Income,,# Students enrolled in Accelerated Placement Whole Grade - Hawaiian/Pac Islander
+94,# Students who took Dual Credit classes Grade 10 - Two or More Races,# Students who took Dual Credit classes Grade 10 - Two or More Races,,# Students enrolled in Accelerated Placement Whole Grade - Hispanic
+95,# Students who took Dual Credit classes Grade 10 - White,# Students who took Dual Credit classes Grade 10 - White,,# Students enrolled in Accelerated Placement Whole Grade - Homeless
+96,# Students who took Dual Credit classes Grade 10 Total,# Students who took Dual Credit classes Grade 10 Total,,# Students enrolled in Accelerated Placement Whole Grade - IEP
+97,# Students who took Dual Credit classes Grade 11 - American Indian or Alaska Native,# Students who took Dual Credit classes Grade 11 - American Indian or Alaska Native,,# Students enrolled in Accelerated Placement Whole Grade - LowIncome
+98,# Students who took Dual Credit classes Grade 11 - Asian,# Students who took Dual Credit classes Grade 11 - Asian,,# Students enrolled in Accelerated Placement Whole Grade - Male 
+99,# Students who took Dual Credit classes Grade 11 - Black or African American,# Students who took Dual Credit classes Grade 11 - Black or African American,,# Students enrolled in Accelerated Placement Whole Grade - MultiRace
+100,# Students who took Dual Credit classes Grade 11 - Children with Disabilities,# Students who took Dual Credit classes Grade 11 - Children with Disabilities,,# Students enrolled in Accelerated Placement Whole Grade - White
+101,# Students who took Dual Credit classes Grade 11 - EL,# Students who took Dual Credit classes Grade 11 - EL,,# Students enrolled in Advanced Placement Coursework - All
+102,# Students who took Dual Credit classes Grade 11 - Hispanic or Latino,# Students who took Dual Credit classes Grade 11 - Hispanic or Latino,,# Students enrolled in Advanced Placement Coursework - Am Ind/Alaska Nat
+103,# Students who took Dual Credit classes Grade 11 - IEP,# Students who took Dual Credit classes Grade 11 - IEP,,# Students enrolled in Advanced Placement Coursework - Asian
+104,# Students who took Dual Credit classes Grade 11 - Low Income,# Students who took Dual Credit classes Grade 11 - Low Income,,# Students enrolled in Advanced Placement Coursework - Black
+105,# Students who took Dual Credit classes Grade 11 - Native Hawaiian or Other Pacific Islander,# Students who took Dual Credit classes Grade 11 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Advanced Placement Coursework - CWD
+106,# Students who took Dual Credit classes Grade 11 - Non-EL,# Students who took Dual Credit classes Grade 11 - Non-EL,,# Students enrolled in Advanced Placement Coursework - EL
+107,# Students who took Dual Credit classes Grade 11 - Non-IEP,# Students who took Dual Credit classes Grade 11 - Non-IEP,,# Students enrolled in Advanced Placement Coursework - Female
+108,# Students who took Dual Credit classes Grade 11 - Non-Low Income,# Students who took Dual Credit classes Grade 11 - Non-Low Income,,# Students enrolled in Advanced Placement Coursework - Hawaiian/Pac Islander
+109,# Students who took Dual Credit classes Grade 11 - Two or More Races,# Students who took Dual Credit classes Grade 11 - Two or More Races,,# Students enrolled in Advanced Placement Coursework - Hispanic
+110,# Students who took Dual Credit classes Grade 11 - White,# Students who took Dual Credit classes Grade 11 - White,,# Students enrolled in Advanced Placement Coursework - Homeless
+111,# Students who took Dual Credit classes Grade 11 Total,# Students who took Dual Credit classes Grade 11 Total,,# Students enrolled in Advanced Placement Coursework - IEP
+112,# Students who took Dual Credit classes Grade 12 - American Indian or Alaska Native,# Students who took Dual Credit classes Grade 12 - American Indian or Alaska Native,,# Students enrolled in Advanced Placement Coursework - LowIncome
+113,# Students who took Dual Credit classes Grade 12 - Asian,# Students who took Dual Credit classes Grade 12 - Asian,,# Students enrolled in Advanced Placement Coursework - Male 
+114,# Students who took Dual Credit classes Grade 12 - Black or African American,# Students who took Dual Credit classes Grade 12 - Black or African American,,# Students enrolled in Advanced Placement Coursework - MultiRace
+115,# Students who took Dual Credit classes Grade 12 - Children with Disabilities,# Students who took Dual Credit classes Grade 12 - Children with Disabilities,,# Students enrolled in Advanced Placement Coursework - White
+116,# Students who took Dual Credit classes Grade 12 - EL,# Students who took Dual Credit classes Grade 12 - EL,,# Students enrolled in Dual Credit Coursework - All
+117,# Students who took Dual Credit classes Grade 12 - Hispanic or Latino,# Students who took Dual Credit classes Grade 12 - Hispanic or Latino,,# Students enrolled in Dual Credit Coursework - Am Ind/Alaska Nat
+118,# Students who took Dual Credit classes Grade 12 - IEP,# Students who took Dual Credit classes Grade 12 - IEP,,# Students enrolled in Dual Credit Coursework - Asian
+119,# Students who took Dual Credit classes Grade 12 - Low Income,# Students who took Dual Credit classes Grade 12 - Low Income,,# Students enrolled in Dual Credit Coursework - Black
+120,# Students who took Dual Credit classes Grade 12 - Native Hawaiian or Other Pacific Islander,# Students who took Dual Credit classes Grade 12 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in Dual Credit Coursework - CWD
+121,# Students who took Dual Credit classes Grade 12 - Non-EL,# Students who took Dual Credit classes Grade 12 - Non-EL,,# Students enrolled in Dual Credit Coursework - EL
+122,# Students who took Dual Credit classes Grade 12 - Non-IEP,# Students who took Dual Credit classes Grade 12 - Non-IEP,,# Students enrolled in Dual Credit Coursework - Female
+123,# Students who took Dual Credit classes Grade 12 - Non-Low Income,# Students who took Dual Credit classes Grade 12 - Non-Low Income,,# Students enrolled in Dual Credit Coursework - Hawaiian/Pac Islander
+124,# Students who took Dual Credit classes Grade 12 - Two or More Races,# Students who took Dual Credit classes Grade 12 - Two or More Races,,# Students enrolled in Dual Credit Coursework - Hispanic
+125,# Students who took Dual Credit classes Grade 12 - White,# Students who took Dual Credit classes Grade 12 - White,,# Students enrolled in Dual Credit Coursework - Homeless
+126,# Students who took Dual Credit classes Grade 12 Total,# Students who took Dual Credit classes Grade 12 Total,,# Students enrolled in Dual Credit Coursework - IEP
+127,# Students who took Dual Credit classes Grade 9 - American Indian or Alaska Native,# Students who took Dual Credit classes Grade 9 - American Indian or Alaska Native,,# Students enrolled in Dual Credit Coursework - LowIncome
+128,# Students who took Dual Credit classes Grade 9 - Asian,# Students who took Dual Credit classes Grade 9 - Asian,,# Students enrolled in Dual Credit Coursework - Male 
+129,# Students who took Dual Credit classes Grade 9 - Black or African American,# Students who took Dual Credit classes Grade 9 - Black or African American,,# Students enrolled in Dual Credit Coursework - MultiRace
+130,# Students who took Dual Credit classes Grade 9 - Children with Disabilities,# Students who took Dual Credit classes Grade 9 - Children with Disabilities,,# Students enrolled in Dual Credit Coursework - White
+131,# Students who took Dual Credit classes Grade 9 - EL,# Students who took Dual Credit classes Grade 9 - EL,,# Students enrolled in IB Coursework - All
+132,# Students who took Dual Credit classes Grade 9 - Hispanic or Latino,# Students who took Dual Credit classes Grade 9 - Hispanic or Latino,,# Students enrolled in IB Coursework - Am Ind/Alaska Nat
+133,# Students who took Dual Credit classes Grade 9 - IEP,# Students who took Dual Credit classes Grade 9 - IEP,,# Students enrolled in IB Coursework - Asian
+134,# Students who took Dual Credit classes Grade 9 - Low Income,# Students who took Dual Credit classes Grade 9 - Low Income,,# Students enrolled in IB Coursework - Black
+135,# Students who took Dual Credit classes Grade 9 - Native Hawaiian or Other Pacific Islander,# Students who took Dual Credit classes Grade 9 - Native Hawaiian or Other Pacific Islander,,# Students enrolled in IB Coursework - CWD
+136,# Students who took Dual Credit classes Grade 9 - Non-EL,# Students who took Dual Credit classes Grade 9 - Non-EL,,# Students enrolled in IB Coursework - EL
+137,# Students who took Dual Credit classes Grade 9 - Non-IEP,# Students who took Dual Credit classes Grade 9 - Non-IEP,,# Students enrolled in IB Coursework - Female
+138,# Students who took Dual Credit classes Grade 9 - Non-Low Income,# Students who took Dual Credit classes Grade 9 - Non-Low Income,,# Students enrolled in IB Coursework - Hawaiian/Pac Islander
+139,# Students who took Dual Credit classes Grade 9 - Two or More Races,# Students who took Dual Credit classes Grade 9 - Two or More Races,,# Students enrolled in IB Coursework - Hispanic
+140,# Students who took Dual Credit classes Grade 9 - White,# Students who took Dual Credit classes Grade 9 - White,,# Students enrolled in IB Coursework - Homeless
+141,# Students who took Dual Credit classes Grade 9 Total,# Students who took Dual Credit classes Grade 9 Total,,# Students enrolled in IB Coursework - IEP
+142,# Students who took IB classes Grade 10 - American Indian or Alaska Native,# Students who took IB classes Grade 10 - American Indian or Alaska Native,,# Students enrolled in IB Coursework - LowIncome
+143,# Students who took IB classes Grade 10 - Asian,# Students who took IB classes Grade 10 - Asian,,# Students enrolled in IB Coursework - Male 
+144,# Students who took IB classes Grade 10 - Black or African American,# Students who took IB classes Grade 10 - Black or African American,,# Students enrolled in IB Coursework - MultiRace
+145,# Students who took IB classes Grade 10 - Children with Disabilities,# Students who took IB classes Grade 10 - Children with Disabilities,,# Students enrolled in IB Coursework - White
+146,# Students who took IB classes Grade 10 - EL,# Students who took IB classes Grade 10 - EL,,# Students in Enriched or Honors course - All
+147,# Students who took IB classes Grade 10 - Hispanic or Latino,# Students who took IB classes Grade 10 - Hispanic or Latino,,# Students in Enriched or Honors course - Am Ind/Alaska Nat
+148,# Students who took IB classes Grade 10 - IEP,# Students who took IB classes Grade 10 - IEP,,# Students in Enriched or Honors course - Asian
+149,# Students who took IB classes Grade 10 - Low Income,# Students who took IB classes Grade 10 - Low Income,,# Students in Enriched or Honors course - Black
+150,# Students who took IB classes Grade 10 - Native Hawaiian or Other Pacific Islander,# Students who took IB classes Grade 10 - Native Hawaiian or Other Pacific Islander,,# Students in Enriched or Honors course - CWD
+151,# Students who took IB classes Grade 10 - Non-EL,# Students who took IB classes Grade 10 - Non-EL,,# Students in Enriched or Honors course - EL
+152,# Students who took IB classes Grade 10 - Non-IEP,# Students who took IB classes Grade 10 - Non-IEP,,# Students in Enriched or Honors course - Female
+153,# Students who took IB classes Grade 10 - Non-Low Income,# Students who took IB classes Grade 10 - Non-Low Income,,# Students in Enriched or Honors course - Hawaiian/Pac Islander
+154,# Students who took IB classes Grade 10 - Two or More Races,# Students who took IB classes Grade 10 - Two or More Races,,# Students in Enriched or Honors course - Hispanic
+155,# Students who took IB classes Grade 10 - White,# Students who took IB classes Grade 10 - White,,# Students in Enriched or Honors course - Homeless
+156,# Students who took IB classes Grade 10 Total,# Students who took IB classes Grade 10 Total,,# Students in Enriched or Honors course - IEP
+157,# Students who took IB classes Grade 11 - American Indian or Alaska Native,# Students who took IB classes Grade 11 - American Indian or Alaska Native,,# Students in Enriched or Honors course - LowIncome
+158,# Students who took IB classes Grade 11 - Asian,# Students who took IB classes Grade 11 - Asian,,# Students in Enriched or Honors course - Male 
+159,# Students who took IB classes Grade 11 - Black or African American,# Students who took IB classes Grade 11 - Black or African American,,# Students in Enriched or Honors course - MultiRace
+160,# Students who took IB classes Grade 11 - Children with Disabilities,# Students who took IB classes Grade 11 - Children with Disabilities,,# Students in Enriched or Honors course - White
+161,# Students who took IB classes Grade 11 - EL,# Students who took IB classes Grade 11 - EL,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - American Indian or Alaska Native
+162,# Students who took IB classes Grade 11 - Hispanic or Latino,# Students who took IB classes Grade 11 - Hispanic or Latino,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Asian
+163,# Students who took IB classes Grade 11 - IEP,# Students who took IB classes Grade 11 - IEP,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Black or African American
+164,# Students who took IB classes Grade 11 - Low Income,# Students who took IB classes Grade 11 - Low Income,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - EL
+165,# Students who took IB classes Grade 11 - Native Hawaiian or Other Pacific Islander,# Students who took IB classes Grade 11 - Native Hawaiian or Other Pacific Islander,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Female
+166,# Students who took IB classes Grade 11 - Non-EL,# Students who took IB classes Grade 11 - Non-EL,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Hispanic or Latino
+167,# Students who took IB classes Grade 11 - Non-IEP,# Students who took IB classes Grade 11 - Non-IEP,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - IEP
+168,# Students who took IB classes Grade 11 - Non-Low Income,# Students who took IB classes Grade 11 - Non-Low Income,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Low Income
+169,# Students who took IB classes Grade 11 - Two or More Races,# Students who took IB classes Grade 11 - Two or More Races,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Male
+170,# Students who took IB classes Grade 11 - White,# Students who took IB classes Grade 11 - White,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Native Hawaiian or Other Pacific Islander
+171,# Students who took IB classes Grade 11 Total,# Students who took IB classes Grade 11 Total,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Total
+172,# Students who took IB classes Grade 12 - American Indian or Alaska Native,# Students who took IB classes Grade 12 - American Indian or Alaska Native,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - Two or More Race
+173,# Students who took IB classes Grade 12 - Asian,# Students who took IB classes Grade 12 - Asian,,% Students Identified as Gifted Taught by Gifted-endorsed Teachers  - White
+174,# Students who took IB classes Grade 12 - Black or African American,# Students who took IB classes Grade 12 - Black or African American,,% Students enrolled in Accelerated Placement - All
+175,# Students who took IB classes Grade 12 - Children with Disabilities,# Students who took IB classes Grade 12 - Children with Disabilities,,% Students enrolled in Accelerated Placement - Am Ind/Alaska Nat
+176,# Students who took IB classes Grade 12 - EL,# Students who took IB classes Grade 12 - EL,,% Students enrolled in Accelerated Placement - Asian
+177,# Students who took IB classes Grade 12 - Hispanic or Latino,# Students who took IB classes Grade 12 - Hispanic or Latino,,% Students enrolled in Accelerated Placement - Black
+178,# Students who took IB classes Grade 12 - IEP,# Students who took IB classes Grade 12 - IEP,,% Students enrolled in Accelerated Placement - CWD
+179,# Students who took IB classes Grade 12 - Low Income,# Students who took IB classes Grade 12 - Low Income,,% Students enrolled in Accelerated Placement - EL
+180,# Students who took IB classes Grade 12 - Native Hawaiian or Other Pacific Islander,# Students who took IB classes Grade 12 - Native Hawaiian or Other Pacific Islander,,% Students enrolled in Accelerated Placement - Female
+181,# Students who took IB classes Grade 12 - Non-EL,# Students who took IB classes Grade 12 - Non-EL,,% Students enrolled in Accelerated Placement - Hawaiian/Pac Islander
+182,# Students who took IB classes Grade 12 - Non-IEP,# Students who took IB classes Grade 12 - Non-IEP,,% Students enrolled in Accelerated Placement - Hispanic
+183,# Students who took IB classes Grade 12 - Non-Low Income,# Students who took IB classes Grade 12 - Non-Low Income,,% Students enrolled in Accelerated Placement - Homeless
+184,# Students who took IB classes Grade 12 - Two or More Races,# Students who took IB classes Grade 12 - Two or More Races,,% Students enrolled in Accelerated Placement - IEP
+185,# Students who took IB classes Grade 12 - White,# Students who took IB classes Grade 12 - White,,% Students enrolled in Accelerated Placement - LowIncome
+186,# Students who took IB classes Grade 12 Total,# Students who took IB classes Grade 12 Total,,% Students enrolled in Accelerated Placement - Male 
+187,# Students who took IB classes Grade 9 - American Indian or Alaska Native,# Students who took IB classes Grade 9 - American Indian or Alaska Native,,% Students enrolled in Accelerated Placement - MultiRace
+188,# Students who took IB classes Grade 9 - Asian,# Students who took IB classes Grade 9 - Asian,,% Students enrolled in Accelerated Placement - White
+189,# Students who took IB classes Grade 9 - Black or African American,# Students who took IB classes Grade 9 - Black or African American,,% Students enrolled in Accelerated Placement ELA Only - All
+190,# Students who took IB classes Grade 9 - Children with Disabilities,# Students who took IB classes Grade 9 - Children with Disabilities,,% Students enrolled in Accelerated Placement ELA Only - Am Ind/Alaska Nat
+191,# Students who took IB classes Grade 9 - EL,# Students who took IB classes Grade 9 - EL,,% Students enrolled in Accelerated Placement ELA Only - Asian
+192,# Students who took IB classes Grade 9 - Hispanic or Latino,# Students who took IB classes Grade 9 - Hispanic or Latino,,% Students enrolled in Accelerated Placement ELA Only - Black
+193,# Students who took IB classes Grade 9 - IEP,# Students who took IB classes Grade 9 - IEP,,% Students enrolled in Accelerated Placement ELA Only - CWD
+194,# Students who took IB classes Grade 9 - Low Income,# Students who took IB classes Grade 9 - Low Income,,% Students enrolled in Accelerated Placement ELA Only - EL
+195,# Students who took IB classes Grade 9 - Native Hawaiian or Other Pacific Islander,# Students who took IB classes Grade 9 - Native Hawaiian or Other Pacific Islander,,% Students enrolled in Accelerated Placement ELA Only - Female
+196,# Students who took IB classes Grade 9 - Non-EL,# Students who took IB classes Grade 9 - Non-EL,,% Students enrolled in Accelerated Placement ELA Only - Hawaiian/Pac Islander
+197,# Students who took IB classes Grade 9 - Non-IEP,# Students who took IB classes Grade 9 - Non-IEP,,% Students enrolled in Accelerated Placement ELA Only - Hispanic
+198,# Students who took IB classes Grade 9 - Non-Low Income,# Students who took IB classes Grade 9 - Non-Low Income,,% Students enrolled in Accelerated Placement ELA Only - Homeless
+199,# Students who took IB classes Grade 9 - Two or More Races,# Students who took IB classes Grade 9 - Two or More Races,,% Students enrolled in Accelerated Placement ELA Only - IEP
+200,# Students who took IB classes Grade 9 - White,# Students who took IB classes Grade 9 - White,,% Students enrolled in Accelerated Placement ELA Only - LowIncome
+201,# Students who took IB classes Grade 9 Total,# Students who took IB classes Grade 9 Total,,% Students enrolled in Accelerated Placement ELA Only - Male 
+202,% 8th Grade Passing Algebra 1,% 8th Grade Passing Algebra 1,,% Students enrolled in Accelerated Placement ELA Only - MultiRace
+203,% 9th Grade on Track,% 9th Grade on Track,,% Students enrolled in Accelerated Placement ELA Only - White
+204,% 9th Grade on Track - American Indian or Alaska Native,% 9th Grade on Track - American Indian or Alaska Native,,% Students enrolled in Accelerated Placement Math Only - All
+205,% 9th Grade on Track - Asian,% 9th Grade on Track - Asian,,% Students enrolled in Accelerated Placement Math Only - Am Ind/Alaska Nat
+206,% 9th Grade on Track - Black or African American,% 9th Grade on Track - Black or African American,,% Students enrolled in Accelerated Placement Math Only - Asian
+207,% 9th Grade on Track - Children with Disabilities,% 9th Grade on Track - Children with Disabilities,,% Students enrolled in Accelerated Placement Math Only - Black
+208,% 9th Grade on Track - EL,% 9th Grade on Track - EL,,% Students enrolled in Accelerated Placement Math Only - CWD
+209,% 9th Grade on Track - Hispanic or Latino,% 9th Grade on Track - Hispanic or Latino,,% Students enrolled in Accelerated Placement Math Only - EL
+210,% 9th Grade on Track - IEP,% 9th Grade on Track - IEP,,% Students enrolled in Accelerated Placement Math Only - Female
+211,% 9th Grade on Track - Low Income,% 9th Grade on Track - Low Income,,% Students enrolled in Accelerated Placement Math Only - Hawaiian/Pac Islander
+212,% 9th Grade on Track - Native Hawaiian or Other Pacific Islander,% 9th Grade on Track - Native Hawaiian or Other Pacific Islander,,% Students enrolled in Accelerated Placement Math Only - Hispanic
+213,% 9th Grade on Track - Two or More Races,% 9th Grade on Track - Two or More Races,,% Students enrolled in Accelerated Placement Math Only - Homeless
+214,% 9th Grade on Track - White,% 9th Grade on Track - White,,% Students enrolled in Accelerated Placement Math Only - IEP
+215,% All Students (Peer Districts) - Am Ind/Alaska Nat,% All Students (Peer Districts) - Am Ind/Alaska Nat,,% Students enrolled in Accelerated Placement Math Only - LowIncome
+216,% All Students (Peer Districts) - Am Ind/Alaska Nat7,% All Students (Peer Districts) - Am Ind/Alaska Nat7,,% Students enrolled in Accelerated Placement Math Only - Male 
+217,% All Students (Peer Districts) - Asian,% All Students (Peer Districts) - Asian,,% Students enrolled in Accelerated Placement Math Only - MultiRace
+218,% All Students (Peer Districts) - Asian5,% All Students (Peer Districts) - Asian5,,% Students enrolled in Accelerated Placement Math Only - White
+219,% All Students (Peer Districts) - Black or African American,% All Students (Peer Districts) - Black or African American,,% Students enrolled in Accelerated Placement Multiple Subjects - All
+220,% All Students (Peer Districts) - Black or African American3,% All Students (Peer Districts) - Black or African American3,,% Students enrolled in Accelerated Placement Multiple Subjects - Am Ind/Alaska Nat
+221,% All Students (Peer Districts) - Hispanic or Latino,% All Students (Peer Districts) - Hispanic or Latino,,% Students enrolled in Accelerated Placement Multiple Subjects - Asian
+222,% All Students (Peer Districts) - Hispanic or Latino4,% All Students (Peer Districts) - Hispanic or Latino4,,% Students enrolled in Accelerated Placement Multiple Subjects - Black
+223,% All Students (Peer Districts) - Nat Haw/Other Pac Isndr,% All Students (Peer Districts) - Nat Haw/Other Pac Isndr,,% Students enrolled in Accelerated Placement Multiple Subjects - CWD
+224,% All Students (Peer Districts) - Nat Haw/Other Pac Isndr6,% All Students (Peer Districts) - Nat Haw/Other Pac Isndr6,,% Students enrolled in Accelerated Placement Multiple Subjects - EL
+225,% All Students (Peer Districts) - Two or More Races,% All Students (Peer Districts) - Two or More Races,,% Students enrolled in Accelerated Placement Multiple Subjects - Female
+226,% All Students (Peer Districts) - Two or More Races8,% All Students (Peer Districts) - Two or More Races8,,% Students enrolled in Accelerated Placement Multiple Subjects - Hawaiian/Pac Islander
+227,% All Students (Peer Districts) - White,% All Students (Peer Districts) - White,,% Students enrolled in Accelerated Placement Multiple Subjects - Hispanic
+228,% All Students with IEP (Peer District) - Autism,% All Students with IEP (Peer District) - Autism,,% Students enrolled in Accelerated Placement Multiple Subjects - Homeless
+229,% All Students with IEP (Peer District) - Deaf-Blindness,% All Students with IEP (Peer District) - Deaf-Blindness,,% Students enrolled in Accelerated Placement Multiple Subjects - IEP
+230,% All Students with IEP (Peer District) - Deafness,% All Students with IEP (Peer District) - Deafness,,% Students enrolled in Accelerated Placement Multiple Subjects - LowIncome
+231,% All Students with IEP (Peer District) - Developmental Delay,% All Students with IEP (Peer District) - Developmental Delay,,% Students enrolled in Accelerated Placement Multiple Subjects - Male 
+232,% All Students with IEP (Peer District) - Emotional Disability,% All Students with IEP (Peer District) - Emotional Disability,,% Students enrolled in Accelerated Placement Multiple Subjects - MultiRace
+233,% All Students with IEP (Peer District) - Hearing Impairment,% All Students with IEP (Peer District) - Hearing Impairment,,% Students enrolled in Accelerated Placement Multiple Subjects - White
+234,% All Students with IEP (Peer District) - Intellectual Disability,% All Students with IEP (Peer District) - Intellectual Disability,,% Students enrolled in Accelerated Placement Whole Grade - All
+235,% All Students with IEP (Peer District) - Multiple Disabilities,% All Students with IEP (Peer District) - Multiple Disabilities,,% Students enrolled in Accelerated Placement Whole Grade - Am Ind/Alaska Nat
+236,% All Students with IEP (Peer District) - Orthopedic Impairment,% All Students with IEP (Peer District) - Orthopedic Impairment,,% Students enrolled in Accelerated Placement Whole Grade - Asian
+237,% All Students with IEP (Peer District) - Other Health Impairment,% All Students with IEP (Peer District) - Other Health Impairment,,% Students enrolled in Accelerated Placement Whole Grade - Black
+238,% All Students with IEP (Peer District) - Specific Learning Disability,% All Students with IEP (Peer District) - Specific Learning Disability,,% Students enrolled in Accelerated Placement Whole Grade - CWD
+239,% All Students with IEP (Peer District) - Speech or Language Impairment,% All Students with IEP (Peer District) - Speech or Language Impairment,,% Students enrolled in Accelerated Placement Whole Grade - EL
+240,% All Students with IEP (Peer District) - Traumatic Brain Injury,% All Students with IEP (Peer District) - Traumatic Brain Injury,,% Students enrolled in Accelerated Placement Whole Grade - Female
+241,% All Students with IEP (Peer District) - Visual Impairment,% All Students with IEP (Peer District) - Visual Impairment,,% Students enrolled in Accelerated Placement Whole Grade - Hawaiian/Pac Islander
+242,% All Students with IEP (Peer District) - White,% All Students with IEP (Peer District) - White,,% Students enrolled in Accelerated Placement Whole Grade - Hispanic
+243,% All Students with IEP - Autism,% All Students with IEP - Autism,,% Students enrolled in Accelerated Placement Whole Grade - Homeless
+244,% All Students with IEP - Deaf-Blindness,% All Students with IEP - Deaf-Blindness,,% Students enrolled in Accelerated Placement Whole Grade - IEP
+245,% All Students with IEP - Deafness,% All Students with IEP - Deafness,,% Students enrolled in Accelerated Placement Whole Grade - LowIncome
+246,% All Students with IEP - Developmental Delay,% All Students with IEP - Developmental Delay,,% Students enrolled in Accelerated Placement Whole Grade - Male 
+247,% All Students with IEP - Emotional Disability,% All Students with IEP - Emotional Disability,,% Students enrolled in Accelerated Placement Whole Grade - MultiRace
+248,% All Students with IEP - Hearing Impairment,% All Students with IEP - Hearing Impairment,,% Students enrolled in Accelerated Placement Whole Grade - White
+249,% All Students with IEP - Intellectual Disability,% All Students with IEP - Intellectual Disability,,% Students enrolled in Advanced Placement Coursework - All
+250,% All Students with IEP - Multiple Disabilities,% All Students with IEP - Multiple Disabilities,,% Students enrolled in Advanced Placement Coursework - Am Ind/Alaska Nat
+251,% All Students with IEP - Orthopedic Impairment,% All Students with IEP - Orthopedic Impairment,,% Students enrolled in Advanced Placement Coursework - Asian
+252,% All Students with IEP - Other Health Impairment,% All Students with IEP - Other Health Impairment,,% Students enrolled in Advanced Placement Coursework - Black
+253,% All Students with IEP - Specific Learning Disability,% All Students with IEP - Specific Learning Disability,,% Students enrolled in Advanced Placement Coursework - CWD
+254,% All Students with IEP - Speech or Language Impairment,% All Students with IEP - Speech or Language Impairment,,% Students enrolled in Advanced Placement Coursework - EL
+255,% All Students with IEP - Traumatic Brain Injury,% All Students with IEP - Traumatic Brain Injury,,% Students enrolled in Advanced Placement Coursework - Female
+256,% All Students with IEP - Visual Impairment,% All Students with IEP - Visual Impairment,,% Students enrolled in Advanced Placement Coursework - Hawaiian/Pac Islander
+257,% CRDC Advanced Placement Coursework,% CRDC Advanced Placement Coursework,,% Students enrolled in Advanced Placement Coursework - Hispanic
+258,% CRDC Chronic Absenteeism,% CRDC Chronic Absenteeism,,% Students enrolled in Advanced Placement Coursework - Homeless
+259,% CRDC Dual Credeit Courses,% CRDC Dual Credeit Courses,,% Students enrolled in Advanced Placement Coursework - IEP
+260,% CRDC Enrolled PreK,% CRDC Enrolled PreK,,% Students enrolled in Advanced Placement Coursework - LowIncome
+261,% CRDC Expulsions,% CRDC Expulsions,,% Students enrolled in Advanced Placement Coursework - Male 
+262,% CRDC IB Course,% CRDC IB Course,,% Students enrolled in Advanced Placement Coursework - MultiRace
+263,% CRDC In-School Suspensions,% CRDC In-School Suspensions,,% Students enrolled in Advanced Placement Coursework - White
+264,% CRDC Incidents of Violence,% CRDC Incidents of Violence,,% Students enrolled in Dual Credit Coursework - All
+265,% CRDC Out-of-School Suspensions,% CRDC Out-of-School Suspensions,,% Students enrolled in Dual Credit Coursework - Am Ind/Alaska Nat
+266,% CRDC Referral to Law Enforcement,% CRDC Referral to Law Enforcement,,% Students enrolled in Dual Credit Coursework - Asian
+267,% CRDC School Related Arrests,% CRDC School Related Arrests,,% Students enrolled in Dual Credit Coursework - Black
+268,% Community College Remediation,% Community College Remediation,,% Students enrolled in Dual Credit Coursework - CWD
+269,% Community College Remediation - Communication,% Community College Remediation - Communication,,% Students enrolled in Dual Credit Coursework - EL
+270,% Community College Remediation - Math,% Community College Remediation - Math,,% Students enrolled in Dual Credit Coursework - Female
+271,% Community College Remediation - Reading,% Community College Remediation - Reading,,% Students enrolled in Dual Credit Coursework - Hawaiian/Pac Islander
+272,% EC (PD) receiving Majority Services Inside EC Program,% EC (PD) receiving Majority Services Inside EC Program,,% Students enrolled in Dual Credit Coursework - Hispanic
+273,% EC (PD) receiving Majority Services Inside EC Program - Am Ind/Alaska Nat,% EC (PD) receiving Majority Services Inside EC Program - Am Ind/Alaska Nat,,% Students enrolled in Dual Credit Coursework - Homeless
+274,% EC (PD) receiving Majority Services Inside EC Program - Asian,% EC (PD) receiving Majority Services Inside EC Program - Asian,,% Students enrolled in Dual Credit Coursework - IEP
+275,% EC (PD) receiving Majority Services Inside EC Program - Autism,% EC (PD) receiving Majority Services Inside EC Program - Autism,,% Students enrolled in Dual Credit Coursework - LowIncome
+276,% EC (PD) receiving Majority Services Inside EC Program - Black or African American,% EC (PD) receiving Majority Services Inside EC Program - Black or African American,,% Students enrolled in Dual Credit Coursework - Male 
+277,% EC (PD) receiving Majority Services Inside EC Program - Developmental Delay,% EC (PD) receiving Majority Services Inside EC Program - Developmental Delay,,% Students enrolled in Dual Credit Coursework - MultiRace
+278,% EC (PD) receiving Majority Services Inside EC Program - Emotional Disability,% EC (PD) receiving Majority Services Inside EC Program - Emotional Disability,,% Students enrolled in Dual Credit Coursework - White
+279,% EC (PD) receiving Majority Services Inside EC Program - Hispanic or Latino,% EC (PD) receiving Majority Services Inside EC Program - Hispanic or Latino,,% Students enrolled in IB Coursework - All
+280,% EC (PD) receiving Majority Services Inside EC Program - Intellectual Disability,% EC (PD) receiving Majority Services Inside EC Program - Intellectual Disability,,% Students enrolled in IB Coursework - Am Ind/Alaska Nat
+281,% EC (PD) receiving Majority Services Inside EC Program - Nat Haw/Other Pac Isndr,% EC (PD) receiving Majority Services Inside EC Program - Nat Haw/Other Pac Isndr,,% Students enrolled in IB Coursework - Asian
+282,% EC (PD) receiving Majority Services Inside EC Program - Other Health Impairment,% EC (PD) receiving Majority Services Inside EC Program - Other Health Impairment,,% Students enrolled in IB Coursework - Black
+283,% EC (PD) receiving Majority Services Inside EC Program - Specific Learning Disability,% EC (PD) receiving Majority Services Inside EC Program - Specific Learning Disability,,% Students enrolled in IB Coursework - CWD
+284,% EC (PD) receiving Majority Services Inside EC Program - Speech or Language Impairment,% EC (PD) receiving Majority Services Inside EC Program - Speech or Language Impairment,,% Students enrolled in IB Coursework - EL
+285,% EC (PD) receiving Majority Services Inside EC Program - Two or More Races,% EC (PD) receiving Majority Services Inside EC Program - Two or More Races,,% Students enrolled in IB Coursework - Female
+286,% EC (PD) receiving Majority Services Inside EC Program - White,% EC (PD) receiving Majority Services Inside EC Program - White,,% Students enrolled in IB Coursework - Hawaiian/Pac Islander
+287,% EC (PD) receiving Majority Services Outside EC Program,% EC (PD) receiving Majority Services Outside EC Program,,% Students enrolled in IB Coursework - Hispanic
+288,% EC (PD) receiving Majority Services Outside EC Program - Am Ind/Alaska Nat,% EC (PD) receiving Majority Services Outside EC Program - Am Ind/Alaska Nat,,% Students enrolled in IB Coursework - Homeless
+289,% EC (PD) receiving Majority Services Outside EC Program - Asian,% EC (PD) receiving Majority Services Outside EC Program - Asian,,% Students enrolled in IB Coursework - IEP
+290,% EC (PD) receiving Majority Services Outside EC Program - Autism,% EC (PD) receiving Majority Services Outside EC Program - Autism,,% Students enrolled in IB Coursework - LowIncome
+291,% EC (PD) receiving Majority Services Outside EC Program - Black or African American,% EC (PD) receiving Majority Services Outside EC Program - Black or African American,,% Students enrolled in IB Coursework - Male 
+292,% EC (PD) receiving Majority Services Outside EC Program - Developmental Delay,% EC (PD) receiving Majority Services Outside EC Program - Developmental Delay,,% Students enrolled in IB Coursework - MultiRace
+293,% EC (PD) receiving Majority Services Outside EC Program - Emotional Disability,% EC (PD) receiving Majority Services Outside EC Program - Emotional Disability,,% Students enrolled in IB Coursework - White
+294,% EC (PD) receiving Majority Services Outside EC Program - Hispanic or Latino,% EC (PD) receiving Majority Services Outside EC Program - Hispanic or Latino,,% Students in Enriched or Honors course - All
+295,% EC (PD) receiving Majority Services Outside EC Program - Intellectual Disability,% EC (PD) receiving Majority Services Outside EC Program - Intellectual Disability,,% Students in Enriched or Honors course - Am Ind/Alaska Nat
+296,% EC (PD) receiving Majority Services Outside EC Program - Nat Haw/Other Pac Isndr,% EC (PD) receiving Majority Services Outside EC Program - Nat Haw/Other Pac Isndr,,% Students in Enriched or Honors course - Asian
+297,% EC (PD) receiving Majority Services Outside EC Program - Other Health Impairment,% EC (PD) receiving Majority Services Outside EC Program - Other Health Impairment,,% Students in Enriched or Honors course - Black
+298,% EC (PD) receiving Majority Services Outside EC Program - Specific Learning Disability,% EC (PD) receiving Majority Services Outside EC Program - Specific Learning Disability,,% Students in Enriched or Honors course - CWD
+299,% EC (PD) receiving Majority Services Outside EC Program - Speech or Language Impairment,% EC (PD) receiving Majority Services Outside EC Program - Speech or Language Impairment,,% Students in Enriched or Honors course - EL
+300,% EC (PD) receiving Majority Services Outside EC Program - Two or More Races,% EC (PD) receiving Majority Services Outside EC Program - Two or More Races,,% Students in Enriched or Honors course - Female
+301,% EC (PD) receiving Majority Services Outside EC Program - White,% EC (PD) receiving Majority Services Outside EC Program - White,,% Students in Enriched or Honors course - Hawaiian/Pac Islander
+302,% EC (PD) receiving Majority Services from a Service Provider,% EC (PD) receiving Majority Services from a Service Provider,,% Students in Enriched or Honors course - Hispanic
+303,% EC (PD) receiving Majority Services from a Service Provider - Am Ind/Alaska Nat,% EC (PD) receiving Majority Services from a Service Provider - Am Ind/Alaska Nat,,% Students in Enriched or Honors course - Homeless
+304,% EC (PD) receiving Majority Services from a Service Provider - Asian,% EC (PD) receiving Majority Services from a Service Provider - Asian,,% Students in Enriched or Honors course - IEP
+305,% EC (PD) receiving Majority Services from a Service Provider - Autism,% EC (PD) receiving Majority Services from a Service Provider - Autism,,% Students in Enriched or Honors course - LowIncome
+306,% EC (PD) receiving Majority Services from a Service Provider - Black or African American,% EC (PD) receiving Majority Services from a Service Provider - Black or African American,,% Students in Enriched or Honors course - Male 
+307,% EC (PD) receiving Majority Services from a Service Provider - Developmental Delay,% EC (PD) receiving Majority Services from a Service Provider - Developmental Delay,,% Students in Enriched or Honors course - MultiRace
+308,% EC (PD) receiving Majority Services from a Service Provider - Emotional Disability,% EC (PD) receiving Majority Services from a Service Provider - Emotional Disability,,% Students in Enriched or Honors course - White
+309,% EC (PD) receiving Majority Services from a Service Provider - Hispanic or Latino,% EC (PD) receiving Majority Services from a Service Provider - Hispanic or Latino,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - American Indian or Alaska Native
+310,% EC (PD) receiving Majority Services from a Service Provider - Intellectual Disability,% EC (PD) receiving Majority Services from a Service Provider - Intellectual Disability,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Asian
+311,% EC (PD) receiving Majority Services from a Service Provider - Nat Haw/Other Pac Isndr,% EC (PD) receiving Majority Services from a Service Provider - Nat Haw/Other Pac Isndr,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Black or African American
+312,% EC (PD) receiving Majority Services from a Service Provider - Other Health Impairment,% EC (PD) receiving Majority Services from a Service Provider - Other Health Impairment,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - EL
+313,% EC (PD) receiving Majority Services from a Service Provider - Specific Learning Disability,% EC (PD) receiving Majority Services from a Service Provider - Specific Learning Disability,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Female
+314,% EC (PD) receiving Majority Services from a Service Provider - Speech or Language Impairment,% EC (PD) receiving Majority Services from a Service Provider - Speech or Language Impairment,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Hispanic or Latino
+315,% EC (PD) receiving Majority Services from a Service Provider - Two or More Races,% EC (PD) receiving Majority Services from a Service Provider - Two or More Races,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - IEP
+316,% EC (PD) receiving Majority Services from a Service Provider - White,% EC (PD) receiving Majority Services from a Service Provider - White,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Low Income
+317,% EC (PD) receiving Majority Services in Separate Class/Facility - White,% EC (PD) receiving Majority Services in Separate Class/Facility - White,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Male
+318,% EC (PD) receiving Majority Services in separate Class/Facility,% EC (PD) receiving Majority Services in separate Class/Facility,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Native Hawaiian or Other Pacific Islander
+319,% EC (PD) receiving Majority Services in separate Class/Facility - Am Ind/Alaska Nat,% EC (PD) receiving Majority Services in separate Class/Facility - Am Ind/Alaska Nat,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Total
+320,% EC (PD) receiving Majority Services in separate Class/Facility - Asian,% EC (PD) receiving Majority Services in separate Class/Facility - Asian,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - Two or More Race
+321,% EC (PD) receiving Majority Services in separate Class/Facility - Autism,% EC (PD) receiving Majority Services in separate Class/Facility - Autism,,% of Students Assessed for Giftedness Taught by Gifted-endorsed Teachers  - White
+322,% EC (PD) receiving Majority Services in separate Class/Facility - Black or African American,% EC (PD) receiving Majority Services in separate Class/Facility - Black or African American,,Adminstrator Percentage - Am Ind/Alaska Nat
+323,% EC (PD) receiving Majority Services in separate Class/Facility - Developmental Delay,% EC (PD) receiving Majority Services in separate Class/Facility - Developmental Delay,,Adminstrator Percentage - Am Ind/Alaska Nat2
+324,% EC (PD) receiving Majority Services in separate Class/Facility - Emotional Disability,% EC (PD) receiving Majority Services in separate Class/Facility - Emotional Disability,,Adminstrator Percentage - Asian
+325,% EC (PD) receiving Majority Services in separate Class/Facility - Hispanic or Latino,% EC (PD) receiving Majority Services in separate Class/Facility - Hispanic or Latino,,Adminstrator Percentage - Black
+326,% EC (PD) receiving Majority Services in separate Class/Facility - Intellectual Disability,% EC (PD) receiving Majority Services in separate Class/Facility - Intellectual Disability,,Adminstrator Percentage - Female
+327,% EC (PD) receiving Majority Services in separate Class/Facility - Nat Haw/Other Pac Isndr,% EC (PD) receiving Majority Services in separate Class/Facility - Nat Haw/Other Pac Isndr,,Adminstrator Percentage - Hawaiian/Pac Islander
+328,% EC (PD) receiving Majority Services in separate Class/Facility - Other Health Impairment,% EC (PD) receiving Majority Services in separate Class/Facility - Other Health Impairment,,Adminstrator Percentage - Hispanic
+329,% EC (PD) receiving Majority Services in separate Class/Facility - Specific Learning Disability,% EC (PD) receiving Majority Services in separate Class/Facility - Specific Learning Disability,,Adminstrator Percentage - Male
+330,% EC (PD) receiving Majority Services in separate Class/Facility - Speech or Language Impairment,% EC (PD) receiving Majority Services in separate Class/Facility - Speech or Language Impairment,,Adminstrator Percentage - MultiRace
+331,% EC (PD) receiving Majority Services in separate Class/Facility - Two or More Races,% EC (PD) receiving Majority Services in separate Class/Facility - Two or More Races,,Adminstrator Percentage - MultiRace3
+332,% EC (PD) receiving Majority Services in their Home School,% EC (PD) receiving Majority Services in their Home School,,Adminstrator Percentage - White
+333,% EC (PD) receiving Majority Services in their Home School - Am Ind/Alaska Nat,% EC (PD) receiving Majority Services in their Home School - Am Ind/Alaska Nat,,Avg Class Size - All Grades
+334,% EC (PD) receiving Majority Services in their Home School - Asian,% EC (PD) receiving Majority Services in their Home School - Asian,,State House District
+335,% EC (PD) receiving Majority Services in their Home School - Autism,% EC (PD) receiving Majority Services in their Home School - Autism,,
+336,% EC (PD) receiving Majority Services in their Home School - Black or African American,% EC (PD) receiving Majority Services in their Home School - Black or African American,,
+337,% EC (PD) receiving Majority Services in their Home School - Developmental Delay,% EC (PD) receiving Majority Services in their Home School - Developmental Delay,,
+338,% EC (PD) receiving Majority Services in their Home School - Emotional Disability,% EC (PD) receiving Majority Services in their Home School - Emotional Disability,,
+339,% EC (PD) receiving Majority Services in their Home School - Hispanic or Latino,% EC (PD) receiving Majority Services in their Home School - Hispanic or Latino,,
+340,% EC (PD) receiving Majority Services in their Home School - Intellectual Disability,% EC (PD) receiving Majority Services in their Home School - Intellectual Disability,,
+341,% EC (PD) receiving Majority Services in their Home School - Nat Haw/Other Pac Isndr,% EC (PD) receiving Majority Services in their Home School - Nat Haw/Other Pac Isndr,,
+342,% EC (PD) receiving Majority Services in their Home School - Other Health Impairment,% EC (PD) receiving Majority Services in their Home School - Other Health Impairment,,
+343,% EC (PD) receiving Majority Services in their Home School - Specific Learning Disability,% EC (PD) receiving Majority Services in their Home School - Specific Learning Disability,,
+344,% EC (PD) receiving Majority Services in their Home School - Speech or Language Impairment,% EC (PD) receiving Majority Services in their Home School - Speech or Language Impairment,,
+345,% EC (PD) receiving Majority Services in their Home School - Two or More Races,% EC (PD) receiving Majority Services in their Home School - Two or More Races,,
+346,% EC (PD) receiving Majority Services in their Home School - White,% EC (PD) receiving Majority Services in their Home School - White,,
+347,% Early Childhood Students receiving Majority Services Inside EC Program,% Early Childhood Students receiving Majority Services Inside EC Program,,
+348,% Early Childhood Students receiving Majority Services Inside EC Program - Am Ind/Alaska Nat,% Early Childhood Students receiving Majority Services Inside EC Program - Am Ind/Alaska Nat,,
+349,% Early Childhood Students receiving Majority Services Inside EC Program - Asian,% Early Childhood Students receiving Majority Services Inside EC Program - Asian,,
+350,% Early Childhood Students receiving Majority Services Inside EC Program - Autism,% Early Childhood Students receiving Majority Services Inside EC Program - Autism,,
+351,% Early Childhood Students receiving Majority Services Inside EC Program - Black or African American,% Early Childhood Students receiving Majority Services Inside EC Program - Black or African American,,
+352,% Early Childhood Students receiving Majority Services Inside EC Program - Developmental Delay,% Early Childhood Students receiving Majority Services Inside EC Program - Developmental Delay,,
+353,% Early Childhood Students receiving Majority Services Inside EC Program - Emotional Disability,% Early Childhood Students receiving Majority Services Inside EC Program - Emotional Disability,,
+354,% Early Childhood Students receiving Majority Services Inside EC Program - Hispanic or Latino,% Early Childhood Students receiving Majority Services Inside EC Program - Hispanic or Latino,,
+355,% Early Childhood Students receiving Majority Services Inside EC Program - Intellectual Disability,% Early Childhood Students receiving Majority Services Inside EC Program - Intellectual Disability,,
+356,% Early Childhood Students receiving Majority Services Inside EC Program - Nat Haw/Other Pac Isndr,% Early Childhood Students receiving Majority Services Inside EC Program - Nat Haw/Other Pac Isndr,,
+357,% Early Childhood Students receiving Majority Services Inside EC Program - Other Health Impairment,% Early Childhood Students receiving Majority Services Inside EC Program - Other Health Impairment,,
+358,% Early Childhood Students receiving Majority Services Inside EC Program - Specific Learning Disability,% Early Childhood Students receiving Majority Services Inside EC Program - Specific Learning Disability,,
+359,% Early Childhood Students receiving Majority Services Inside EC Program - Speech or Language Impairment,% Early Childhood Students receiving Majority Services Inside EC Program - Speech or Language Impairment,,
+360,% Early Childhood Students receiving Majority Services Inside EC Program - Two or More Races,% Early Childhood Students receiving Majority Services Inside EC Program - Two or More Races,,
+361,% Early Childhood Students receiving Majority Services Inside EC Program - White,% Early Childhood Students receiving Majority Services Inside EC Program - White,,
+362,% Early Childhood Students receiving Majority Services Outside EC Program,% Early Childhood Students receiving Majority Services Outside EC Program,,
+363,% Early Childhood Students receiving Majority Services Outside EC Program - Am Ind/Alaska Nat,% Early Childhood Students receiving Majority Services Outside EC Program - Am Ind/Alaska Nat,,
+364,% Early Childhood Students receiving Majority Services Outside EC Program - Asian,% Early Childhood Students receiving Majority Services Outside EC Program - Asian,,
+365,% Early Childhood Students receiving Majority Services Outside EC Program - Autism,% Early Childhood Students receiving Majority Services Outside EC Program - Autism,,
+366,% Early Childhood Students receiving Majority Services Outside EC Program - Black or African American,% Early Childhood Students receiving Majority Services Outside EC Program - Black or African American,,
+367,% Early Childhood Students receiving Majority Services Outside EC Program - Developmental Delay,% Early Childhood Students receiving Majority Services Outside EC Program - Developmental Delay,,
+368,% Early Childhood Students receiving Majority Services Outside EC Program - Emotional Disability,% Early Childhood Students receiving Majority Services Outside EC Program - Emotional Disability,,
+369,% Early Childhood Students receiving Majority Services Outside EC Program - Hispanic or Latino,% Early Childhood Students receiving Majority Services Outside EC Program - Hispanic or Latino,,
+370,% Early Childhood Students receiving Majority Services Outside EC Program - Intellectual Disability,% Early Childhood Students receiving Majority Services Outside EC Program - Intellectual Disability,,
+371,% Early Childhood Students receiving Majority Services Outside EC Program - Nat Haw/Other Pac Isndr,% Early Childhood Students receiving Majority Services Outside EC Program - Nat Haw/Other Pac Isndr,,
+372,% Early Childhood Students receiving Majority Services Outside EC Program - Other Health Impairment,% Early Childhood Students receiving Majority Services Outside EC Program - Other Health Impairment,,
+373,% Early Childhood Students receiving Majority Services Outside EC Program - Specific Learning Disability,% Early Childhood Students receiving Majority Services Outside EC Program - Specific Learning Disability,,
+374,% Early Childhood Students receiving Majority Services Outside EC Program - Speech or Language Impairment,% Early Childhood Students receiving Majority Services Outside EC Program - Speech or Language Impairment,,
+375,% Early Childhood Students receiving Majority Services Outside EC Program - Two or More Races,% Early Childhood Students receiving Majority Services Outside EC Program - Two or More Races,,
+376,% Early Childhood Students receiving Majority Services Outside EC Program - White,% Early Childhood Students receiving Majority Services Outside EC Program - White,,
+377,% Early Childhood Students receiving Majority Services from a Service Provider,% Early Childhood Students receiving Majority Services from a Service Provider,,
+378,% Early Childhood Students receiving Majority Services from a Service Provider - Am Ind/Alaska Nat,% Early Childhood Students receiving Majority Services from a Service Provider - Am Ind/Alaska Nat,,
+379,% Early Childhood Students receiving Majority Services from a Service Provider - Asian,% Early Childhood Students receiving Majority Services from a Service Provider - Asian,,
+380,% Early Childhood Students receiving Majority Services from a Service Provider - Autism,% Early Childhood Students receiving Majority Services from a Service Provider - Autism,,
+381,% Early Childhood Students receiving Majority Services from a Service Provider - Black or African American,% Early Childhood Students receiving Majority Services from a Service Provider - Black or African American,,
+382,% Early Childhood Students receiving Majority Services from a Service Provider - Developmental Delay,% Early Childhood Students receiving Majority Services from a Service Provider - Developmental Delay,,
+383,% Early Childhood Students receiving Majority Services from a Service Provider - Emotional Disability,% Early Childhood Students receiving Majority Services from a Service Provider - Emotional Disability,,
+384,% Early Childhood Students receiving Majority Services from a Service Provider - Hispanic or Latino,% Early Childhood Students receiving Majority Services from a Service Provider - Hispanic or Latino,,
+385,% Early Childhood Students receiving Majority Services from a Service Provider - Intellectual Disability,% Early Childhood Students receiving Majority Services from a Service Provider - Intellectual Disability,,
+386,% Early Childhood Students receiving Majority Services from a Service Provider - Nat Haw/Other Pac Isndr,% Early Childhood Students receiving Majority Services from a Service Provider - Nat Haw/Other Pac Isndr,,
+387,% Early Childhood Students receiving Majority Services from a Service Provider - Other Health Impairment,% Early Childhood Students receiving Majority Services from a Service Provider - Other Health Impairment,,
+388,% Early Childhood Students receiving Majority Services from a Service Provider - Specific Learning Disability,% Early Childhood Students receiving Majority Services from a Service Provider - Specific Learning Disability,,
+389,% Early Childhood Students receiving Majority Services from a Service Provider - Speech or Language Impairment,% Early Childhood Students receiving Majority Services from a Service Provider - Speech or Language Impairment,,
+390,% Early Childhood Students receiving Majority Services from a Service Provider - Two or More Races,% Early Childhood Students receiving Majority Services from a Service Provider - Two or More Races,,
+391,% Early Childhood Students receiving Majority Services from a Service Provider - White,% Early Childhood Students receiving Majority Services from a Service Provider - White,,
+392,% Early Childhood Students receiving Majority Services in Separate Class/Facility,% Early Childhood Students receiving Majority Services in Separate Class/Facility,,
+393,% Early Childhood Students receiving Majority Services in Separate Class/Facility - White,% Early Childhood Students receiving Majority Services in Separate Class/Facility - White,,
+394,% Early Childhood Students receiving Majority Services in separate Class/Facility - Am Ind/Alaska Nat,% Early Childhood Students receiving Majority Services in separate Class/Facility - Am Ind/Alaska Nat,,
+395,% Early Childhood Students receiving Majority Services in separate Class/Facility - Asian,% Early Childhood Students receiving Majority Services in separate Class/Facility - Asian,,
+396,% Early Childhood Students receiving Majority Services in separate Class/Facility - Autism,% Early Childhood Students receiving Majority Services in separate Class/Facility - Autism,,
+397,% Early Childhood Students receiving Majority Services in separate Class/Facility - Black or African American,% Early Childhood Students receiving Majority Services in separate Class/Facility - Black or African American,,
+398,% Early Childhood Students receiving Majority Services in separate Class/Facility - Developmental Delay,% Early Childhood Students receiving Majority Services in separate Class/Facility - Developmental Delay,,
+399,% Early Childhood Students receiving Majority Services in separate Class/Facility - Emotional Disability,% Early Childhood Students receiving Majority Services in separate Class/Facility - Emotional Disability,,
+400,% Early Childhood Students receiving Majority Services in separate Class/Facility - Hispanic or Latino,% Early Childhood Students receiving Majority Services in separate Class/Facility - Hispanic or Latino,,
+401,% Early Childhood Students receiving Majority Services in separate Class/Facility - Intellectual Disability,% Early Childhood Students receiving Majority Services in separate Class/Facility - Intellectual Disability,,
+402,% Early Childhood Students receiving Majority Services in separate Class/Facility - Nat Haw/Other Pac Isndr,% Early Childhood Students receiving Majority Services in separate Class/Facility - Nat Haw/Other Pac Isndr,,
+403,% Early Childhood Students receiving Majority Services in separate Class/Facility - Other Health Impairment,% Early Childhood Students receiving Majority Services in separate Class/Facility - Other Health Impairment,,
+404,% Early Childhood Students receiving Majority Services in separate Class/Facility - Specific Learning Disability,% Early Childhood Students receiving Majority Services in separate Class/Facility - Specific Learning Disability,,
+405,% Early Childhood Students receiving Majority Services in separate Class/Facility - Speech or Language Impairment,% Early Childhood Students receiving Majority Services in separate Class/Facility - Speech or Language Impairment,,
+406,% Early Childhood Students receiving Majority Services in separate Class/Facility - Two or More Races,% Early Childhood Students receiving Majority Services in separate Class/Facility - Two or More Races,,
+407,% Early Childhood Students receiving Majority Services in their Home School,% Early Childhood Students receiving Majority Services in their Home School,,
+408,% Early Childhood Students receiving Majority Services in their Home School - Am Ind/Alaska Nat,% Early Childhood Students receiving Majority Services in their Home School - Am Ind/Alaska Nat,,
+409,% Early Childhood Students receiving Majority Services in their Home School - Asian,% Early Childhood Students receiving Majority Services in their Home School - Asian,,
+410,% Early Childhood Students receiving Majority Services in their Home School - Autism,% Early Childhood Students receiving Majority Services in their Home School - Autism,,
+411,% Early Childhood Students receiving Majority Services in their Home School - Black or African American,% Early Childhood Students receiving Majority Services in their Home School - Black or African American,,
+412,% Early Childhood Students receiving Majority Services in their Home School - Developmental Delay,% Early Childhood Students receiving Majority Services in their Home School - Developmental Delay,,
+413,% Early Childhood Students receiving Majority Services in their Home School - Emotional Disability,% Early Childhood Students receiving Majority Services in their Home School - Emotional Disability,,
+414,% Early Childhood Students receiving Majority Services in their Home School - Hispanic or Latino,% Early Childhood Students receiving Majority Services in their Home School - Hispanic or Latino,,
+415,% Early Childhood Students receiving Majority Services in their Home School - Intellectual Disability,% Early Childhood Students receiving Majority Services in their Home School - Intellectual Disability,,
+416,% Early Childhood Students receiving Majority Services in their Home School - Nat Haw/Other Pac Isndr,% Early Childhood Students receiving Majority Services in their Home School - Nat Haw/Other Pac Isndr,,
+417,% Early Childhood Students receiving Majority Services in their Home School - Other Health Impairment,% Early Childhood Students receiving Majority Services in their Home School - Other Health Impairment,,
+418,% Early Childhood Students receiving Majority Services in their Home School - Specific Learning Disability,% Early Childhood Students receiving Majority Services in their Home School - Specific Learning Disability,,
+419,% Early Childhood Students receiving Majority Services in their Home School - Speech or Language Impairment,% Early Childhood Students receiving Majority Services in their Home School - Speech or Language Impairment,,
+420,% Early Childhood Students receiving Majority Services in their Home School - Two or More Races,% Early Childhood Students receiving Majority Services in their Home School - Two or More Races,,
+421,% Early Childhood Students receiving Majority Services in their Home School - White,% Early Childhood Students receiving Majority Services in their Home School - White,,
+422,% Graduates enrolled in a Postsecondary Institution within 12 months,% Graduates enrolled in a Postsecondary Institution within 12 months,,
+423,% Graduates enrolled in a Postsecondary Institution within 12 months - Four-year Institution,% Graduates enrolled in a Postsecondary Institution within 12 months - Four-year Institution,,
+424,% Graduates enrolled in a Postsecondary Institution within 12 months - Private Institution,% Graduates enrolled in a Postsecondary Institution within 12 months - Private Institution,,
+425,% Graduates enrolled in a Postsecondary Institution within 12 months - Public Institition,% Graduates enrolled in a Postsecondary Institution within 12 months - Public Institition,,
+426,% Graduates enrolled in a Postsecondary Institution within 12 months - Trade/Vocational School,% Graduates enrolled in a Postsecondary Institution within 12 months - Trade/Vocational School,,
+427,% Graduates enrolled in a Postsecondary Institution within 12 months - Two-year Institution,% Graduates enrolled in a Postsecondary Institution within 12 months - Two-year Institution,,
+428,% Graduates enrolled in a Postsecondary Institution within 16 months,% Graduates enrolled in a Postsecondary Institution within 16 months,,
+429,% Graduates enrolled in a Postsecondary Institution within 16 months - Four-year Institution,% Graduates enrolled in a Postsecondary Institution within 16 months - Four-year Institution,,
+430,% Graduates enrolled in a Postsecondary Institution within 16 months - Private Institution,% Graduates enrolled in a Postsecondary Institution within 16 months - Private Institution,,
+431,% Graduates enrolled in a Postsecondary Institution within 16 months - Public Institition,% Graduates enrolled in a Postsecondary Institution within 16 months - Public Institition,,
+432,% Graduates enrolled in a Postsecondary Institution within 16 months - Trade/Vocational School,% Graduates enrolled in a Postsecondary Institution within 16 months - Trade/Vocational School,,
+433,% Graduates enrolled in a Postsecondary Institution within 16 months - Two-year Institution,% Graduates enrolled in a Postsecondary Institution within 16 months - Two-year Institution,,
+434,% Novice Teachers,% Novice Teachers,,
+435,% Novice Teachers - High Poverty Schools,% Novice Teachers - High Poverty Schools,,
+436,% Novice Teachers - Low Poverty Schools,% Novice Teachers - Low Poverty Schools,,
+437,% Student Enrollment - American Indian or Alaska Native,% Student Enrollment - American Indian or Alaska Native,,
+438,% Student Enrollment - Asian,% Student Enrollment - Asian,,
+439,% Student Enrollment - Black or African American,% Student Enrollment - Black or African American,,
+440,% Student Enrollment - Children with Disabilities,% Student Enrollment - Children with Disabilities,,
+441,% Student Enrollment - EL,% Student Enrollment - EL,,
+442,% Student Enrollment - Hispanic or Latino,% Student Enrollment - Hispanic or Latino,,
+443,% Student Enrollment - Homeless,% Student Enrollment - Homeless,,
+444,% Student Enrollment - IEP,% Student Enrollment - IEP,,
+445,% Student Enrollment - Low Income,% Student Enrollment - Low Income,,
+446,% Student Enrollment - Native Hawaiian or Other Pacific Islander,% Student Enrollment - Native Hawaiian or Other Pacific Islander,,
+447,% Student Enrollment - Two or More Races,% Student Enrollment - Two or More Races,,
+448,% Student Enrollment - White,% Student Enrollment - White,,
+449,% Students Assessed for Giftedness  - American Indian or Alaska Native,% Students Assessed for Giftedness  - American Indian or Alaska Native,,
+450,% Students Assessed for Giftedness  - Asian,% Students Assessed for Giftedness  - Asian,,
+451,% Students Assessed for Giftedness  - Black or African American,% Students Assessed for Giftedness  - Black or African American,,
+452,% Students Assessed for Giftedness  - EL,% Students Assessed for Giftedness  - EL,,
+453,% Students Assessed for Giftedness  - Female,% Students Assessed for Giftedness  - Female,,
+454,% Students Assessed for Giftedness  - Hispanic or Latino,% Students Assessed for Giftedness  - Hispanic or Latino,,
+455,% Students Assessed for Giftedness  - IEP,% Students Assessed for Giftedness  - IEP,,
+456,% Students Assessed for Giftedness  - Low Income,% Students Assessed for Giftedness  - Low Income,,
+457,% Students Assessed for Giftedness  - Male,% Students Assessed for Giftedness  - Male,,
+458,% Students Assessed for Giftedness  - Native Hawaiian or Other Pacific Islander,% Students Assessed for Giftedness  - Native Hawaiian or Other Pacific Islander,,
+459,% Students Assessed for Giftedness  - Total,% Students Assessed for Giftedness  - Total,,
+460,% Students Assessed for Giftedness  - Two or More Race,% Students Assessed for Giftedness  - Two or More Race,,
+461,% Students Assessed for Giftedness  - White,% Students Assessed for Giftedness  - White,,
+462,% Students Identified as Gifted  - American Indian or Alaska Native,% Students Identified as Gifted  - American Indian or Alaska Native,,
+463,% Students Identified as Gifted  - Asian,% Students Identified as Gifted  - Asian,,
+464,% Students Identified as Gifted  - Black or African American,% Students Identified as Gifted  - Black or African American,,
+465,% Students Identified as Gifted  - EL,% Students Identified as Gifted  - EL,,
+466,% Students Identified as Gifted  - Female,% Students Identified as Gifted  - Female,,
+467,% Students Identified as Gifted  - Hispanic or Latino,% Students Identified as Gifted  - Hispanic or Latino,,
+468,% Students Identified as Gifted  - IEP,% Students Identified as Gifted  - IEP,,
+469,% Students Identified as Gifted  - Low Income,% Students Identified as Gifted  - Low Income,,
+470,% Students Identified as Gifted  - Male,% Students Identified as Gifted  - Male,,
+471,% Students Identified as Gifted  - Native Hawaiian or Other Pacific Islander,% Students Identified as Gifted  - Native Hawaiian or Other Pacific Islander,,
+472,% Students Identified as Gifted  - Total,% Students Identified as Gifted  - Total,,
+473,% Students Identified as Gifted  - Two or More Race,% Students Identified as Gifted  - Two or More Race,,
+474,% Students Identified as Gifted  - White,% Students Identified as Gifted  - White,,
+475,% Students with Autism (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Autism (Peer District) served in Gen. Ed. Room 40-79% of day,,
+476,% Students with Autism (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Autism (Peer District) served in Gen. Ed. Room 80% or more of day,,
+477,% Students with Autism (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Autism (Peer District) served in Gen. Ed. Room less than 40% of day,,
+478,% Students with Autism (Peer District) served in Separate Facility,% Students with Autism (Peer District) served in Separate Facility,,
+479,% Students with Autism served in Gen. Ed. Room 40-79% of day,% Students with Autism served in Gen. Ed. Room 40-79% of day,,
+480,% Students with Autism served in Gen. Ed. Room 80% or more of day,% Students with Autism served in Gen. Ed. Room 80% or more of day,,
+481,% Students with Autism served in Gen. Ed. Room less than 40% of day,% Students with Autism served in Gen. Ed. Room less than 40% of day,,
+482,% Students with Autism served in Separate Facility,% Students with Autism served in Separate Facility,,
+483,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room 40-79% of day,,
+484,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room 80% or more of day,,
+485,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Emotional Disability (Peer District) served in Gen. Ed. Room less than 40% of day,,
+486,% Students with Emotional Disability (Peer District) served in Separate Facility,% Students with Emotional Disability (Peer District) served in Separate Facility,,
+487,% Students with Emotional Disability served in Gen. Ed. Room 40-79% of day,% Students with Emotional Disability served in Gen. Ed. Room 40-79% of day,,
+488,% Students with Emotional Disability served in Gen. Ed. Room 80% or more of day,% Students with Emotional Disability served in Gen. Ed. Room 80% or more of day,,
+489,% Students with Emotional Disability served in Gen. Ed. Room less than 40% of day,% Students with Emotional Disability served in Gen. Ed. Room less than 40% of day,,
+490,% Students with Emotional Disability served in Separate Facility,% Students with Emotional Disability served in Separate Facility,,
+491,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day,,
+492,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Am Ind/Alaska Nat,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Am Ind/Alaska Nat,,
+493,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Asian,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Asian,,
+494,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Black or African American,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Black or African American,,
+495,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Hispanic or Latino,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Hispanic or Latino,,
+496,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Nat Haw/Other Pac Isndr,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Nat Haw/Other Pac Isndr,,
+497,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Two or More Races,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - Two or More Races,,
+498,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - White,% Students with IEP (Peer District) served in Gen. Ed. Room 40-79% of day - White,,
+499,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day,,
+500,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Am Ind/Alaska Nat,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Am Ind/Alaska Nat,,
+501,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Asian,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Asian,,
+502,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Black or African American,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Black or African American,,
+503,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Hispanic or Latino,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Hispanic or Latino,,
+504,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Nat Haw/Other Pac Isndr,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Nat Haw/Other Pac Isndr,,
+505,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Two or More Races,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - Two or More Races,,
+506,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - White,% Students with IEP (Peer District) served in Gen. Ed. Room 80% or more of day - White,,
+507,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day,,
+508,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Am Ind/Alaska Nat,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Am Ind/Alaska Nat,,
+509,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Asian,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Asian,,
+510,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Black or African American,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Black or African American,,
+511,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Hispanic or Latino,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Hispanic or Latino,,
+512,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Nat Haw/Other Pac Isndr,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Nat Haw/Other Pac Isndr,,
+513,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Two or More Races,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - Two or More Races,,
+514,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - White,% Students with IEP (Peer District) served in Gen. Ed. Room less than 40% of day - White,,
+515,% Students with IEP (Peer District) served in Separate Facility,% Students with IEP (Peer District) served in Separate Facility,,
+516,% Students with IEP (Peer District) served in Separate Facility - Am Ind/Alaska Nat,% Students with IEP (Peer District) served in Separate Facility - Am Ind/Alaska Nat,,
+517,% Students with IEP (Peer District) served in Separate Facility - Asian,% Students with IEP (Peer District) served in Separate Facility - Asian,,
+518,% Students with IEP (Peer District) served in Separate Facility - Black or African American,% Students with IEP (Peer District) served in Separate Facility - Black or African American,,
+519,% Students with IEP (Peer District) served in Separate Facility - Hispanic or Latino,% Students with IEP (Peer District) served in Separate Facility - Hispanic or Latino,,
+520,% Students with IEP (Peer District) served in Separate Facility - Nat Haw/Other Pac Isndr,% Students with IEP (Peer District) served in Separate Facility - Nat Haw/Other Pac Isndr,,
+521,% Students with IEP (Peer District) served in Separate Facility - Two or More Races,% Students with IEP (Peer District) served in Separate Facility - Two or More Races,,
+522,% Students with IEP (Peer District) served in Separate Facility - White,% Students with IEP (Peer District) served in Separate Facility - White,,
+523,% Students with IEP served in Gen. Ed. Room 40-79% of day,% Students with IEP served in Gen. Ed. Room 40-79% of day,,
+524,% Students with IEP served in Gen. Ed. Room 40-79% of day - Am Ind/Alaska Nat,% Students with IEP served in Gen. Ed. Room 40-79% of day - Am Ind/Alaska Nat,,
+525,% Students with IEP served in Gen. Ed. Room 40-79% of day - Asian,% Students with IEP served in Gen. Ed. Room 40-79% of day - Asian,,
+526,% Students with IEP served in Gen. Ed. Room 40-79% of day - Black or African American,% Students with IEP served in Gen. Ed. Room 40-79% of day - Black or African American,,
+527,% Students with IEP served in Gen. Ed. Room 40-79% of day - Hispanic or Latino,% Students with IEP served in Gen. Ed. Room 40-79% of day - Hispanic or Latino,,
+528,% Students with IEP served in Gen. Ed. Room 40-79% of day - Nat Haw/Other Pac Isndr,% Students with IEP served in Gen. Ed. Room 40-79% of day - Nat Haw/Other Pac Isndr,,
+529,% Students with IEP served in Gen. Ed. Room 40-79% of day - Two or More Races,% Students with IEP served in Gen. Ed. Room 40-79% of day - Two or More Races,,
+530,% Students with IEP served in Gen. Ed. Room 40-79% of day - White,% Students with IEP served in Gen. Ed. Room 40-79% of day - White,,
+531,% Students with IEP served in Gen. Ed. Room 80% or more of day,% Students with IEP served in Gen. Ed. Room 80% or more of day,,
+532,% Students with IEP served in Gen. Ed. Room 80% or more of day - Am Ind/Alaska Nat,% Students with IEP served in Gen. Ed. Room 80% or more of day - Am Ind/Alaska Nat,,
+533,% Students with IEP served in Gen. Ed. Room 80% or more of day - Asian,% Students with IEP served in Gen. Ed. Room 80% or more of day - Asian,,
+534,% Students with IEP served in Gen. Ed. Room 80% or more of day - Black or African American,% Students with IEP served in Gen. Ed. Room 80% or more of day - Black or African American,,
+535,% Students with IEP served in Gen. Ed. Room 80% or more of day - Hispanic or Latino,% Students with IEP served in Gen. Ed. Room 80% or more of day - Hispanic or Latino,,
+536,% Students with IEP served in Gen. Ed. Room 80% or more of day - Nat Haw/Other Pac Isndr,% Students with IEP served in Gen. Ed. Room 80% or more of day - Nat Haw/Other Pac Isndr,,
+537,% Students with IEP served in Gen. Ed. Room 80% or more of day - Two or More Races,% Students with IEP served in Gen. Ed. Room 80% or more of day - Two or More Races,,
+538,% Students with IEP served in Gen. Ed. Room 80% or more of day - White,% Students with IEP served in Gen. Ed. Room 80% or more of day - White,,
+539,% Students with IEP served in Gen. Ed. Room less than 40% of day,% Students with IEP served in Gen. Ed. Room less than 40% of day,,
+540,% Students with IEP served in Gen. Ed. Room less than 40% of day - Am Ind/Alaska Nat,% Students with IEP served in Gen. Ed. Room less than 40% of day - Am Ind/Alaska Nat,,
+541,% Students with IEP served in Gen. Ed. Room less than 40% of day - Asian,% Students with IEP served in Gen. Ed. Room less than 40% of day - Asian,,
+542,% Students with IEP served in Gen. Ed. Room less than 40% of day - Black or African American,% Students with IEP served in Gen. Ed. Room less than 40% of day - Black or African American,,
+543,% Students with IEP served in Gen. Ed. Room less than 40% of day - Hispanic or Latino,% Students with IEP served in Gen. Ed. Room less than 40% of day - Hispanic or Latino,,
+544,% Students with IEP served in Gen. Ed. Room less than 40% of day - Nat Haw/Other Pac Isndr,% Students with IEP served in Gen. Ed. Room less than 40% of day - Nat Haw/Other Pac Isndr,,
+545,% Students with IEP served in Gen. Ed. Room less than 40% of day - Two or More Races,% Students with IEP served in Gen. Ed. Room less than 40% of day - Two or More Races,,
+546,% Students with IEP served in Gen. Ed. Room less than 40% of day - White,% Students with IEP served in Gen. Ed. Room less than 40% of day - White,,
+547,% Students with IEP served in Separate Facility,% Students with IEP served in Separate Facility,,
+548,% Students with IEP served in Separate Facility - Am Ind/Alaska Nat,% Students with IEP served in Separate Facility - Am Ind/Alaska Nat,,
+549,% Students with IEP served in Separate Facility - Asian,% Students with IEP served in Separate Facility - Asian,,
+550,% Students with IEP served in Separate Facility - Black or African American,% Students with IEP served in Separate Facility - Black or African American,,
+551,% Students with IEP served in Separate Facility - Hispanic or Latino,% Students with IEP served in Separate Facility - Hispanic or Latino,,
+552,% Students with IEP served in Separate Facility - Nat Haw/Other Pac Isndr,% Students with IEP served in Separate Facility - Nat Haw/Other Pac Isndr,,
+553,% Students with IEP served in Separate Facility - Two or More Races,% Students with IEP served in Separate Facility - Two or More Races,,
+554,% Students with IEP served in Separate Facility - White,% Students with IEP served in Separate Facility - White,,
+555,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room 40-79% of day,,
+556,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room 80% or more of day,,
+557,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Intellectual Disability (Peer District) served in Gen. Ed. Room less than 40% of day,,
+558,% Students with Intellectual Disability (Peer District) served in Separate Facility,% Students with Intellectual Disability (Peer District) served in Separate Facility,,
+559,% Students with Intellectual Disability served in Gen. Ed. Room 40-79% of day,% Students with Intellectual Disability served in Gen. Ed. Room 40-79% of day,,
+560,% Students with Intellectual Disability served in Gen. Ed. Room 80% or more of day,% Students with Intellectual Disability served in Gen. Ed. Room 80% or more of day,,
+561,% Students with Intellectual Disability served in Gen. Ed. Room less than 40% of day,% Students with Intellectual Disability served in Gen. Ed. Room less than 40% of day,,
+562,% Students with Intellectual Disability served in Separate Facility,% Students with Intellectual Disability served in Separate Facility,,
+563,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room 40-79% of day,,
+564,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room 80% or more of day,,
+565,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Other Health Impairment (Peer District) served in Gen. Ed. Room less than 40% of day,,
+566,% Students with Other Health Impairment (Peer District) served in Separate Facility,% Students with Other Health Impairment (Peer District) served in Separate Facility,,
+567,% Students with Other Health Impairment served in Gen. Ed. Room 40-79% of day,% Students with Other Health Impairment served in Gen. Ed. Room 40-79% of day,,
+568,% Students with Other Health Impairment served in Gen. Ed. Room 80% or more of day,% Students with Other Health Impairment served in Gen. Ed. Room 80% or more of day,,
+569,% Students with Other Health Impairment served in Gen. Ed. Room less than 40% of day,% Students with Other Health Impairment served in Gen. Ed. Room less than 40% of day,,
+570,% Students with Other Health Impairment served in Separate Facility,% Students with Other Health Impairment served in Separate Facility,,
+571,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room 40-79% of day,,
+572,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room 80% or more of day,,
+573,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Specific Learning Disability (Peer District) served in Gen. Ed. Room less than 40% of day,,
+574,% Students with Specific Learning Disability (Peer District) served in Separate Facility,% Students with Specific Learning Disability (Peer District) served in Separate Facility,,
+575,% Students with Specific Learning Disability served in Gen. Ed. Room 40-79% of day,% Students with Specific Learning Disability served in Gen. Ed. Room 40-79% of day,,
+576,% Students with Specific Learning Disability served in Gen. Ed. Room 80% or more of day,% Students with Specific Learning Disability served in Gen. Ed. Room 80% or more of day,,
+577,% Students with Specific Learning Disability served in Gen. Ed. Room less than 40% of day,% Students with Specific Learning Disability served in Gen. Ed. Room less than 40% of day,,
+578,% Students with Specific Learning Disability served in Separate Facility,% Students with Specific Learning Disability served in Separate Facility,,
+579,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room 40-79% of day,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room 40-79% of day,,
+580,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room 80% or more of day,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room 80% or more of day,,
+581,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room less than 40% of day,% Students with Speech or Language Impairment (Peer District) served in Gen. Ed. Room less than 40% of day,,
+582,% Students with Speech or Language Impairment (Peer District) served in Separate Facility,% Students with Speech or Language Impairment (Peer District) served in Separate Facility,,
+583,% Students with Speech or Language Impairment served in Gen. Ed. Room 40-79% of day,% Students with Speech or Language Impairment served in Gen. Ed. Room 40-79% of day,,
+584,% Students with Speech or Language Impairment served in Gen. Ed. Room 80% or more of day,% Students with Speech or Language Impairment served in Gen. Ed. Room 80% or more of day,,
+585,% Students with Speech or Language Impairment served in Gen. Ed. Room less than 40% of day,% Students with Speech or Language Impairment served in Gen. Ed. Room less than 40% of day,,
+586,% Students with Speech or Language Impairment served in Separate Facility,% Students with Speech or Language Impairment served in Separate Facility,,
+587,% Students with an IEP - Am Ind/Alaska Nat,% Students with an IEP - Am Ind/Alaska Nat,,
+588,% Students with an IEP - Asian,% Students with an IEP - Asian,,
+589,% Students with an IEP - Black or African American,% Students with an IEP - Black or African American,,
+590,% Students with an IEP - Hispanic or Latino,% Students with an IEP - Hispanic or Latino,,
+591,% Students with an IEP - Nat Haw/Other Pac Isndr,% Students with an IEP - Nat Haw/Other Pac Isndr,,
+592,% Students with an IEP - Two or More Races,% Students with an IEP - Two or More Races,,
+593,% Students with an IEP - White,% Students with an IEP - White,,
+594,% Teachers - American Indian or Alaska Native,% Teachers - American Indian or Alaska Native,,
+595,% Teachers - Asian,% Teachers - Asian,,
+596,% Teachers - Black or African American,% Teachers - Black or African American,,
+597,% Teachers - Female,% Teachers - Female,,
+598,% Teachers - Hispanic or Latino,% Teachers - Hispanic or Latino,,
+599,% Teachers - Male,% Teachers - Male,,
+600,% Teachers - Native Hawaiian or Other Pacific Islander,% Teachers - Native Hawaiian or Other Pacific Islander,,
+601,% Teachers - Two or More Races,% Teachers - Two or More Races,,
+602,% Teachers - Unknown,% Teachers - Unknown,,
+603,% Teachers - White,% Teachers - White,,
+604,% Teachers with Short-Term or Provisional License,% Teachers with Short-Term or Provisional License,,
+605,% Teachers with Short-Term or Provisional License - High Poverty Schools,% Teachers with Short-Term or Provisional License - High Poverty Schools,,
+606,% Teachers with Short-Term or Provisional License - Low Poverty Schools,% Teachers with Short-Term or Provisional License - Low Poverty Schools,,
+607,Admin Avg Salary,Admin Avg Salary,,
+608,Avg Class Size - 1,Avg Class Size - 1,,
+609,Avg Class Size - 2,Avg Class Size - 2,,
+610,Avg Class Size - 3,Avg Class Size - 3,,
+611,Avg Class Size - 4,Avg Class Size - 4,,
+612,Avg Class Size - 5,Avg Class Size - 5,,
+613,Avg Class Size - 6,Avg Class Size - 6,,
+614,Avg Class Size - 7,Avg Class Size - 7,,
+615,Avg Class Size - 8,Avg Class Size - 8,,
+616,Avg Class Size - High School,Avg Class Size - High School,,
+617,Avg Class Size - Kindergarten,Avg Class Size - Kindergarten,,
+618,Avg Number of Days of Physical Education per Week Per Student,Avg Number of Days of Physical Education per Week Per Student,,
+619,Avg Teaching Exp,Avg Teaching Exp,,
+620,Avg Teaching Exp - High Poverty,Avg Teaching Exp - High Poverty,,
+621,Avg Teaching Exp - Low Poverty,Avg Teaching Exp - Low Poverty,,
+622,Bachelor Degree,Bachelor Degree,,
+623,Bachelor Degree - High Poverty,Bachelor Degree - High Poverty,,
+624,Bachelor Degree - Low Poverty,Bachelor Degree - Low Poverty,,
+625,Chronic Absenteeism,Chronic Absenteeism,,
+626,Chronic Absenteeism - American Indian or Alaska Native,Chronic Absenteeism - American Indian or Alaska Native,,
+627,Chronic Absenteeism - Asian,Chronic Absenteeism - Asian,,
+628,Chronic Absenteeism - Black or African American,Chronic Absenteeism - Black or African American,,
+629,Chronic Absenteeism - Children with Disabilities,Chronic Absenteeism - Children with Disabilities,,
+630,Chronic Absenteeism - EL,Chronic Absenteeism - EL,,
+631,Chronic Absenteeism - Female,Chronic Absenteeism - Female,,
+632,Chronic Absenteeism - Hispanic or Latino,Chronic Absenteeism - Hispanic or Latino,,
+633,Chronic Absenteeism - IEP,Chronic Absenteeism - IEP,,
+634,Chronic Absenteeism - Low Income,Chronic Absenteeism - Low Income,,
+635,Chronic Absenteeism - Male,Chronic Absenteeism - Male,,
+636,Chronic Absenteeism - Native Hawaiian or Other Pacific Islander,Chronic Absenteeism - Native Hawaiian or Other Pacific Islander,,
+637,Chronic Absenteeism - Two or More Races,Chronic Absenteeism - Two or More Races,,
+638,Chronic Absenteeism - White,Chronic Absenteeism - White,,
+639,Chronically Truant Students,Chronically Truant Students,,
+640,City,City,,
+641,County,County,,
+642,District,District,,
+643,District Size,District Size,,
+644,District Type,District Type,,
+645,Five Essential Survey Ambitious Instruction,Five Essential Survey Ambitious Instruction,,
+646,Five Essential Survey Ambitious Instruction2,Five Essential Survey Ambitious Instruction2,,
+647,Five Essential Survey Collaborative Teachers,Five Essential Survey Collaborative Teachers,,
+648,Five Essential Survey Collaborative Teachers Level,Five Essential Survey Collaborative Teachers Level,,
+649,Five Essential Survey Effective Leaders,Five Essential Survey Effective Leaders,,
+650,Five Essential Survey Involved Families,Five Essential Survey Involved Families,,
+651,Five Essential Survey Involved Families Level,Five Essential Survey Involved Families Level,,
+652,Five Essential Survey Leaders Level,Five Essential Survey Leaders Level,,
+653,Five Essential Survey Schools with over 50% Response Rate,Five Essential Survey Schools with over 50% Response Rate,,
+654,Five Essential Survey Student Response Rate,Five Essential Survey Student Response Rate,,
+655,Five Essential Survey Student Response Rate Median,Five Essential Survey Student Response Rate Median,,
+656,Five Essential Survey Supportive Environment,Five Essential Survey Supportive Environment,,
+657,Five Essential Survey Supportive Environment Level,Five Essential Survey Supportive Environment Level,,
+658,Five Essential Survey Teacher Response Rate,Five Essential Survey Teacher Response Rate,,
+659,Five Essential Survey Teacher Response Rate Median,Five Essential Survey Teacher Response Rate Median,,
+660,Grades Served,Grades Served,,
+661,High School 4-Year Graduation Rate - American Indian or Alaska Native,High School 4-Year Graduation Rate - American Indian or Alaska Native,,
+662,High School 4-Year Graduation Rate - Asian,High School 4-Year Graduation Rate - Asian,,
+663,High School 4-Year Graduation Rate - Black or African American,High School 4-Year Graduation Rate - Black or African American,,
+664,High School 4-Year Graduation Rate - Children with Disabilities,High School 4-Year Graduation Rate - Children with Disabilities,,
+665,High School 4-Year Graduation Rate - EL,High School 4-Year Graduation Rate - EL,,
+666,High School 4-Year Graduation Rate - Female,High School 4-Year Graduation Rate - Female,,
+667,High School 4-Year Graduation Rate - Hispanic or Latino,High School 4-Year Graduation Rate - Hispanic or Latino,,
+668,High School 4-Year Graduation Rate - Homeless,High School 4-Year Graduation Rate - Homeless,,
+669,High School 4-Year Graduation Rate - IEP,High School 4-Year Graduation Rate - IEP,,
+670,High School 4-Year Graduation Rate - Low Income,High School 4-Year Graduation Rate - Low Income,,
+671,High School 4-Year Graduation Rate - Male,High School 4-Year Graduation Rate - Male,,
+672,High School 4-Year Graduation Rate - Migrant,High School 4-Year Graduation Rate - Migrant,,
+673,High School 4-Year Graduation Rate - Military,High School 4-Year Graduation Rate - Military,,
+674,High School 4-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,High School 4-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,,
+675,High School 4-Year Graduation Rate - Total,High School 4-Year Graduation Rate - Total,,
+676,High School 4-Year Graduation Rate - Two or More Races,High School 4-Year Graduation Rate - Two or More Races,,
+677,High School 4-Year Graduation Rate - White,High School 4-Year Graduation Rate - White,,
+678,High School 4-Year Graduation Rate - Youth In Care,High School 4-Year Graduation Rate - Youth In Care,,
+679,High School 5-Year Graduation Rate - American Indian or Alaska Native,High School 5-Year Graduation Rate - American Indian or Alaska Native,,
+680,High School 5-Year Graduation Rate - Asian,High School 5-Year Graduation Rate - Asian,,
+681,High School 5-Year Graduation Rate - Black or African American,High School 5-Year Graduation Rate - Black or African American,,
+682,High School 5-Year Graduation Rate - Children with Disabilities,High School 5-Year Graduation Rate - Children with Disabilities,,
+683,High School 5-Year Graduation Rate - EL,High School 5-Year Graduation Rate - EL,,
+684,High School 5-Year Graduation Rate - Female,High School 5-Year Graduation Rate - Female,,
+685,High School 5-Year Graduation Rate - Hispanic or Latino,High School 5-Year Graduation Rate - Hispanic or Latino,,
+686,High School 5-Year Graduation Rate - Homeless,High School 5-Year Graduation Rate - Homeless,,
+687,High School 5-Year Graduation Rate - IEP,High School 5-Year Graduation Rate - IEP,,
+688,High School 5-Year Graduation Rate - Low Income,High School 5-Year Graduation Rate - Low Income,,
+689,High School 5-Year Graduation Rate - Male,High School 5-Year Graduation Rate - Male,,
+690,High School 5-Year Graduation Rate - Migrant,High School 5-Year Graduation Rate - Migrant,,
+691,High School 5-Year Graduation Rate - Military,High School 5-Year Graduation Rate - Military,,
+692,High School 5-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,High School 5-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,,
+693,High School 5-Year Graduation Rate - Total,High School 5-Year Graduation Rate - Total,,
+694,High School 5-Year Graduation Rate - Two or More Races,High School 5-Year Graduation Rate - Two or More Races,,
+695,High School 5-Year Graduation Rate - White,High School 5-Year Graduation Rate - White,,
+696,High School 5-Year Graduation Rate - Youth In Care,High School 5-Year Graduation Rate - Youth In Care,,
+697,High School 6-Year Graduation Rate - American Indian or Alaska Native,High School 6-Year Graduation Rate - American Indian or Alaska Native,,
+698,High School 6-Year Graduation Rate - Asian,High School 6-Year Graduation Rate - Asian,,
+699,High School 6-Year Graduation Rate - Black or African American,High School 6-Year Graduation Rate - Black or African American,,
+700,High School 6-Year Graduation Rate - Children with Disabilities,High School 6-Year Graduation Rate - Children with Disabilities,,
+701,High School 6-Year Graduation Rate - EL,High School 6-Year Graduation Rate - EL,,
+702,High School 6-Year Graduation Rate - Female,High School 6-Year Graduation Rate - Female,,
+703,High School 6-Year Graduation Rate - Hispanic or Latino,High School 6-Year Graduation Rate - Hispanic or Latino,,
+704,High School 6-Year Graduation Rate - Homeless,High School 6-Year Graduation Rate - Homeless,,
+705,High School 6-Year Graduation Rate - IEP,High School 6-Year Graduation Rate - IEP,,
+706,High School 6-Year Graduation Rate - Low Income,High School 6-Year Graduation Rate - Low Income,,
+707,High School 6-Year Graduation Rate - Male,High School 6-Year Graduation Rate - Male,,
+708,High School 6-Year Graduation Rate - Migrant,High School 6-Year Graduation Rate - Migrant,,
+709,High School 6-Year Graduation Rate - Military,High School 6-Year Graduation Rate - Military,,
+710,High School 6-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,High School 6-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,,
+711,High School 6-Year Graduation Rate - Total,High School 6-Year Graduation Rate - Total,,
+712,High School 6-Year Graduation Rate - Two or More Races,High School 6-Year Graduation Rate - Two or More Races,,
+713,High School 6-Year Graduation Rate - White,High School 6-Year Graduation Rate - White,,
+714,High School 6-Year Graduation Rate - Youth In Care,High School 6-Year Graduation Rate - Youth In Care,,
+715,High School Dropout Rate - American Indian or Alaska Native,High School Dropout Rate - American Indian or Alaska Native,,
+716,High School Dropout Rate - Asian,High School Dropout Rate - Asian,,
+717,High School Dropout Rate - Black or African American,High School Dropout Rate - Black or African American,,
+718,High School Dropout Rate - Children with Disabilities,High School Dropout Rate - Children with Disabilities,,
+719,High School Dropout Rate - EL,High School Dropout Rate - EL,,
+720,High School Dropout Rate - Female,High School Dropout Rate - Female,,
+721,High School Dropout Rate - Hispanic or Latino,High School Dropout Rate - Hispanic or Latino,,
+722,High School Dropout Rate - IEP,High School Dropout Rate - IEP,,
+723,High School Dropout Rate - Low Income,High School Dropout Rate - Low Income,,
+724,High School Dropout Rate - Male,High School Dropout Rate - Male,,
+725,High School Dropout Rate - Native Hawaiian or Other Pacific Islander,High School Dropout Rate - Native Hawaiian or Other Pacific Islander,,
+726,High School Dropout Rate - Total,High School Dropout Rate - Total,,
+727,High School Dropout Rate - Two or More Races,High School Dropout Rate - Two or More Races,,
+728,High School Dropout Rate - White,High School Dropout Rate - White,,
+729,Masters Degree,Masters Degree,,
+730,Masters Degree - High Poverty,Masters Degree - High Poverty,,
+731,Masters Degree - Low Poverty,Masters Degree - Low Poverty,,
+732,Number of students who passed AP Exams Grade 10,Number of students who passed AP Exams Grade 10,,
+733,Number of students who passed AP Exams Grade 11,Number of students who passed AP Exams Grade 11,,
+734,Number of students who passed AP Exams Grade 12,Number of students who passed AP Exams Grade 12,,
+735,Number of students who passed AP Exams Grade 9,Number of students who passed AP Exams Grade 9,,
+736,Number of students who passed one ore more AP Exams Grade 10,Number of students who passed one ore more AP Exams Grade 10,,
+737,Number of students who passed one ore more AP Exams Grade 11,Number of students who passed one ore more AP Exams Grade 11,,
+738,Number of students who passed one ore more AP Exams Grade 12,Number of students who passed one ore more AP Exams Grade 12,,
+739,Number of students who passed one ore more AP Exams Grade 9,Number of students who passed one ore more AP Exams Grade 9,,
+740,Number of students who took AP Exams Grade 10,Number of students who took AP Exams Grade 10,,
+741,Number of students who took AP Exams Grade 11,Number of students who took AP Exams Grade 11,,
+742,Number of students who took AP Exams Grade 12,Number of students who took AP Exams Grade 12,,
+743,Number of students who took AP Exams Grade 9,Number of students who took AP Exams Grade 9,,
+744,Number of students who took one ore more AP Exams Grade 10,Number of students who took one ore more AP Exams Grade 10,,
+745,Number of students who took one ore more AP Exams Grade 11,Number of students who took one ore more AP Exams Grade 11,,
+746,Number of students who took one ore more AP Exams Grade 12,Number of students who took one ore more AP Exams Grade 12,,
+747,Number of students who took one ore more AP Exams Grade 9,Number of students who took one ore more AP Exams Grade 9,,
+748,Principal Turnover within 6 Years,Principal Turnover within 6 Years,,
+749,Pupil Admin Ratio,Pupil Admin Ratio,,
+750,Pupil Certified Staff Ratio,Pupil Certified Staff Ratio,,
+751,Pupil Teacher Ratio - Elementary,Pupil Teacher Ratio - Elementary,,
+752,Pupil Teacher Ratio - High School,Pupil Teacher Ratio - High School,,
+753,RCDTS,RCDTS,,
+754,School Name,School Name,,
+755,School Type,School Type,,
+756,State Performance Plan Indicator 1 - District Data,State Performance Plan Indicator 1 - District Data,,
+757,State Performance Plan Indicator 1 - Met State Target?,State Performance Plan Indicator 1 - Met State Target?,,
+758,State Performance Plan Indicator 1 - State Target,State Performance Plan Indicator 1 - State Target,,
+759,State Performance Plan Indicator 10 - District Data,State Performance Plan Indicator 10 - District Data,,
+760,State Performance Plan Indicator 10 - Met State Target?,State Performance Plan Indicator 10 - Met State Target?,,
+761,State Performance Plan Indicator 10 - State Target,State Performance Plan Indicator 10 - State Target,,
+762,State Performance Plan Indicator 11 - District Data,State Performance Plan Indicator 11 - District Data,,
+763,State Performance Plan Indicator 11 - Met State Target?,State Performance Plan Indicator 11 - Met State Target?,,
+764,State Performance Plan Indicator 11 - State Target,State Performance Plan Indicator 11 - State Target,,
+765,State Performance Plan Indicator 12 - District Data,State Performance Plan Indicator 12 - District Data,,
+766,State Performance Plan Indicator 12 - Met State Target?,State Performance Plan Indicator 12 - Met State Target?,,
+767,State Performance Plan Indicator 12 - State Target,State Performance Plan Indicator 12 - State Target,,
+768,State Performance Plan Indicator 13 - District Data,State Performance Plan Indicator 13 - District Data,,
+769,State Performance Plan Indicator 13 - Met State Target?,State Performance Plan Indicator 13 - Met State Target?,,
+770,State Performance Plan Indicator 13 - State Target,State Performance Plan Indicator 13 - State Target,,
+771,State Performance Plan Indicator 14A - District Data,State Performance Plan Indicator 14A - District Data,,
+772,State Performance Plan Indicator 14A - Met State Target?,State Performance Plan Indicator 14A - Met State Target?,,
+773,State Performance Plan Indicator 14A - State Target,State Performance Plan Indicator 14A - State Target,,
+774,State Performance Plan Indicator 14B - District Data,State Performance Plan Indicator 14B - District Data,,
+775,State Performance Plan Indicator 14B - Met State Target?,State Performance Plan Indicator 14B - Met State Target?,,
+776,State Performance Plan Indicator 14B - State Target,State Performance Plan Indicator 14B - State Target,,
+777,State Performance Plan Indicator 14c - District Data,State Performance Plan Indicator 14c - District Data,,
+778,State Performance Plan Indicator 14c - Met State Target?,State Performance Plan Indicator 14c - Met State Target?,,
+779,State Performance Plan Indicator 14c - State Target,State Performance Plan Indicator 14c - State Target,,
+780,State Performance Plan Indicator 2 - District Data,State Performance Plan Indicator 2 - District Data,,
+781,State Performance Plan Indicator 2 - Met State Target?,State Performance Plan Indicator 2 - Met State Target?,,
+782,State Performance Plan Indicator 2 - State Target,State Performance Plan Indicator 2 - State Target,,
+783,State Performance Plan Indicator 3B1 - District Data,State Performance Plan Indicator 3B1 - District Data,,
+784,State Performance Plan Indicator 3B1 - Met State Target?,State Performance Plan Indicator 3B1 - Met State Target?,,
+785,State Performance Plan Indicator 3B1 - State Target,State Performance Plan Indicator 3B1 - State Target,,
+786,State Performance Plan Indicator 3B2 - District Data,State Performance Plan Indicator 3B2 - District Data,,
+787,State Performance Plan Indicator 3B2 - Met State Target?,State Performance Plan Indicator 3B2 - Met State Target?,,
+788,State Performance Plan Indicator 3B2 - State Target,State Performance Plan Indicator 3B2 - State Target,,
+789,State Performance Plan Indicator 3C1 - District Data,State Performance Plan Indicator 3C1 - District Data,,
+790,State Performance Plan Indicator 3C1 - Met State Target?,State Performance Plan Indicator 3C1 - Met State Target?,,
+791,State Performance Plan Indicator 3C1 - State Target,State Performance Plan Indicator 3C1 - State Target,,
+792,State Performance Plan Indicator 3C2 - District Data,State Performance Plan Indicator 3C2 - District Data,,
+793,State Performance Plan Indicator 3C2 - Met State Target?,State Performance Plan Indicator 3C2 - Met State Target?,,
+794,State Performance Plan Indicator 3C2 - State Target,State Performance Plan Indicator 3C2 - State Target,,
+795,State Performance Plan Indicator 4A - District Data,State Performance Plan Indicator 4A - District Data,,
+796,State Performance Plan Indicator 4A - Met State Target?,State Performance Plan Indicator 4A - Met State Target?,,
+797,State Performance Plan Indicator 4A - State Target,State Performance Plan Indicator 4A - State Target,,
+798,State Performance Plan Indicator 4B - District Data,State Performance Plan Indicator 4B - District Data,,
+799,State Performance Plan Indicator 4B - Met State Target?,State Performance Plan Indicator 4B - Met State Target?,,
+800,State Performance Plan Indicator 4B - State Target,State Performance Plan Indicator 4B - State Target,,
+801,State Performance Plan Indicator 5A - District Data,State Performance Plan Indicator 5A - District Data,,
+802,State Performance Plan Indicator 5A - Met State Target?,State Performance Plan Indicator 5A - Met State Target?,,
+803,State Performance Plan Indicator 5A - State Target,State Performance Plan Indicator 5A - State Target,,
+804,State Performance Plan Indicator 5C - District Data,State Performance Plan Indicator 5C - District Data,,
+805,State Performance Plan Indicator 5C - Met State Target?,State Performance Plan Indicator 5C - Met State Target?,,
+806,State Performance Plan Indicator 5C - State Target,State Performance Plan Indicator 5C - State Target,,
+807,State Performance Plan Indicator 5b - District Data,State Performance Plan Indicator 5b - District Data,,
+808,State Performance Plan Indicator 5b - Met State Target?,State Performance Plan Indicator 5b - Met State Target?,,
+809,State Performance Plan Indicator 5b - State Target,State Performance Plan Indicator 5b - State Target,,
+810,State Performance Plan Indicator 6A - District Data,State Performance Plan Indicator 6A - District Data,,
+811,State Performance Plan Indicator 6A - Met State Target?,State Performance Plan Indicator 6A - Met State Target?,,
+812,State Performance Plan Indicator 6A - State Target,State Performance Plan Indicator 6A - State Target,,
+813,State Performance Plan Indicator 6B - District Data,State Performance Plan Indicator 6B - District Data,,
+814,State Performance Plan Indicator 6B - Met State Target?,State Performance Plan Indicator 6B - Met State Target?,,
+815,State Performance Plan Indicator 6B - State Target,State Performance Plan Indicator 6B - State Target,,
+816,State Performance Plan Indicator 7A1 - District Data,State Performance Plan Indicator 7A1 - District Data,,
+817,State Performance Plan Indicator 7A1 - Met State Target?,State Performance Plan Indicator 7A1 - Met State Target?,,
+818,State Performance Plan Indicator 7A1 - State Target,State Performance Plan Indicator 7A1 - State Target,,
+819,State Performance Plan Indicator 7A2 - District Data,State Performance Plan Indicator 7A2 - District Data,,
+820,State Performance Plan Indicator 7A2 - Met State Target?,State Performance Plan Indicator 7A2 - Met State Target?,,
+821,State Performance Plan Indicator 7A2 - State Target,State Performance Plan Indicator 7A2 - State Target,,
+822,State Performance Plan Indicator 7B1 - District Data,State Performance Plan Indicator 7B1 - District Data,,
+823,State Performance Plan Indicator 7B1 - Met State Target?,State Performance Plan Indicator 7B1 - Met State Target?,,
+824,State Performance Plan Indicator 7B1 - State Target,State Performance Plan Indicator 7B1 - State Target,,
+825,State Performance Plan Indicator 7B2 - District Data,State Performance Plan Indicator 7B2 - District Data,,
+826,State Performance Plan Indicator 7B2 - Met State Target?,State Performance Plan Indicator 7B2 - Met State Target?,,
+827,State Performance Plan Indicator 7B2 - State Target,State Performance Plan Indicator 7B2 - State Target,,
+828,State Performance Plan Indicator 7C1 - District Data,State Performance Plan Indicator 7C1 - District Data,,
+829,State Performance Plan Indicator 7C1 - Met State Target?,State Performance Plan Indicator 7C1 - Met State Target?,,
+830,State Performance Plan Indicator 7C1 - State Target,State Performance Plan Indicator 7C1 - State Target,,
+831,State Performance Plan Indicator 7C2 - District Data,State Performance Plan Indicator 7C2 - District Data,,
+832,State Performance Plan Indicator 7C2 - Met State Target?,State Performance Plan Indicator 7C2 - Met State Target?,,
+833,State Performance Plan Indicator 7C2 - State Target,State Performance Plan Indicator 7C2 - State Target,,
+834,State Performance Plan Indicator 8 - District Data,State Performance Plan Indicator 8 - District Data,,
+835,State Performance Plan Indicator 8 - Met State Target?,State Performance Plan Indicator 8 - Met State Target?,,
+836,State Performance Plan Indicator 8 - State Target,State Performance Plan Indicator 8 - State Target,,
+837,State Performance Plan Indicator 9 - District Data,State Performance Plan Indicator 9 - District Data,,
+838,State Performance Plan Indicator 9 - Met State Target?,State Performance Plan Indicator 9 - Met State Target?,,
+839,State Performance Plan Indicator 9 - State Target,State Performance Plan Indicator 9 - State Target,,
+840,State Senate District,State Senate District,,
+841,Student Attendance Rate,Student Attendance Rate,,
+842,Student Chronic Truancy Rate,Student Chronic Truancy Rate,,
+843,Student Mobility Rate,Student Mobility Rate,,
+844,Student Mobility Rate - American Indian or Alaska Native,Student Mobility Rate - American Indian or Alaska Native,,
+845,Student Mobility Rate - Asian,Student Mobility Rate - Asian,,
+846,Student Mobility Rate - Black or African American,Student Mobility Rate - Black or African American,,
+847,Student Mobility Rate - Children with Disabilities,Student Mobility Rate - Children with Disabilities,,
+848,Student Mobility Rate - EL,Student Mobility Rate - EL,,
+849,Student Mobility Rate - Female,Student Mobility Rate - Female,,
+850,Student Mobility Rate - Hispanic or Latino,Student Mobility Rate - Hispanic or Latino,,
+851,Student Mobility Rate - IEP,Student Mobility Rate - IEP,,
+852,Student Mobility Rate - Low Income,Student Mobility Rate - Low Income,,
+853,Student Mobility Rate - Male,Student Mobility Rate - Male,,
+854,Student Mobility Rate - Native Hawaiian or Other Pacific Islander,Student Mobility Rate - Native Hawaiian or Other Pacific Islander,,
+855,Student Mobility Rate - Two or More Races,Student Mobility Rate - Two or More Races,,
+856,Student Mobility Rate - White,Student Mobility Rate - White,,
+857,Summative Designation,Summative Designation,,
+858,Summative Designation: Student Group(s),Summative Designation: Student Group(s),,
+859,Teacher Attendace Rate,Teacher Attendace Rate,,
+860,Teacher Avg Salary,Teacher Avg Salary,,
+861,Teacher Evaluation Rate,Teacher Evaluation Rate,,
+862,Teacher Retention Rate,Teacher Retention Rate,,
+863,Title 1 Status,Title 1 Status,,
+864,Total Number of School Days,Total Number of School Days,,
+865,Total Teacher FTE,Total Teacher FTE,,
+866,Total Teacher Headcount,Total Teacher Headcount,,
+867,Type,Type,,
