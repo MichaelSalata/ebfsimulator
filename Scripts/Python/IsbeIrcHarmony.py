@@ -7,10 +7,18 @@ This is a temporary script file.
 import numpy as np
 import pandas as pd
 import os
+#from fuzzywuzzy import process, fuzz
+
+#a = "% White Student"
+
+#b = "Percent White Student"
+
+#String_Matched = fuzz.ratio(a, b)
 
 # CREATE A REPORT CARD FOLDER TO ITEREARTE THROUGH
 
-path = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\RawData\ISBEReportCard"
+savepath = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\CleanData"
+path = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\RawData\ISBEReportCard"
 
 fileList = [x for x in os.listdir(path) if x.startswith("ISBE")]
 
@@ -21,13 +29,66 @@ for file in fileList:
     print(name)
     a,b,year = name.split("_")
     year2 = str((int(year)-1))
-    print(year2)
-    if FileNotFoundError():
-        break
-    else:
-        df1 = pd.read_excel(path+"\ISBE_IRC_"+year".xlsx",sheet_name="General")
-        df2 = pd.read_excel(path+"\ISBE_IRC_"+year2".xlsx",sheet_name="General")
+    print(year,year2)
+    try:
+        df_year2 = pd.read_excel(path+"\ISBE_IRC_"+year2+".xlsx",sheet_name="General")
+        df_year = pd.read_excel(path+"\ISBE_IRC_"+year+".xlsx",sheet_name="General")
+        
+        
+        ircyear2 = df_year2.columns.tolist()
+        ircyear = df_year.columns.tolist()
 
+        if ircyear2 != ircyear:
+            diffy2y1 = np.setdiff1d(ircyear2,ircyear).tolist()
+            diffy1y2 = np.setdiff1d(ircyear,ircyear2).tolist()
+            
+        IrcY2Y1Match = [x for x in ircyear2 if x not in diffy2y1]
+        IrcY1Y2Match = [x for x in ircyear if x not in diffy1y2]
+        
+        maxLen = max(len(diffy2y1), len(diffy1y2), len(IrcY2Y1Match), len(IrcY1Y2Match))
+        
+        diffy2y1 += [np.nan] * (maxLen - len(diffy2y1))
+        diffy1y2 += [np.nan] * (maxLen - len(diffy1y2))
+        IrcY2Y1Match += [np.nan] * (maxLen - len(IrcY2Y1Match))
+        IrcY1Y2Match += [np.nan] * (maxLen - len(IrcY1Y2Match))
+
+        IrcY2Y1Match.sort()
+        IrcY1Y2Match.sort()
+        
+        df = pd.DataFrame({'ISBE_IRC_'+year2+'_in_IRC_'+year: IrcY2Y1Match,'ISBE_IRC_'+year+'_in_IRC_'+year2: IrcY1Y2Match,'ISBE_IRC_'+year2+'_not_in_IRC_'+year: diffy2y1, 'ISBE_IRC_'+year+'_not_in_IRC_'+year2: diffy1y2})
+
+        df.to_csv(savepath+"\\IsbeReportCardVars\\ISBE_IRC_"+str(year)+"_and_"+str(year2)+".csv")
+        
+        print("""
+              ⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀⡀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀ ⠀⢀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣴⠶⠿⠛⠛⠛⠛⠛⠛⠛⠿⠷⣶⣤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀ ⣠⡾⠟⠛⠛⠛⠿⣦⣄⠀⣠⣴⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⢷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀ ⣼⡟⠀⠀⠀⠀⠀⠀⠈⢙⡿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠙⢿⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+ ⢰⣿⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣦⠀⠀⠀⠀⠀⠀⠀⠀
+⢸⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⢱⡀⠀⠀⠀⠀⡜⠁⠹⡄⠀⠀⠀⠀⠀⠀⠀⠀⠹⣷⡀⠀⠀   Hey there, fyi I just finished  ⠀⠀⠀⠀
+⠈⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⢸⡇⠀⠀⠀⢰⡇⠀⢠⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣷⡀⠀⠀⠀SY 20"""+year+""" and SY 20"""+year2+"""!!
+⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣶⣿⡇⠀⠀⠀⢸⣿⣶⣾⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣧⠀⠀⠀⠀⠀
+⠀⠀⢻⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡇⠀⠀⠀⠸⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣆⠀⠀⠀⠀
+⠀⠀⠀⠹⣷⡴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⠁⠀⠀⠀⠀⢿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⣷⡀⠀⠀
+⠀⠀⠀⠀⢸⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠁⢠⣶⣶⣶⣦⠈⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣷⡀⠀
+⠀⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣏⠀⢈⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⢹⣇⠀
+⠀⠀⠀⠀⠘⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀
+⠀⠀⠀⠀⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⡟⠀
+⠀⠀⠀⠀⠀⠀⢿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠀⠀⠀⣀⣴⡿⠁⠀
+⠀⠀⠀⠀⠀⠀⣸⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣿⣿⡛⠛⠉⠀⠀⠀
+⠀⠀⠀⢀⣴⣿⠋⠁⠙⢧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠏⠈⠙⠻⣶⣄⠀⠀⠀
+⠀⢀⣴⣿⣯⣴⡆⠀⠀⠀⠙⢦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠟⠁⠀ ⢰⣶⣬⣻⣷⡀⠀
+⠀⣾⠏⢸⣿⠿⠃⠀⠀⠀⠀⠀⠙⠳⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠶⠋⠀⠀⠀⠀ ⠈⠻⢿⡿⠹⣿⡀
+⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⠲⢦⣤⣤⣀⣀⠀⢀⣀⣠⣤⣤⠶⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀⣹⡇
+⠀⠻⣷⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⣬⣿⠟⠛⠻⣿⣯⣥⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⣀⣠⣴⡿⠃
+⠀⠀⠉⠛⠛⠿⠿⠶⠶⠶⠶⠶⠿⠿⠿⠟⠛⠛⠋⠉⠀⠀⠀⠀⠀⠉⠉⠛⠛⠻⠿⠿⠿⠶⠶⠶⠶⠶⠾⠿⠛⠛⠋""")
+        
+    except FileNotFoundError:
+        print(file+" not Found")
+
+
+
+"""
 irc19 = df1.columns.tolist()
 irc20 = df2.columns.tolist()
 
@@ -54,3 +115,4 @@ Irc2019Match.sort()
 df = pd.DataFrame({'ISBE_IRC_19_in_IRC_20': Irc1920Match,'ISBE_IRC_20_in_IRC_19': Irc2019Match,'ISBE_IRC_19_not_in_IRC_20': diff1920, 'ISBE_IRC_20_not_in_IRC_19': diff2019})
 
 df.to_csv(path+"\\TestColumnCheck.csv")
+"""
