@@ -11,7 +11,7 @@ import os
 import re
 
 #THIS IS UPDATING AS OF 9/25, CODE WILL NOT RUN RIGHT NOW
-path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\CleanData\Inputs\DistrictLevel"
+path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
@@ -154,7 +154,7 @@ class controlvar():
                                'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,11],
                                'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,11]}
         
-        # average salary variables #########################
+        # AVERAGE SALARY VARIALBES #########################
         # for ease of calling later, there is some redundancy here
         #   avg salary is binned as k-8, 9-12, though calcs are based on
         #   either pk-5, 6-8, 9-12. Redundancy in attributes here is
@@ -165,7 +165,8 @@ class controlvar():
         #   Core Teacher
         self.CTavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,1],
                             'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,1],
-                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,1]}
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,1],
+                            'sub_k_12' : cvdf['avgsalaryCV'].iloc[2,1]}
         
         #   Guidance Counselor
         self.GCavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,2],
@@ -180,7 +181,8 @@ class controlvar():
         #   School Psychologist
         self.Psychavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,4],
                             'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,4],
-                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,4]}
+                            'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,4],
+                            'sub_k_12' : cvdf['avgsalaryCV'].iloc[2,4]}
         
         #   Librarian / Media Specialist
         self.LibMedavgsalary = {'elem_pk_5' : cvdf['avgsalaryCV'].iloc[0,5],
@@ -202,6 +204,8 @@ class controlvar():
                             'mid_6_8' : cvdf['avgsalaryCV'].iloc[0,8],
                             'hs_9_12' : cvdf['avgsalaryCV'].iloc[1,8]}
         
+        
+        # ASSUMED SALARY ####################################################
         #   School Site Staff
         self.SSSassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,1],
                             'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,1],
@@ -210,7 +214,15 @@ class controlvar():
         #   Non-Instructional Assistant and Instructional Assistant
         self.IAassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,2],
                             'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,2],
-                            'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,2]}
+                            'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,2],
+                            'k_12' : cvdf['assumedsalaryCV'].iloc[2,2]}
+        
+        
+        # ADDITIONAL INVESTMENTS STUDENT TO 1 FTE ############################
+        self.AIlowincome = {'intervention' : cvdf['AIlowincomeCV'].iloc[0,1],
+                            'pupil_support' : cvdf['AIlowincomeCV'].iloc[0,2],
+                            'ext_day' : cvdf['AIlowincomeCV'].iloc[0,3],
+                            'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4]}
 
 # maybe I should make each control var type a subclass, inheriting cvdf['table'],
 #   and just setting the iloc?
@@ -615,7 +627,56 @@ class coreInvestments():
 #   DATA WILL BE MISSING (LEN(SOURCE) < LEN(CALCTABLE))
 
 
+class additionalInvestments():
+    
+    def __init__(self, cvdf_object, sourcedf):
+        self.cv = cvdf_object
+        self.source = sourcedf
+        self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
+        self.li_enroll = pd.concat([self.source['enroll_li']['dhs_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
+        self.el_enroll = pd.concat([self.source['enroll_el']['el_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
+        self.INTERfte_li = 99
+        self.INTERcost_li = 99
+        self.PupSupfte_li = 99
+        self.PupSupcost_li = 99
+        self.EXTfte_li = 99
+        self.EXTcost_li = 99
+        self.SUMMERfte_li = 99
+        self.SUMMERcost_li = 99
+        self.INTERfte_el = 99
+        self.INTERcost_el = 99
+        self.PupSupfte_el = 99
+        self.PupSupcost_el = 99
+        self.EXTfte_el = 99
+        self.EXTcost_el = 99
+        self.SUMMERfte_el = 99
+        self.SUMMERcost_el = 99
+        self.CTfte_el = 99
+        self.CTcost_el = 99
+        self.SPedfte_sp = 99
+        self.SPedcost_sp = 99
+        self.IAfte_sp = 99
+        self.IAcost_sp = 99
+        self.Psychfte_sp = 99
+        self.Psychcost_sp = 99
+        self.tot_cost = 99
+        self.SubTCDfte = 99
+        
+        #Define function for FTE calc
+        def FTEcalc(enroll_attrib, control_studtofte):
+            result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
+            result = result.rename('count_FTE')
+            result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
+            return result
+        
+        #TODO: WRITE FTE COST FUNCTION
+        def 
+        
+        # Intervention Teacher FTE (Low Income)
+        self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+            
 
+        
 
 
 
