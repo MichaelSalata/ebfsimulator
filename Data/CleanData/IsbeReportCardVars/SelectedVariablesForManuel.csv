@@ -1,0 +1,103 @@
+,SelectedVariables,SheetName
+0,RCDTS,General
+1,Type,General
+2,School Name,General
+3,District,General
+4,City,General
+5,County,General
+6,District Type,General
+7,District Size,General
+8,School Type,General
+9,# Student Enrollment,General
+10,% Student Enrollment - White,General
+11,% Student Enrollment - Black or African American,General
+12,% Student Enrollment - Hispanic or Latino,General
+13,% Student Enrollment - Asian,General
+14,% Student Enrollment - Native Hawaiian or Other Pacific Islander,General
+15,% Student Enrollment - American Indian or Alaska Native,General
+16,% Student Enrollment - Two or More Races,General
+17,% Student Enrollment - Children with Disabilities,General
+18,% Student Enrollment - IEP,General
+19,% Student Enrollment - EL,General
+20,% Student Enrollment - Low Income,General
+21,High School Dropout Rate - Total,General
+22,High School Dropout Rate - Male,General
+23,High School Dropout Rate - Female,General
+24,High School Dropout Rate - White,General
+25,High School Dropout Rate - Black or African American,General
+26,High School Dropout Rate - Hispanic or Latino,General
+27,High School Dropout Rate - Asian,General
+28,High School Dropout Rate - Native Hawaiian or Other Pacific Islander,General
+29,High School Dropout Rate - American Indian or Alaska Native,General
+30,High School Dropout Rate - Two or More Races,General
+31,High School Dropout Rate - Children with Disabilities,General
+32,High School Dropout Rate - EL,General
+33,High School Dropout Rate - IEP,General
+34,High School Dropout Rate - Low Income,General
+35,High School 4-Year Graduation Rate - Total,General
+36,High School 4-Year Graduation Rate - Male,General
+37,High School 4-Year Graduation Rate - Female,General
+38,High School 4-Year Graduation Rate - White,General
+39,High School 4-Year Graduation Rate - Black or African American,General
+40,High School 4-Year Graduation Rate - Hispanic or Latino,General
+41,High School 4-Year Graduation Rate - Asian,General
+42,High School 4-Year Graduation Rate - Native Hawaiian or Other Pacific Islander,General
+43,High School 4-Year Graduation Rate - American Indian or Alaska Native,General
+44,High School 4-Year Graduation Rate - Two or More Races,General
+45,High School 4-Year Graduation Rate - Children with Disabilities,General
+46,High School 4-Year Graduation Rate - IEP,General
+47,High School 4-Year Graduation Rate - EL,General
+48,High School 4-Year Graduation Rate - Low Income,General
+49,High School 4-Year Graduation Rate - Homeless,General
+50,High School 4-Year Graduation Rate - Migrant,General
+51,High School 4-Year Graduation Rate - Youth In Care,General
+52,$ Site-Level Per-Pupil Expenditures - Federal,Finance
+53,$ Site-level Per-Pupil Expenditures - State/Local,Finance
+54,$ Site-level PEr-Pupil Expenditures - Subtotal,Finance
+55,$ District Centralized Per-Pupil Expenditure - Federal,Finance
+56,$ District Centralized Per-Pupil Expenditure - State/Local,Finance
+57,$ District Centralized Per-Pupil Expenditure - Subtotal,Finance
+58,$ Total Per-Pupil Expenditures - Federal,Finance
+59,$ Total Per-Pupil Expenditures - State/Local,Finance
+60,$ Total Per-Pupil Expenditures - Subtotal,Finance
+61,$ Exclusions,Finance
+62,$ Total Expenditures,Finance
+63,$ Local Property Taxes,Finance
+64,% Local Property Taxes,Finance
+65,$ Other Local Funding,Finance
+66,% Other Local Funding,Finance
+67,$ General State Aid,Finance
+68,% General State Aid,Finance
+69,$ Other State Funding,Finance
+70,% Other State Funding,Finance
+71,$ Federal Funding,Finance
+72,% Federal Funding,Finance
+73,$ Total Revenue Source,Finance
+74,$ EAV per Pupil,Finance
+75,$ Total School Tax Rate per $100,Finance
+76,$ Instructional Expenditure per Pupil,Finance
+77,$ Operating Expenditures,Finance
+78,$ Instruction,Finance
+79,% Instruction,Finance
+80,$ General Admin,Finance
+81,% General Admin,Finance
+82,$ Supporting Services,Finance
+83,% Supporting Services,Finance
+84,$ Other Expenditures,Finance
+85,% Other Expenditures,Finance
+86,$ Education Fund,Finance
+87,% Education Fund,Finance
+88,$ Operations/B/M,Finance
+89,% Operations/B/M,Finance
+90,$ Transportation,Finance
+91,% Transportation,Finance
+92,$ Debt Service,Finance
+93,% Debt Service,Finance
+94,$ Tort,Finance
+95,% Tort,Finance
+96,$ Munic. Ret. / Soc. Security,Finance
+97,% Munic. Ret. / Soc. Security,Finance
+98,$ Fire Prev. & Safety,Finance
+99,% Fire Prev. & Safety,Finance
+100,$ Capital Projects Fund,Finance
+101,% Capital Projects Fund,Finance

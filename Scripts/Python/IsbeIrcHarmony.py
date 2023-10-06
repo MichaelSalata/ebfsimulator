@@ -20,6 +20,23 @@ import os
 savepath = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\CleanData"
 path = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\RawData\ISBEReportCard"
 
+IsbeIrc22Gen = pd.read_excel(path+"\ISBE_IRC_22.xlsx",sheet_name="General")
+IsbeIrc22Fin = pd.read_excel(path+"\ISBE_IRC_22.xlsx",sheet_name="Finance")
+
+GenVars = IsbeIrc22Gen.columns
+AllVars = GenVars.append(IsbeIrc22Fin.columns)
+SelectedVars = [AllVars[i] for i in list(range(0,9)) + list(range(15,27)) + list(range(47,78)) + list(range(1276,1326))] 
+
+data = ({"SelectedVariables" : SelectedVars})
+df = pd.DataFrame(data)
+
+df['SheetName'] = None
+
+df.loc[0:51, 'SheetName'] = 'General'
+df.loc[52:101, 'SheetName'] = 'Finance'
+
+df.to_csv(savepath+"\IsbeReportCardVars\SelectedVariablesForManuel.csv")
+
 fileList = [x for x in os.listdir(path) if x.startswith("ISBE")]
 
 for file in fileList:
