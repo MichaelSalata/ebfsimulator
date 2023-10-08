@@ -61,7 +61,7 @@ optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), method='bounded', to
 T1TR = optimalCutOff.x # Got run time error but result was pretty accurate (see below) "RuntimeWarning: Method 'bounded' does not support relative tolerance in x; defaulting to absolute tolerance. warn("Method 'bounded' does not support relative tolerance in x; "
 
 IsbeT1TR = 73.1817144661339/100
-Accuracy = T1TR-IsbeT1TR
+T1TRAccuracy = T1TR-IsbeT1TR
 
 
 # Use the target ratio to assign tiers and calculate tier2 funding gap
@@ -73,31 +73,19 @@ EbfBaseCalc['Tiers'] = np.select(
         (EbfBaseCalc[Afl] >= 0.9) & (EbfBaseCalc[Afl] < 1),
         EbfBaseCalc[Afl] >= 1,
     ],
-    [1, 2, 3, 4],
+    [1.00, 2.00, 3.00, 4.00],
     default=0,
 )
 
 
 #EbfBaseCalc['Tiers'] = pd.to_numeric(EbfBaseCalc['Tiers'], errors='coerce') # attempting to solve TypeError: unsupported operand type(s) for -: 'int' and 'str' when I run the tier 2 funding gap code
 
-EbfBaseCalc['Tiers'] = EbfBaseCalc['Tiers'].astype(float)
 
 EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, (T1TR * EbfBaseCalc["FinalAdequacyTarget"]) - EbfBaseCalc["FinalResources"], 0)
 
-EbfBaseCalc['Tier1FundingGap'] = EbfBaseCalc['Tier1FundingGap'].astype(float)
-
 EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'] * 0.3, 0)
 
-EbfBaseCalc['Tier1Funding'] = EbfBaseCalc['Tier1Funding'].astype(float)
-
-EbfBaseCalc[Fat] = EbfBaseCalc[Fat].astype(float)
-EbfBaseCalc[Fir] = EbfBaseCalc[Fir].astype(float)
-EbfBaseCalc[Lcp] = EbfBaseCalc[Lcp].astype(float)
-
-EbfBaseCalc['Tier2FundingGap'] = np.where(EbfBaseCalc['Tiers'] < 3, (0.9 * EbfBaseCalc['FinalAdequacyTarget']) - EbfBaseCalc['FinalResources'] - EbfBaseCalc["Tier1Funding"] - (1 - 'LocalCapacityPercentageCapped'), 0)
-
-    
-
+EbfBaseCalc['Tier2FundingGap'] = np.where(EbfBaseCalc['Tiers'] < 3, (0.9 * EbfBaseCalc[Fat]) - EbfBaseCalc[Fir] - EbfBaseCalc["Tier1Funding"] - (1 - EbfBaseCalc[Lcp]), 0)
 
 # Calculate tier 2 allocation rate (Tier 2 Allocation Rate is the only undefined rate, it depends on how New Annual Appropriations affect tiering)
 
@@ -112,6 +100,11 @@ T2FGSum = EbfBaseCalc['Tier2FundingGap'].sum()
 # Tier 2 Allocation Rate
 
 T2AR = T2Funding / T2FGSum
+
+IsbeT2AR = 6.28315988096113/100
+ARAccuracy = T2AR - IsbeT2AR
+
+# Accuracy ratio off negative 2%. T2 funding gap over by 123 million
 
 # Printing results
 print(t1fg - gap(t1tr))
