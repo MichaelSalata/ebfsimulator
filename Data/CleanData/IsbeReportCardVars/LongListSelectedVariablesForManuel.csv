@@ -1,0 +1,62 @@
+,SelectedVariablesShortList,SheetNameShort
+0,RCDTS,General
+1,Type,General
+2,School Name,General
+3,District,General
+4,City,General
+5,County,General
+6,District Type,General
+7,District Size,General
+8,School Type,General
+9,# Student Enrollment,General
+10,% Student Enrollment - White,General
+11,% Student Enrollment - Black or African American,General
+12,% Student Enrollment - Hispanic or Latino,General
+13,% Student Enrollment - Asian,General
+14,% Student Enrollment - Native Hawaiian or Other Pacific Islander,General
+15,% Student Enrollment - American Indian or Alaska Native,General
+16,% Student Enrollment - Two or More Races,General
+17,% Student Enrollment - Children with Disabilities,General
+18,% Student Enrollment - IEP,General
+19,% Student Enrollment - EL,General
+20,% Student Enrollment - Low Income,General
+21,$ Total Expenditures,Finance
+22,$ Local Property Taxes,Finance
+23,% Local Property Taxes,Finance
+24,$ Other Local Funding,Finance
+25,% Other Local Funding,Finance
+26,$ General State Aid,Finance
+27,% General State Aid,Finance
+28,$ Other State Funding,Finance
+29,% Other State Funding,Finance
+30,$ Federal Funding,Finance
+31,% Federal Funding,Finance
+32,$ Total Revenue Source,Finance
+33,$ EAV per Pupil,Finance
+34,$ Total School Tax Rate per $100,Finance
+35,$ Instructional Expenditure per Pupil,Finance
+36,$ Operating Expenditures,Finance
+37,$ Instruction,Finance
+38,% Instruction,Finance
+39,$ General Admin,Finance
+40,% General Admin,Finance
+41,$ Supporting Services,Finance
+42,% Supporting Services,Finance
+43,$ Other Expenditures,Finance
+44,% Other Expenditures,Finance
+45,$ Education Fund,Finance
+46,% Education Fund,Finance
+47,$ Operations/B/M,Finance
+48,% Operations/B/M,Finance
+49,$ Transportation,Finance
+50,% Transportation,Finance
+51,$ Debt Service,Finance
+52,% Debt Service,Finance
+53,$ Tort,Finance
+54,% Tort,Finance
+55,$ Munic. Ret. / Soc. Security,Finance
+56,% Munic. Ret. / Soc. Security,Finance
+57,$ Fire Prev. & Safety,Finance
+58,% Fire Prev. & Safety,Finance
+59,$ Capital Projects Fund,Finance
+60,% Capital Projects Fund,Finance

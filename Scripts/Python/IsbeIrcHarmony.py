@@ -7,15 +7,8 @@ This is a temporary script file.
 import numpy as np
 import pandas as pd
 import os
-#from fuzzywuzzy import process, fuzz
 
-#a = "% White Student"
-
-#b = "Percent White Student"
-
-#String_Matched = fuzz.ratio(a, b)
-
-# CREATE A REPORT CARD FOLDER TO ITEREARTE THROUGH
+# Creating IRC variable list for Manuel
 
 savepath = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\CleanData"
 path = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\RawData\ISBEReportCard"
@@ -25,17 +18,30 @@ IsbeIrc22Fin = pd.read_excel(path+"\ISBE_IRC_22.xlsx",sheet_name="Finance")
 
 GenVars = IsbeIrc22Gen.columns
 AllVars = GenVars.append(IsbeIrc22Fin.columns)
-SelectedVars = [AllVars[i] for i in list(range(0,9)) + list(range(15,27)) + list(range(47,78)) + list(range(1276,1326))] 
 
-data = ({"SelectedVariables" : SelectedVars})
-df = pd.DataFrame(data)
 
-df['SheetName'] = None
+# Selected variables - short list 60
+SelectedVarsShortList = [AllVars[i] for i in list(range(0,9)) + list(range(15,27)) + list(range(1286,1326))] 
+dataShort = ({"SelectedVariablesShortList" : SelectedVarsShortList})
+dfShort = pd.DataFrame(dataShort)
+dfShort['SheetNameShort'] = None
+dfShort.loc[0:20, 'SheetNameShort'] = 'General'
+dfShort.loc[21:60, 'SheetNameShort'] = 'Finance'
 
-df.loc[0:51, 'SheetName'] = 'General'
-df.loc[52:101, 'SheetName'] = 'Finance'
 
-df.to_csv(savepath+"\IsbeReportCardVars\SelectedVariablesForManuel.csv")
+# Selected variables - long list 102
+SelectedVarsLongList = [AllVars[i] for i in list(range(0,9)) + list(range(15,27)) + list(range(47,78)) + list(range(1276,1326))] 
+dataLong = ({"SelectedVariablesLongList" : SelectedVarsLongList})
+dfLong = pd.DataFrame(dataLong)
+dfLong['SheetNameLong'] = None
+dfLong.loc[0:51, 'SheetNameLong'] = 'General'
+dfLong.loc[52:101, 'SheetNameLong'] = 'Finance'
+
+dfLong.to_csv(savepath+"\IsbeReportCardVars\ShortListSelectedVariablesForManuel.csv")
+dfShort.to_csv(savepath+"\IsbeReportCardVars\LongListSelectedVariablesForManuel.csv")
+
+
+## Code Used to create comparisons of variables across years found in C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\CleanData\IsbeReportCardVars\ISBE_IRC_{LaterYear}_and_{EarlierYear}
 
 fileList = [x for x in os.listdir(path) if x.startswith("ISBE")]
 
