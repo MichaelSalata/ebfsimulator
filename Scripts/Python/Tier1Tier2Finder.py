@@ -11,8 +11,17 @@ import os
 import pandas as pd
 import numpy as np
 from scipy.optimize import minimize_scalar
+from mpmath import mp
+
+# Set the precision to float128 (128 bits)
+mp.dps = 128
+
 
 pd.options.display.float_format = '{:.2f}'.format
+
+## ISSUE WITH CSV - DIST IDs are in scientific notation causes problem with merge. Changed this manually before
+##                  by copy and pasting form the EBF calc. But when I edited the CSV to try and round correctly
+##                  and saved it reverted.
 
 FolderPath = r"C:\Users\New Hire\Documents\GitHub\ebfsimulator\Data\RawData\EBFCalcWorkbooks"
 Files = os.listdir(FolderPath)
@@ -25,7 +34,7 @@ EbfBaseCalc = pd.merge(EbfBaseCalc, LocalCapCapped, left_on='District ID', right
 Fat = 'Final Adequacy Target\n(Adjusted for Regionalization Factor)'
 Afl = 'Final Adequacy Level '
 Fir =  'Final Resources'
-Lcp = 'Local Capacity Percentage\n(LCP)\nCapped at 90%'
+Lcp = 'Local Capacity Percentage\r\n(LCP)\r\nCapped at 90%'
 
 EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc[Fat]
 EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Afl]
@@ -53,9 +62,16 @@ T1FG = T1Naa / 0.3
 def TargetRatio(x):
     return np.abs(Gap(x) - T1FG)
 
+
 # Find the optimal cutoff using optimization
 
-optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), method='bounded', tol=1e-50)
+optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0)
+
+#optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1),method='bounded')
+# EBF official 2023 T1TR 73.1817144661339%
+# method = bounded 1.1733699500693362e-05
+# method = tol = tol=1e-10000000000000000000000000 1.283475056790273e-05
+# method = tol = 0 1.283475056790273e-05
 
 # Tier 1 Target Ratio 
 T1TR = optimalCutOff.x # Got run time error but result was pretty accurate (see below) "RuntimeWarning: Method 'bounded' does not support relative tolerance in x; defaulting to absolute tolerance. warn("Method 'bounded' does not support relative tolerance in x; "
@@ -63,6 +79,8 @@ T1TR = optimalCutOff.x # Got run time error but result was pretty accurate (see 
 IsbeT1TR = 73.1817144661339/100
 T1TRAccuracy = T1TR-IsbeT1TR
 
+# 73.18299794119069
+# 73.1817144661339
 
 # Use the target ratio to assign tiers and calculate tier2 funding gap
 
@@ -81,11 +99,14 @@ EbfBaseCalc['Tiers'] = np.select(
 #EbfBaseCalc['Tiers'] = pd.to_numeric(EbfBaseCalc['Tiers'], errors='coerce') # attempting to solve TypeError: unsupported operand type(s) for -: 'int' and 'str' when I run the tier 2 funding gap code
 
 
-EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, (T1TR * EbfBaseCalc["FinalAdequacyTarget"]) - EbfBaseCalc["FinalResources"], 0)
+EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR * EbfBaseCalc["FinalAdequacyTarget"]) - EbfBaseCalc["FinalResources"]).astype(float).round(2), 0)
+EbfBaseCalc['Tier1FundingGap'] = EbfBaseCalc['Tier1FundingGap'].astype(float).round(2)
 
 EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'] * 0.3, 0)
+EbfBaseCalc['Tier1Funding'] = EbfBaseCalc['Tier1Funding'].round(2)
 
 EbfBaseCalc['Tier2FundingGap'] = np.where(EbfBaseCalc['Tiers'] < 3, (0.9 * EbfBaseCalc[Fat]) - EbfBaseCalc[Fir] - EbfBaseCalc["Tier1Funding"] - (1 - EbfBaseCalc[Lcp]), 0)
+EbfBaseCalc['Tier2FundingGap'] = EbfBaseCalc['Tier2FundingGap'].round(2)
 
 # Calculate tier 2 allocation rate (Tier 2 Allocation Rate is the only undefined rate, it depends on how New Annual Appropriations affect tiering)
 
