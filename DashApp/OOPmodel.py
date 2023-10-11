@@ -677,21 +677,27 @@ class additionalInvestments():
         self.SubTCDfte = 99
         
         #Define function for FTE calc
-        # closest? abs diff from excel = 15,956
-        def FTEcalc(enroll_attrib, control_studtofte):
-            
-            result = pd.Series(np.floor(np.round((enroll_attrib.iloc[:,0] / control_studtofte), decimals=20)*100)/100)
-            result = result.rename('count_FTE')
-            result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
-            return result
+        # There is a difference in precision between Python and Excel that is,
+        #   after much fiddling, insurmountable. We should include this caveat
+        #   as a footnote in our documentation/app site.
+        #   The absolute difference in the optimal method is 15,947, or
+        #   0.00036% off the total cost sum
         
-        # fiddle with this : abs diff from excel = 15947
+        # closest? abs diff from excel = 15,956
         # def FTEcalc(enroll_attrib, control_studtofte):
             
-        #     result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
+        #     result = pd.Series(np.floor(np.round((enroll_attrib.iloc[:,0] / control_studtofte), decimals=20)*100)/100)
         #     result = result.rename('count_FTE')
         #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
         #     return result
+        
+        # fiddle with this : abs diff from excel = 15947
+        def FTEcalc(enroll_attrib, control_studtofte):
+            
+            result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
+            result = result.rename('count_FTE')
+            result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
+            return result
         
         # original, no float modification : abs diff from excel = 19883
         # def FTEcalc(enroll_attrib, control_studtofte):
@@ -703,18 +709,18 @@ class additionalInvestments():
         
         #closest? abs diff from excel = 15956
         #Define function for total cost of FTE calculation
-        def Costcalc(fteResult, salary):
-            result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
-            result = result.rename('cost_FTE')
-            result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
-            return result
-        
-        #fiddle with this : abs diff from excel = 15947
         # def Costcalc(fteResult, salary):
-        #     result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
+        #     result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
         #     result = result.rename('cost_FTE')
         #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
         #     return result
+        
+        #fiddle with this : abs diff from excel = 15947
+        def Costcalc(fteResult, salary):
+            result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
+            result = result.rename('cost_FTE')
+            result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+            return result
         
         
         #no float modification : abs diff from excel = 19883
