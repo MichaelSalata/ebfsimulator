@@ -677,6 +677,15 @@ class additionalInvestments():
         self.SubTCDfte = 99
         
         #Define function for FTE calc
+        # closest? abs diff from excel = 15,956
+        def FTEcalc(enroll_attrib, control_studtofte):
+            
+            result = pd.Series(np.floor(np.round((enroll_attrib.iloc[:,0] / control_studtofte), decimals=20)*100)/100)
+            result = result.rename('count_FTE')
+            result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
+            return result
+        
+        # fiddle with this : abs diff from excel = 15947
         # def FTEcalc(enroll_attrib, control_studtofte):
             
         #     result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
@@ -684,22 +693,33 @@ class additionalInvestments():
         #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
         #     return result
         
+        # original, no float modification : abs diff from excel = 19883
         # def FTEcalc(enroll_attrib, control_studtofte):
             
-        #     result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte)*100))/100)
+        #     result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
         #     result = result.rename('count_FTE')
         #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
         #     return result
         
+        #closest? abs diff from excel = 15956
         #Define function for total cost of FTE calculation
+        def Costcalc(fteResult, salary):
+            result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
+            result = result.rename('cost_FTE')
+            result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+            return result
+        
+        #fiddle with this : abs diff from excel = 15947
         # def Costcalc(fteResult, salary):
-        #     result = pd.Series(np.floor(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']))*100)/100)
+        #     result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
         #     result = result.rename('cost_FTE')
         #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
         #     return result
         
+        
+        #no float modification : abs diff from excel = 19883
         # def Costcalc(fteResult, salary):
-        #     result = pd.Series(np.floor(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100)/100))
+        #     result = np.floor((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100)/100
         #     result = result.rename('cost_FTE')
         #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
         #     return result
