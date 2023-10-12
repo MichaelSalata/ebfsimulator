@@ -11,10 +11,11 @@ import os
 import pandas as pd
 import numpy as np
 from scipy.optimize import minimize_scalar
+
 #from mpmath import mp
 
 # Set the precision to float128 (128 bits)
-#mp.dps = 128
+# mp.dps = 128
 
 from decimal import Decimal
 
@@ -24,6 +25,10 @@ from decimal import Decimal
 
 #print(total)
 #pd.options.display.float_format = '{:.100f}'.format
+
+## ISSUE WITH CSV - DIST IDs are in scientific notation causes problem with merge. Changed this manually before
+##                  by copy and pasting form the EBF calc. But when I edited the CSV to try and round correctly
+##                  and saved it reverted.
 
 ## ISSUE WITH CSV - DIST IDs are in scientific notation causes problem with merge. Changed this manually before
 ##                  by copy and pasting form the EBF calc. But when I edited the CSV to try and round correctly
@@ -85,10 +90,12 @@ def TargetRatio(x):
 
 # Find the optimal cutoff using optimization
 
+
 lb = 0
 ub = 1
 
 optimalCutOff = minimize_scalar(TargetRatio, bounds=(lb, ub), tol=0)
+
 
 #optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1),method='bounded')
 # EBF official 2023 T1TR 73.1817144661339%
@@ -104,6 +111,7 @@ T1TR1 = float(T1TR)
 IsbeT1TR = 73.1817144661339/100
 T1TRAccuracy = T1TR-IsbeT1TR
 
+
 a = round(T1TR,14)
 
 #0.7318171500295462
@@ -113,6 +121,10 @@ a = round(T1TR,14)
 T1TRAccuracyRounded = a-IsbeT1TR
 
 TITR = a
+
+# 73.18299794119069
+# 73.1817144661339
+
 
 # Use the target ratio to assign tiers and calculate tier2 funding gap
 
@@ -131,14 +143,24 @@ EbfBaseCalc['Tiers'] = np.select(
 #EbfBaseCalc['Tiers'] = pd.to_numeric(EbfBaseCalc['Tiers'], errors='coerce') # attempting to solve TypeError: unsupported operand type(s) for -: 'int' and 'str' when I run the tier 2 funding gap code
 
 
+
 EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR * EbfBaseCalc["FinalAdequacyTarget"]) - EbfBaseCalc["FinalResources"]).astype(float).round(2), np.nan)
-EbfBaseCalc['Tier1FundingGap'] = EbfBaseCalc['Tier1FundingGap'].astype(float).round(2)
+#EbfBaseCalc['Tier1FundingGap'] = EbfBaseCalc['Tier1FundingGap'].astype(float).round(2)
 
 EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'] * 0.3, np.nan)
-EbfBaseCalc['Tier1Funding'] = EbfBaseCalc['Tier1Funding'].round(2)
+#EbfBaseCalc['Tier1Funding'] = EbfBaseCalc['Tier1Funding'].round(2)
 
 EbfBaseCalc['Tier2FundingGap'] = np.where(EbfBaseCalc['Tiers'] < 3, (0.9 * EbfBaseCalc[Fat]) - EbfBaseCalc[Fir] - EbfBaseCalc["Tier1Funding"] - (1 - EbfBaseCalc[Lcp]), np.nan)
-EbfBaseCalc['Tier2FundingGap'] = EbfBaseCalc['Tier2FundingGap'].round(2)
+
+EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR * EbfBaseCalc["FinalAdequacyTarget"]) - EbfBaseCalc["FinalResources"]).astype(float).round(2), 0)
+#EbfBaseCalc['Tier1FundingGap'] = EbfBaseCalc['Tier1FundingGap'].astype(float).round(2)
+
+EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'] * 0.3, 0)
+#EbfBaseCalc['Tier1Funding'] = EbfBaseCalc['Tier1Funding'].round(2)
+
+EbfBaseCalc['Tier2FundingGap'] = np.where(EbfBaseCalc['Tiers'] < 3, (0.9 * EbfBaseCalc[Fat]) - EbfBaseCalc[Fir] - EbfBaseCalc["Tier1Funding"] - (1 - EbfBaseCalc[Lcp]), 0)
+
+#EbfBaseCalc['Tier2FundingGap'] = EbfBaseCalc['Tier2FundingGap'].round(2)
 
 # Calculate tier 2 allocation rate (Tier 2 Allocation Rate is the only undefined rate, it depends on how New Annual Appropriations affect tiering)
 

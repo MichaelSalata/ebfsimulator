@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?><ct:contentTypeSchema ct:_="" ma:_="" ma:contentTypeName="Document" ma:contentTypeID="0x010100552988822C20F24E83D1DD5E4C131AA0" ma:contentTypeVersion="34" ma:contentTypeDescription="Create a new document." ma:contentTypeScope="" ma:versionID="510b8621ca45b380240d45fcf3ee2da5" xmlns:ct="http://schemas.microsoft.com/office/2006/metadata/contentType" xmlns:ma="http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes">
+<xsd:schema targetNamespace="http://schemas.microsoft.com/office/2006/metadata/properties" ma:root="true" ma:fieldsID="f5b7d2c1aa74e6ba3f7180c2fcc7e0c0" ns1:_="" ns2:_="" ns3:_="" ns4:_="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:p="http://schemas.microsoft.com/office/2006/metadata/properties" xmlns:ns1="http://schemas.microsoft.com/sharepoint/v3" xmlns:ns2="6ce3111e-7420-4802-b50a-75d4e9a0b980" xmlns:ns3="d21dc803-237d-4c68-8692-8d731fd29118" xmlns:ns4="4d435f69-8686-490b-bd6d-b153bf22ab50">
+<xsd:import namespace="http://schemas.microsoft.com/sharepoint/v3"/>
+<xsd:import namespace="6ce3111e-7420-4802-b50a-75d4e9a0b980"/>
+<xsd:import namespace="d21dc803-237d-4c68-8692-8d731fd29118"/>
+<xsd:import namespace="4d435f69-8686-490b-bd6d-b153bf22ab50"/>
+<xsd:element name="properties">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element name="documentManagement">
+<xsd:complexType>
+<xsd:all>
+<xsd:element ref="ns2:Heading" minOccurs="0"/>
+<xsd:element ref="ns2:Sort_x0020_Order" minOccurs="0"/>
+<xsd:element ref="ns3:DisplayPage" minOccurs="0"/>
+<xsd:element ref="ns3:ParagraphBeforeLink" minOccurs="0"/>
+<xsd:element ref="ns3:ParagraphAfterLink" minOccurs="0"/>
+<xsd:element ref="ns4:Divisions" minOccurs="0"/>
+<xsd:element ref="ns2:TargetAudience" minOccurs="0"/>
+<xsd:element ref="ns2:Archive" minOccurs="0"/>
+<xsd:element ref="ns2:Archive_x0020_Date" minOccurs="0"/>
+<xsd:element ref="ns3:Grouping" minOccurs="0"/>
+<xsd:element ref="ns3:Subgroup" minOccurs="0"/>
+<xsd:element ref="ns3:Linked_x0020_on_x0020_Page" minOccurs="0"/>
+<xsd:element ref="ns3:Year" minOccurs="0"/>
+<xsd:element ref="ns2:MediaType" minOccurs="0"/>
+<xsd:element ref="ns1:PublishingStartDate" minOccurs="0"/>
+<xsd:element ref="ns1:PublishingExpirationDate" minOccurs="0"/>
+<xsd:element ref="ns2:TaxKeywordTaxHTField" minOccurs="0"/>
+<xsd:element ref="ns2:TaxCatchAll" minOccurs="0"/>
+<xsd:element ref="ns3:OriginalModifiedDate" minOccurs="0"/>
+<xsd:element ref="ns3:AdditionalPageInfo" minOccurs="0"/>
+<xsd:element ref="ns2:SharedWithUsers" minOccurs="0"/>
+<xsd:element ref="ns3:ActiveInactive" minOccurs="0"/>
+<xsd:element ref="ns3:Subbullet" minOccurs="0"/>
+<xsd:element ref="ns3:Subheading" minOccurs="0"/>
+<xsd:element ref="ns3:LifetimeViews" minOccurs="0"/>
+<xsd:element ref="ns3:ModifiedBeforeRun" minOccurs="0"/>
+<xsd:element ref="ns3:Language" minOccurs="0"/>
+</xsd:all>
+</xsd:complexType>
+</xsd:element>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+</xsd:schema>
+<xsd:schema targetNamespace="http://schemas.microsoft.com/sharepoint/v3" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dms="http://schemas.microsoft.com/office/2006/documentManagement/types" xmlns:pc="http://schemas.microsoft.com/office/infopath/2007/PartnerControls">
+<xsd:import namespace="http://schemas.microsoft.com/office/2006/documentManagement/types"/>
+<xsd:import namespace="http://schemas.microsoft.com/office/infopath/2007/PartnerControls"/>
+<xsd:element name="PublishingStartDate" ma:index="18" nillable="true" ma:displayName="Scheduling Start Date" ma:description="Scheduling Start Date is a site column created by the Publishing feature. It is used to specify the date and time on which this page will first appear to site visitors." ma:hidden="true" ma:internalName="PublishingStartDate">
+<xsd:simpleType>
+<xsd:restriction base="dms:Unknown"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="PublishingExpirationDate" ma:index="19" nillable="true" ma:displayName="Scheduling End Date" ma:description="Scheduling End Date is a site column created by the Publishing feature. It is used to specify the date and time on which this page will no longer appear to site visitors." ma:hidden="true" ma:internalName="PublishingExpirationDate">
+<xsd:simpleType>
+<xsd:restriction base="dms:Unknown"/>
+</xsd:simpleType>
+</xsd:element>
+</xsd:schema>
+<xsd:schema targetNamespace="6ce3111e-7420-4802-b50a-75d4e9a0b980" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dms="http://schemas.microsoft.com/office/2006/documentManagement/types" xmlns:pc="http://schemas.microsoft.com/office/infopath/2007/PartnerControls">
+<xsd:import namespace="http://schemas.microsoft.com/office/2006/documentManagement/types"/>
+<xsd:import namespace="http://schemas.microsoft.com/office/infopath/2007/PartnerControls"/>
+<xsd:element name="Heading" ma:index="1" nillable="true" ma:displayName="Heading" ma:internalName="Heading">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Sort_x0020_Order" ma:index="2" nillable="true" ma:displayName="Sort Order" ma:default="999" ma:internalName="Sort_x0020_Order" ma:percentage="FALSE">
+<xsd:simpleType>
+<xsd:restriction base="dms:Number"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="TargetAudience" ma:index="7" nillable="true" ma:displayName="TargetAudience" ma:list="{5bf691bb-db4f-476f-a3f6-6f31e5686cd3}" ma:internalName="TargetAudience" ma:readOnly="false" ma:showField="Title" ma:web="6ce3111e-7420-4802-b50a-75d4e9a0b980">
+<xsd:complexType>
+<xsd:complexContent>
+<xsd:extension base="dms:MultiChoiceLookup">
+<xsd:sequence>
+<xsd:element name="Value" type="dms:Lookup" maxOccurs="unbounded" minOccurs="0" nillable="true"/>
+</xsd:sequence>
+</xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="Archive" ma:index="9" nillable="true" ma:displayName="Archive" ma:default="0" ma:indexed="true" ma:internalName="Archive">
+<xsd:simpleType>
+<xsd:restriction base="dms:Boolean"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Archive_x0020_Date" ma:index="10" nillable="true" ma:displayName="Archive Date" ma:format="DateOnly" ma:internalName="Archive_x0020_Date">
+<xsd:simpleType>
+<xsd:restriction base="dms:DateTime"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="MediaType" ma:index="15" nillable="true" ma:displayName="MediaType" ma:list="{bc78f13e-3434-4b26-85f6-c5eb735f129d}" ma:internalName="MediaType" ma:readOnly="false" ma:showField="MediaType" ma:web="6ce3111e-7420-4802-b50a-75d4e9a0b980">
+<xsd:complexType>
+<xsd:complexContent>
+<xsd:extension base="dms:MultiChoiceLookup">
+<xsd:sequence>
+<xsd:element name="Value" type="dms:Lookup" maxOccurs="unbounded" minOccurs="0" nillable="true"/>
+</xsd:sequence>
+</xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="TaxKeywordTaxHTField" ma:index="25" nillable="true" ma:taxonomy="true" ma:internalName="TaxKeywordTaxHTField" ma:taxonomyFieldName="TaxKeyword" ma:displayName="Enterprise Keywords" ma:fieldId="{23f27201-bee3-471e-b2e7-b64fd8b7ca38}" ma:taxonomyMulti="true" ma:sspId="038a83e2-3cab-4ab1-90e8-f44282484cb6" ma:termSetId="00000000-0000-0000-0000-000000000000" ma:anchorId="00000000-0000-0000-0000-000000000000" ma:open="true" ma:isKeyword="true">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="pc:Terms" minOccurs="0" maxOccurs="1"></xsd:element>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="TaxCatchAll" ma:index="26" nillable="true" ma:displayName="Taxonomy Catch All Column" ma:hidden="true" ma:list="{579831f0-4889-4cf1-9c1b-f4e5c0970170}" ma:internalName="TaxCatchAll" ma:showField="CatchAllData" ma:web="6ce3111e-7420-4802-b50a-75d4e9a0b980">
+<xsd:complexType>
+<xsd:complexContent>
+<xsd:extension base="dms:MultiChoiceLookup">
+<xsd:sequence>
+<xsd:element name="Value" type="dms:Lookup" maxOccurs="unbounded" minOccurs="0" nillable="true"/>
+</xsd:sequence>
+</xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="SharedWithUsers" ma:index="29" nillable="true" ma:displayName="Shared With" ma:description="" ma:internalName="SharedWithUsers" ma:readOnly="true">
+<xsd:complexType>
+<xsd:complexContent>
+<xsd:extension base="dms:UserMulti">
+<xsd:sequence>
+<xsd:element name="UserInfo" minOccurs="0" maxOccurs="unbounded">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element name="DisplayName" type="xsd:string" minOccurs="0"/>
+<xsd:element name="AccountId" type="dms:UserId" minOccurs="0" nillable="true"/>
+<xsd:element name="AccountType" type="xsd:string" minOccurs="0"/>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+</xsd:sequence>
+</xsd:extension>
+</xsd:complexContent>
+</xsd:complexType>
+</xsd:element>
+</xsd:schema>
+<xsd:schema targetNamespace="d21dc803-237d-4c68-8692-8d731fd29118" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dms="http://schemas.microsoft.com/office/2006/documentManagement/types" xmlns:pc="http://schemas.microsoft.com/office/infopath/2007/PartnerControls">
+<xsd:import namespace="http://schemas.microsoft.com/office/2006/documentManagement/types"/>
+<xsd:import namespace="http://schemas.microsoft.com/office/infopath/2007/PartnerControls"/>
+<xsd:element name="DisplayPage" ma:index="3" nillable="true" ma:displayName="DisplayPage" ma:indexed="true" ma:internalName="DisplayPage">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="ParagraphBeforeLink" ma:index="4" nillable="true" ma:displayName="ParagraphBeforeLink" ma:internalName="ParagraphBeforeLink">
+<xsd:simpleType>
+<xsd:restriction base="dms:Note"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="ParagraphAfterLink" ma:index="5" nillable="true" ma:displayName="ParagraphAfterLink" ma:internalName="ParagraphAfterLink">
+<xsd:simpleType>
+<xsd:restriction base="dms:Note"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Grouping" ma:index="11" nillable="true" ma:displayName="Grouping" ma:indexed="true" ma:internalName="Grouping">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Subgroup" ma:index="12" nillable="true" ma:displayName="Subgroup" ma:internalName="Subgroup">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Linked_x0020_on_x0020_Page" ma:index="13" nillable="true" ma:displayName="Linked on Page" ma:default="1" ma:indexed="true" ma:internalName="Linked_x0020_on_x0020_Page">
+<xsd:simpleType>
+<xsd:restriction base="dms:Boolean"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Year" ma:index="14" nillable="true" ma:displayName="Year" ma:internalName="Year">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="OriginalModifiedDate" ma:index="27" nillable="true" ma:displayName="OriginalModifiedDate" ma:format="DateOnly" ma:internalName="OriginalModifiedDate">
+<xsd:simpleType>
+<xsd:restriction base="dms:DateTime"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="AdditionalPageInfo" ma:index="28" nillable="true" ma:displayName="AdditionalPageInfo" ma:internalName="AdditionalPageInfo">
+<xsd:simpleType>
+<xsd:restriction base="dms:Note">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="ActiveInactive" ma:index="30" nillable="true" ma:displayName="Active/Inactive" ma:default="1" ma:internalName="ActiveInactive">
+<xsd:simpleType>
+<xsd:restriction base="dms:Boolean"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Subbullet" ma:index="31" nillable="true" ma:displayName="Subbullet" ma:internalName="Subbullet">
+<xsd:simpleType>
+<xsd:restriction base="dms:Note">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Subheading" ma:index="32" nillable="true" ma:displayName="Subheading" ma:internalName="Subheading">
+<xsd:simpleType>
+<xsd:restriction base="dms:Text">
+<xsd:maxLength value="255"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="LifetimeViews" ma:index="33" nillable="true" ma:displayName="LifetimeViews" ma:internalName="LifetimeViews">
+<xsd:simpleType>
+<xsd:restriction base="dms:Number"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="ModifiedBeforeRun" ma:index="34" nillable="true" ma:displayName="ModifiedBeforeRun" ma:format="DateOnly" ma:internalName="ModifiedBeforeRun">
+<xsd:simpleType>
+<xsd:restriction base="dms:DateTime"/>
+</xsd:simpleType>
+</xsd:element>
+<xsd:element name="Language" ma:index="35" nillable="true" ma:displayName="Language" ma:format="Dropdown" ma:internalName="Language">
+<xsd:simpleType>
+<xsd:restriction base="dms:Choice">
+<xsd:enumeration value="Albanian"/>
+<xsd:enumeration value="Amharic"/>
+<xsd:enumeration value="Arabic"/>
+<xsd:enumeration value="Assyrian"/>
+<xsd:enumeration value="Bengali"/>
+<xsd:enumeration value="Bosnian"/>
+<xsd:enumeration value="Bulgarian"/>
+<xsd:enumeration value="Burmese"/>
+<xsd:enumeration value="Cambodian"/>
+<xsd:enumeration value="Cantonese"/>
+<xsd:enumeration value="Chinese"/>
+<xsd:enumeration value="Chinese (Simplified)"/>
+<xsd:enumeration value="Chinese (Traditional)"/>
+<xsd:enumeration value="Czech"/>
+<xsd:enumeration value="Farsi"/>
+<xsd:enumeration value="French"/>
+<xsd:enumeration value="German"/>
+<xsd:enumeration value="Greek"/>
+<xsd:enumeration value="Gujarati"/>
+<xsd:enumeration value="Haitian-Creole"/>
+<xsd:enumeration value="Haka Chin"/>
+<xsd:enumeration value="Hindi"/>
+<xsd:enumeration value="Italian"/>
+<xsd:enumeration value="Japanese"/>
+<xsd:enumeration value="Karen"/>
+<xsd:enumeration value="Khmer"/>
+<xsd:enumeration value="Kirundi"/>
+<xsd:enumeration value="Korean"/>
+<xsd:enumeration value="Lao"/>
+<xsd:enumeration value="Lithuanian"/>
+<xsd:enumeration value="Malayalam"/>
+<xsd:enumeration value="Marathi"/>
+<xsd:enumeration value="Mongolian"/>
+<xsd:enumeration value="Nepali"/>
+<xsd:enumeration value="Pashto"/>
+<xsd:enumeration value="Pilipino (Tagalog)"/>
+<xsd:enumeration value="Polish"/>
+<xsd:enumeration value="Portuguese"/>
+<xsd:enumeration value="Punjabi"/>
+<xsd:enumeration value="Romanian"/>
+<xsd:enumeration value="Russian"/>
+<xsd:enumeration value="Serbian"/>
+<xsd:enumeration value="Serbian (Cyrillic)"/>
+<xsd:enumeration value="Serbian (Latin)"/>
+<xsd:enumeration value="Somali"/>
+<xsd:enumeration value="Spanish"/>
+<xsd:enumeration value="Swahili"/>
+<xsd:enumeration value="Tamil"/>
+<xsd:enumeration value="Telugu"/>
+<xsd:enumeration value="Thai"/>
+<xsd:enumeration value="Turkish"/>
+<xsd:enumeration value="Ukrainian"/>
+<xsd:enumeration value="Urdu"/>
+<xsd:enumeration value="Uzbek"/>
+<xsd:enumeration value="Vietnamese"/>
+<xsd:enumeration value="Yoruba"/>
+</xsd:restriction>
+</xsd:simpleType>
+</xsd:element>
+</xsd:schema>
+<xsd:schema targetNamespace="4d435f69-8686-490b-bd6d-b153bf22ab50" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:dms="http://schemas.microsoft.com/office/2006/documentManagement/types" xmlns:pc="http://schemas.microsoft.com/office/infopath/2007/PartnerControls">
+<xsd:import namespace="http://schemas.microsoft.com/office/2006/documentManagement/types"/>
+<xsd:import namespace="http://schemas.microsoft.com/office/infopath/2007/PartnerControls"/>
+<xsd:element name="Divisions" ma:index="6" nillable="true" ma:displayName="Divisions" ma:indexed="true" ma:list="{28f31edd-5ed1-4c97-b76f-e04153e47842}" ma:internalName="Divisions" ma:showField="Title" ma:web="6ce3111e-7420-4802-b50a-75d4e9a0b980">
+<xsd:simpleType>
+<xsd:restriction base="dms:Lookup"/>
+</xsd:simpleType>
+</xsd:element>
+</xsd:schema>
+<xsd:schema targetNamespace="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" elementFormDefault="qualified" attributeFormDefault="unqualified" blockDefault="#all" xmlns="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:odoc="http://schemas.microsoft.com/internal/obd">
+<xsd:import namespace="http://purl.org/dc/elements/1.1/" schemaLocation="http://dublincore.org/schemas/xmls/qdc/2003/04/02/dc.xsd"/>
+<xsd:import namespace="http://purl.org/dc/terms/" schemaLocation="http://dublincore.org/schemas/xmls/qdc/2003/04/02/dcterms.xsd"/>
+<xsd:element name="coreProperties" type="CT_coreProperties"/>
+<xsd:complexType name="CT_coreProperties">
+<xsd:all>
+<xsd:element ref="dc:creator" minOccurs="0" maxOccurs="1"/>
+<xsd:element ref="dcterms:created" minOccurs="0" maxOccurs="1"/>
+<xsd:element ref="dc:identifier" minOccurs="0" maxOccurs="1"/>
+<xsd:element name="contentType" minOccurs="0" maxOccurs="1" type="xsd:string" ma:index="20" ma:displayName="Content Type"/>
+<xsd:element ref="dc:title" minOccurs="0" maxOccurs="1" ma:index="8" ma:displayName="Title"/>
+<xsd:element ref="dc:subject" minOccurs="0" maxOccurs="1"/>
+<xsd:element ref="dc:description" minOccurs="0" maxOccurs="1"/>
+<xsd:element name="keywords" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+<xsd:element ref="dc:language" minOccurs="0" maxOccurs="1"/>
+<xsd:element name="category" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+<xsd:element name="version" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+<xsd:element name="revision" minOccurs="0" maxOccurs="1" type="xsd:string">
+<xsd:annotation>
+<xsd:documentation>
+                        This value indicates the number of saves or revisions. The application is responsible for updating this value after each revision.
+                    </xsd:documentation>
+</xsd:annotation>
+</xsd:element>
+<xsd:element name="lastModifiedBy" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+<xsd:element ref="dcterms:modified" minOccurs="0" maxOccurs="1"/>
+<xsd:element name="contentStatus" minOccurs="0" maxOccurs="1" type="xsd:string"/>
+</xsd:all>
+</xsd:complexType>
+</xsd:schema>
+<xs:schema targetNamespace="http://schemas.microsoft.com/office/infopath/2007/PartnerControls" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:pc="http://schemas.microsoft.com/office/infopath/2007/PartnerControls" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:element name="Person">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="pc:DisplayName" minOccurs="0"></xs:element>
+<xs:element ref="pc:AccountId" minOccurs="0"></xs:element>
+<xs:element ref="pc:AccountType" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="DisplayName" type="xs:string"></xs:element>
+<xs:element name="AccountId" type="xs:string"></xs:element>
+<xs:element name="AccountType" type="xs:string"></xs:element>
+<xs:element name="BDCAssociatedEntity">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="pc:BDCEntity" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+<xs:attribute ref="pc:EntityNamespace"></xs:attribute>
+<xs:attribute ref="pc:EntityName"></xs:attribute>
+<xs:attribute ref="pc:SystemInstanceName"></xs:attribute>
+<xs:attribute ref="pc:AssociationName"></xs:attribute>
+</xs:complexType>
+</xs:element>
+<xs:attribute name="EntityNamespace" type="xs:string"></xs:attribute>
+<xs:attribute name="EntityName" type="xs:string"></xs:attribute>
+<xs:attribute name="SystemInstanceName" type="xs:string"></xs:attribute>
+<xs:attribute name="AssociationName" type="xs:string"></xs:attribute>
+<xs:element name="BDCEntity">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="pc:EntityDisplayName" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityInstanceReference" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityId1" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityId2" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityId3" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityId4" minOccurs="0"></xs:element>
+<xs:element ref="pc:EntityId5" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="EntityDisplayName" type="xs:string"></xs:element>
+<xs:element name="EntityInstanceReference" type="xs:string"></xs:element>
+<xs:element name="EntityId1" type="xs:string"></xs:element>
+<xs:element name="EntityId2" type="xs:string"></xs:element>
+<xs:element name="EntityId3" type="xs:string"></xs:element>
+<xs:element name="EntityId4" type="xs:string"></xs:element>
+<xs:element name="EntityId5" type="xs:string"></xs:element>
+<xs:element name="Terms">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="pc:TermInfo" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="TermInfo">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="pc:TermName" minOccurs="0"></xs:element>
+<xs:element ref="pc:TermId" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="TermName" type="xs:string"></xs:element>
+<xs:element name="TermId" type="xs:string"></xs:element>
+</xs:schema>
+</ct:contentTypeSchema>
