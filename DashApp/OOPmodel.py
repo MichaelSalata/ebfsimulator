@@ -805,15 +805,28 @@ class additionalInvestments():
                                self.INTERcost_li.loc[:,'cost_FTE']],
                                axis=0)
         
+        # FTE for Substitute Teacher Cost Determination "Teacher Salary"
+        self.SubTCDfte = np.sum([self.SPedfte_sp.loc[:,'count_FTE'],
+                                  self.CTfte_el.loc[:,'count_FTE'],
+                                  self.SUMMERfte_el.loc[:,'count_FTE'],
+                                  self.EXTfte_el.loc[:,'count_FTE'],
+                                  self.INTERfte_el.loc[:,'count_FTE'],
+                                  self.SUMMERfte_li.loc[:,'count_FTE'],
+                                  self.EXTfte_li.loc[:,'count_FTE'],
+                                  self.INTERfte_li.loc[:,'count_FTE']], axis=0)
+        
         #TODO: do some testing to take a closer look at total costs
         # that are off by like 1.4k (e.g., Lyons, index 135)
-        self.attributes = vars(self)
-        self.probdict = {}
-        for key in self.attributes:
-            if key in ('cv', 'source'):
-                continue
-            elif ('fte_' in key) | ('cost_' in key):
-                self.probdict[key] = self.attributes[key].iloc[135,:]
+        #CONCLUSION: FTE is off by .01 for pupil support (el) and intervention
+        #   teacher, leading to about a total $1400 difference from tot_cost
+        #   in orig calc. Not a calculation error.
+        # self.attributes = vars(self)
+        # self.probdict = {}
+        # for key in self.attributes:
+        #     if key in ('cv', 'source'):
+        #         continue
+        #     elif ('fte_' in key) | ('cost_' in key):
+        #         self.probdict[key] = self.attributes[key].iloc[135,:]
 
         
 
