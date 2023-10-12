@@ -9,6 +9,9 @@ import pandas as pd
 import numpy as np
 import os
 import re
+from decimal import Decimal, getcontext
+# set decimal precision to 15 to match excel
+#getcontext().prec = 15
 
 #THIS IS UPDATING AS OF 9/25, CODE WILL NOT RUN RIGHT NOW
 path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
@@ -215,7 +218,7 @@ class controlvar():
         self.IAassumedsalary = {'elem_pk_5' : cvdf['assumedsalaryCV'].iloc[0,2],
                             'mid_6_8' : cvdf['assumedsalaryCV'].iloc[0,2],
                             'hs_9_12' : cvdf['assumedsalaryCV'].iloc[1,2],
-                            'k_12' : cvdf['assumedsalaryCV'].iloc[2,2]}
+                            'sub_k_12' : cvdf['assumedsalaryCV'].iloc[2,2]}
         
         
         # ADDITIONAL INVESTMENTS STUDENT TO 1 FTE ############################
@@ -223,6 +226,16 @@ class controlvar():
                             'pupil_support' : cvdf['AIlowincomeCV'].iloc[0,2],
                             'ext_day' : cvdf['AIlowincomeCV'].iloc[0,3],
                             'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4]}
+        
+        self.AIenglearn = {'intervention' : cvdf['AIenglearnCV'].iloc[0,1],
+                           'pupil_support' : cvdf['AIenglearnCV'].iloc[0,2],
+                           'ext_day' : cvdf['AIenglearnCV'].iloc[0,3],
+                           'summer_sch' : cvdf['AIenglearnCV'].iloc[0,4],
+                           'el_core' : cvdf['AIenglearnCV'].iloc[0,5]}
+        
+        self.AIsped = {'sp_core' : cvdf['AIspedCV'].iloc[0,1],
+                       'instruct_assist' : cvdf['AIspedCV'].iloc[0,2],
+                       'sp_psych' : cvdf['AIspedCV'].iloc[0,3]}
 
 # maybe I should make each control var type a subclass, inheriting cvdf['table'],
 #   and just setting the iloc?
@@ -630,6 +643,7 @@ class coreInvestments():
 class additionalInvestments():
     
     def __init__(self, cvdf_object, sourcedf):
+        #getcontext().prec = 5
         self.cv = cvdf_object
         self.source = sourcedf
         self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
@@ -663,18 +677,156 @@ class additionalInvestments():
         self.SubTCDfte = 99
         
         #Define function for FTE calc
+        # There is a difference in precision between Python and Excel that is,
+        #   after much fiddling, insurmountable. We should include this caveat
+        #   as a footnote in our documentation/app site.
+        #   The absolute difference in the optimal method is 15,947, or
+        #   0.00036% off the total cost sum
+        
+        # closest? abs diff from excel = 15,956
+        # def FTEcalc(enroll_attrib, control_studtofte):
+            
+        #     result = pd.Series(np.floor(np.round((enroll_attrib.iloc[:,0] / control_studtofte), decimals=20)*100)/100)
+        #     result = result.rename('count_FTE')
+        #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
+        #     return result
+        
+        # fiddle with this : abs diff from excel = 15947
         def FTEcalc(enroll_attrib, control_studtofte):
-            result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
+            
+            result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
             result = result.rename('count_FTE')
             result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
             return result
         
-        #TODO: WRITE FTE COST FUNCTION
-        def 
+        # original, no float modification : abs diff from excel = 19883
+        # def FTEcalc(enroll_attrib, control_studtofte):
+            
+        #     result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
+        #     result = result.rename('count_FTE')
+        #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
+        #     return result
+        
+        #closest? abs diff from excel = 15956
+        #Define function for total cost of FTE calculation
+        # def Costcalc(fteResult, salary):
+        #     result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
+        #     result = result.rename('cost_FTE')
+        #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+        #     return result
+        
+        #fiddle with this : abs diff from excel = 15947
+        def Costcalc(fteResult, salary):
+            result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
+            result = result.rename('cost_FTE')
+            result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+            return result
+        
+        
+        #no float modification : abs diff from excel = 19883
+        # def Costcalc(fteResult, salary):
+        #     result = np.floor((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100)/100
+        #     result = result.rename('cost_FTE')
+        #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
+        #     return result
         
         # Intervention Teacher FTE (Low Income)
         self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
-            
+        # Intervention Teacher Cost
+        self.INTERcost_li = Costcalc(self.INTERfte_li, self.cv.CTavgsalary)
+        
+        # Pupil Support Staff FTE (Low Income)
+        self.PupSupfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['pupil_support'])
+        # Pupil Support Staff Cost
+        self.PupSupcost_li = Costcalc(self.PupSupfte_li, self.cv.CTavgsalary)
+        
+        # Extended Day Teacher FTE (low income)
+        self.EXTfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['ext_day'])
+        # Extended Day Teacher Cost (low income)
+        self.EXTcost_li = Costcalc(self.EXTfte_li, self.cv.CTavgsalary)
+        
+        # FTE Summer School Teacher (low income)
+        self.SUMMERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['summer_sch'])
+        # Summer School Teacher Cost (low income)
+        self.SUMMERcost_li = Costcalc(self.SUMMERfte_li, self.cv.CTavgsalary)
+        
+        # Intervention Teacher FTE (english learner)
+        self.INTERfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['intervention'])
+        # Intervention Teacher Cost (english learner)
+        self.INTERcost_el = Costcalc(self.INTERfte_el, self.cv.CTavgsalary)
+        
+        # Pupil Support Staff FTE (english learner)
+        self.PupSupfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['pupil_support'])
+        # Pupil Support Staff Cost (english learner)
+        self.PupSupcost_el = Costcalc(self.PupSupfte_el, self.cv.CTavgsalary)
+        
+        # Extended Day Teacher FTE (english learner)
+        self.EXTfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['ext_day'])
+        # Extended Day Teacher Cost (english learner)
+        self.EXTcost_el = Costcalc(self.EXTfte_el, self.cv.CTavgsalary)
+        
+        # Summer School FTE (english learner)
+        self.SUMMERfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['summer_sch'])
+        # Summer School Teacher cost (english learner)
+        self.SUMMERcost_el = Costcalc(self.SUMMERfte_el, self.cv.CTavgsalary)
+        
+        # English Learner Core Teacher (english learner)
+        self.CTfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['el_core'])
+        # English Learner Core Teacher Cost (english learner)
+        self.CTcost_el = Costcalc(self.CTfte_el, self.cv.CTavgsalary)
+        
+        # Special Ed Teacher FTE
+        self.SPedfte_sp = FTEcalc(self.tot_ase, self.cv.AIsped['sp_core'])
+        # Special Ed Teacher Cost
+        self.SPedcost_sp = Costcalc(self.SPedfte_sp, self.cv.CTavgsalary)
+        
+        # Instructional Assistant FTE (special ed)
+        self.IAfte_sp = FTEcalc(self.tot_ase, self.cv.AIsped['instruct_assist'])
+        # Instructional Assistant Cost (special ed)
+        self.IAcost_sp = Costcalc(self.IAfte_sp, self.cv.IAassumedsalary)
+        
+        # School Psychologist FTE (special ed)
+        self.Psychfte_sp = FTEcalc(self.tot_ase, self.cv.AIsped['sp_psych'])
+        # School Psychologist Cost (special ed)
+        self.Psychcost_sp = Costcalc(self.Psychfte_sp, self.cv.Psychavgsalary)
+        
+        # TOTAL COST
+        self.tot_cost = np.sum([self.Psychcost_sp.loc[:,'cost_FTE'],
+                               self.IAcost_sp.loc[:,'cost_FTE'],
+                               self.SPedcost_sp.loc[:,'cost_FTE'],
+                               self.CTcost_el.loc[:,'cost_FTE'],
+                               self.SUMMERcost_el.loc[:,'cost_FTE'],
+                               self.EXTcost_el.loc[:,'cost_FTE'],
+                               self.PupSupcost_el.loc[:,'cost_FTE'],
+                               self.INTERcost_el.loc[:,'cost_FTE'],
+                               self.SUMMERcost_li.loc[:,'cost_FTE'],
+                               self.EXTcost_li.loc[:,'cost_FTE'],
+                               self.PupSupcost_li.loc[:,'cost_FTE'],
+                               self.INTERcost_li.loc[:,'cost_FTE']],
+                               axis=0)
+        
+        # FTE for Substitute Teacher Cost Determination "Teacher Salary"
+        self.SubTCDfte = np.sum([self.SPedfte_sp.loc[:,'count_FTE'],
+                                  self.CTfte_el.loc[:,'count_FTE'],
+                                  self.SUMMERfte_el.loc[:,'count_FTE'],
+                                  self.EXTfte_el.loc[:,'count_FTE'],
+                                  self.INTERfte_el.loc[:,'count_FTE'],
+                                  self.SUMMERfte_li.loc[:,'count_FTE'],
+                                  self.EXTfte_li.loc[:,'count_FTE'],
+                                  self.INTERfte_li.loc[:,'count_FTE']], axis=0)
+        
+        #TODO: do some testing to take a closer look at total costs
+        # that are off by like 1.4k (e.g., Lyons, index 135)
+        #CONCLUSION: FTE is off by .01 for pupil support (el) and intervention
+        #   teacher, leading to about a total $1400 difference from tot_cost
+        #   in orig calc. Not a calculation error.
+        # self.attributes = vars(self)
+        # self.probdict = {}
+        # for key in self.attributes:
+        #     if key in ('cv', 'source'):
+        #         continue
+        #     elif ('fte_' in key) | ('cost_' in key):
+        #         self.probdict[key] = self.attributes[key].iloc[135,:]
 
         
 
