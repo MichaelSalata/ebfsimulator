@@ -770,13 +770,11 @@ class additionalInvestments():
         # Summer School Teacher cost (english learner)
         self.SUMMERcost_el = Costcalc(self.SUMMERfte_el, self.cv.CTavgsalary)
         
-        #TODO: figure why CT cost is off by .01
         # English Learner Core Teacher (english learner)
         self.CTfte_el = FTEcalc(self.el_enroll, self.cv.AIenglearn['el_core'])
         # English Learner Core Teacher Cost (english learner)
         self.CTcost_el = Costcalc(self.CTfte_el, self.cv.CTavgsalary)
         
-        #TODO: figure out why sped cost is wrong
         # Special Ed Teacher FTE
         self.SPedfte_sp = FTEcalc(self.tot_ase, self.cv.AIsped['sp_core'])
         # Special Ed Teacher Cost
@@ -806,7 +804,16 @@ class additionalInvestments():
                                self.PupSupcost_li.loc[:,'cost_FTE'],
                                self.INTERcost_li.loc[:,'cost_FTE']],
                                axis=0)
-            
+        
+        #TODO: do some testing to take a closer look at total costs
+        # that are off by like 1.4k (e.g., Lyons, index 135)
+        self.attributes = vars(self)
+        self.probdict = {}
+        for key in self.attributes:
+            if key in ('cv', 'source'):
+                continue
+            elif ('fte_' in key) | ('cost_' in key):
+                self.probdict[key] = self.attributes[key].iloc[135,:]
 
         
 
