@@ -10,7 +10,7 @@ Created on Tue Sep  5 14:53:17 2023
 # then navigate to local host IP (127.0.0.1:8050) in your browser
 
 # be able to graph differences based on different assumptions (base vs. edited)
-# adequacy target
+# adequacy target, alter class size
 
 import dash
 from dash import Dash, html, dash_table, dcc, callback, Output, Input, State
@@ -18,6 +18,9 @@ import pandas as pd
 import plotly.express as px
 import dash_bootstrap_components as dbc
 import OOPmodel as model
+
+# NOTES TO SELF
+# REMEMBER THAT YOU WILL HAVE TO INIT CV FOR RESPECTIVE YEAR B4 DOING CALCS
 
 #### Stylesheet ########################################################
 #dbc_css = "https://cdn.jsdelivr.net/gh/AnnMarieW/dash-bootstrap-templates/dbc.min.css"
