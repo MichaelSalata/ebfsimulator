@@ -13,9 +13,8 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
-save_path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel\ILFY23"
-
+file_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY19-EBF-Full-Calc-Revised.xlsx"
+save_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY19"
 
 
 ##################### IMPORTANT NOTE ########################################
@@ -64,7 +63,6 @@ cv_dict = {}
 for name, params in excel_data_loc.items():
     (sheet_name, skiprows, nrows), col_names = params
     num_cols = len(col_names)
-    
     tmpdf = pd.read_excel(file_path,
                             sheet_name=sheet_name,
                             skiprows=skiprows,
@@ -90,7 +88,7 @@ dictOfDfs = {}
 ## ENROLL-ALL ###############################################################
 
 # Read data from the "ENROLL-ALL" sheet, skipping the first 4 rows
-enroll_all_raw = pd.read_excel(file_path, sheet_name='ENROLL-ALL', skiprows=4)
+enroll_all_raw = pd.read_excel(file_path, sheet_name='ENROLL-ALL', skiprows=4, usecols="A:AK")
 
 # drop "TOTAL" row
 enroll_all_raw = enroll_all_raw.drop([len(enroll_all_raw)-1])
@@ -152,32 +150,34 @@ dictOfDfs["enroll_li_clean"] = enroll_li_clean
 
 ## ENROLL - LI - ROE ##########################################################
 
-# Read data from the "ENROLL - LI - ROE" sheet, skipping the first 4 rows
-enroll_li_roe_clean = pd.read_excel(file_path, sheet_name="ENROLL - LI - ROE", skiprows=4)
+if year >= 2020: # 2019 and 2018 don't have this tab
+    # Read data from the "ENROLL - LI - ROE" sheet, skipping the first 4 rows
+    enroll_li_roe_clean = pd.read_excel(file_path, sheet_name="ENROLL - LI - ROE", skiprows=4)
 
-# New column names
-new_names = [
+    # New column names
+    new_names = [
     "distid", "regionalprogname", "regionalnum", "region_ase_sum", "region_li_sum", "region_li_per"
-]
+    ]
 
-# Rename columns
-enroll_li_roe_clean.columns = new_names
+    # Rename columns
+    enroll_li_roe_clean.columns = new_names
 
-dictOfDfs["enroll_li_roe_clean"] = enroll_li_roe_clean
+    dictOfDfs["enroll_li_roe_clean"] = enroll_li_roe_clean
 
 
 # ROE-LI Data ################################################################
 
-# Read data from the "ROE-LI Data" sheet, skipping the first 5 rows
-roe_li_data_clean = pd.read_excel(file_path, sheet_name=' ROE-LI Data', skiprows=5)
+if year > 2019: # only years after 2019 have this sheet
+    # Read data from the "ROE-LI Data" sheet, skipping the first 5 rows
+    roe_li_data_clean = pd.read_excel(file_path, sheet_name=' ROE-LI Data', skiprows=5)
 
-# New column names
-new_names = ["roenum", "distid", "distname", "tot_ase", "li_per", "tot_li"]
+    # New column names
+    new_names = ["roenum", "distid", "distname", "tot_ase", "li_per", "tot_li"]
 
-# Rename columns
-roe_li_data_clean.columns = new_names
+    # Rename columns
+    roe_li_data_clean.columns = new_names
 
-dictOfDfs["roe_li_data_clean"] = roe_li_data_clean
+    dictOfDfs["roe_li_data_clean"] = roe_li_data_clean
 
 
 ## ENROLL - EL ###############################################################
@@ -272,27 +272,56 @@ adjusted_eav_clean = pd.read_excel(file_path, sheet_name="ADJUSTED_EAV", skiprow
 years = [year-5, year-4, year-3, year-2, year-1]
 
 #TODO: CHECK THIS SECTION IN YEARS BEFORE 2022 TO SEE WHAT COL NAMES ARE
-if year != 2023:
-    # New column names
-    new_names = [
-        "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
-        f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", f"change_{years[2]}vAvg",
-        "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjsuted_forebf",
-        "final_eav"
-    ]
-else:
+if year == 2023:
     new_names = [
     "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
     f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", "change_2020v2019",
-    "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjsuted_forebf",
+    "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
     "final_eav"
-]
+    ]
+    
+elif year == 2022:
+    # New column names
+    new_names = [
+    "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
+    f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", f"change_{years[2]}vAvg",
+    "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
+    "final_eav"
+    ]
+    
+elif year == 2020:
+    new_names = [
+        "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
+        f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", f"change_{years[2]}vAvg",
+        "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
+        "final_eav"
+    ]
+
+elif year == 2019:
+    new_names = [
+        "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
+        f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", f"change_{years[1]}vAvg",
+        "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
+        "final_eav"
+    ]
+
+elif year == 2018:
+    new_names = [
+    "distid", "distname", f"realeav_{years[0]}", f"realeav_{years[1]}", f"realeav_{years[2]}", "delete6", 
+    "average_adj_eav_condtest1", "delete8", f"change_{years[2]}vAvg", "decrease_10per_or_greater", "step1_adjusted", 
+    "step2_ptell", "eav_selected", "step3_adjusted_forebf", "final_eav"
+    ]
 
 # Rename columns
 adjusted_eav_clean.columns = new_names
 
 # drop 'delete' columns
-adjusted_eav_clean = adjusted_eav_clean.drop(['delete3',
+if year == 2018:
+    adjusted_eav_clean = adjusted_eav_clean.drop(['delete6',
+                                             'delete8'],
+                                            axis = 1)
+else:
+    adjusted_eav_clean = adjusted_eav_clean.drop(['delete3',
                                              'delete6',
                                              'delete10',
                                              'delete12'],
@@ -354,43 +383,76 @@ dictOfDfs["ptell_eav_clean"] = ptell_eav_clean
 
 ## FY XX BFM #################################################################
 
-# Read data from the "FY 21 BFM" sheet, skipping the first 5 rows and reading only 927 rows
-yearstr = str(year-1)
-bfm_prevYear_clean = pd.read_excel(file_path, sheet_name=f"FY {yearstr[2:]} BFM", skiprows=5)
+if year > 2018: # 2018 doesnt have this sheet
 
-# drop stupid spacer columns
-#   2022 has an extra one
-if year == 2022:
-    bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
-                                                         'Unnamed: 8',
-                                                         'Unnamed: 10'],
-                                                         axis = 1)
-else:
-    bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
-                                                     'Unnamed: 8'],
-                                                     axis = 1)
+    # Read data from the "FY 21 BFM" sheet, skipping the first 5 rows and reading only 927 rows
+    yearstr = str(year-1)
+    bfm_prevYear_clean = pd.read_excel(file_path, sheet_name=f"FY {yearstr[2:]} BFM", skiprows=5)
 
-years = year-1
-# New column names
-#TODO: CHECK THIS SECTION IN OLDER YEARS
-if year == 2022:
-    new_names = [
-        "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", "dist_intervention_funds",
-        f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype", f"fy{years}_tot_state_contribution_correction"
-    ]
-else:
-    new_names = [
-        "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
-        f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype"
-    ]
+    # drop stupid spacer columns
+    #   2022 has an extra one
+    if year == 2022:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
+                                                            'Unnamed: 8',
+                                                            'Unnamed: 10'],
+                                                            axis = 1)
 
-# Rename columns
-bfm_prevYear_clean.columns = new_names
+    elif year == 2020:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 7',
+                                                            'Unnamed: 9'],
+                                                            axis = 1)
+        # 2020 doesnt have Org Type so we will add it
+        df1 = bfm_prevYear_clean.iloc[:, :8]
+        df2 = bfm_prevYear_clean.iloc[:, 9:]
+        vlookup_df = pd.read_excel(file_path, sheet_name='Base Calc', skiprows=10)
+        df1 = df1.merge(vlookup_df[['District ID', 'Organization Type']], on='District ID', how='left')
+        bfm_prevYear_clean = pd.concat([df1, df2], axis=1)
 
-# drop totals row
-bfm_prevYear_clean = bfm_prevYear_clean.drop([len(bfm_prevYear_clean)-1])
+    elif year == 2019:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 5'],
+                                                            axis = 1)
+        # 2019 doesnt have Org Type so we will add it
+        vlookup_df = pd.read_excel(file_path, sheet_name='Base Calc', skiprows=10)
+        bfm_prevYear_clean = bfm_prevYear_clean.merge(vlookup_df[['District ID', 'Organization Type']], on='District ID', how='left')
 
-dictOfDfs["bfm_prevYear_clean"] = bfm_prevYear_clean
+    else:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
+                                                        'Unnamed: 8'],
+                                                        axis = 1)
+
+    years = year-1
+    # New column names
+    #TODO: CHECK THIS SECTION IN OLDER YEARS
+    if year == 2023:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
+            f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype"
+        ]
+
+    elif year == 2022:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", "dist_intervention_funds",
+            f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype", f"fy{years}_tot_state_contribution_correction"
+        ]
+        
+    elif year == 2020:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
+            "fy_18_supplemental", "fy_19_supplemental" f"total_bfm_fy{years}", "orgtype", f"fy{years}_tot_state_contribution_correction"
+        ]
+
+    elif year == 2019:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", "supplemental_grant", f"total_bfm_fy{years}", "orgtype"
+        ]
+
+    # Rename columns
+    bfm_prevYear_clean.columns = new_names
+
+    # drop totals row
+    bfm_prevYear_clean = bfm_prevYear_clean.drop([len(bfm_prevYear_clean)-1])
+
+    dictOfDfs["bfm_prevYear_clean"] = bfm_prevYear_clean
 
 
 # EXPORT TO CSV #############################################################
@@ -401,38 +463,10 @@ if x == 'y':
     #export underlying data
     for key in dictOfDfs.keys():
         df = dictOfDfs[key]
-        df.to_csv(f"{save_path}\FY{str(year)}_{key}.csv", index=False)
+        df.to_csv(f"{save_path}/FY{str(year)}_{key}.csv", index=False) # changed for mac "/"
         
     #export control variables
     for key in cv_dict.keys():
         df = cv_dict[key]
         #print(key)
-        df.to_csv(f"{save_path}\FY{str(year)}_{key}_controlvariable.csv", index=False)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        df.to_csv(f"{save_path}/FY{str(year)}_{key}_controlvariable.csv", index=False)
