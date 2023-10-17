@@ -157,6 +157,11 @@ class controlvar():
                                'mid_6_8' : cvdf['CIinvestmentsCV'].iloc[1,11],
                                'hs_9_12' : cvdf['CIinvestmentsCV'].iloc[2,11]}
         
+        #   Substitute Teacher Average Daily Salary
+        self.SubTeachAvgSalary = {'k_12_teach' : cvdf['CIsubsalaryCV'].iloc[0,1],
+                                  'k_12_IA' : cvdf['CIsubsalaryCV'].iloc[1,1],
+                                  'sub_perc_days' : cvdf['CIsubsalaryCV'].iloc[2,1]}
+        
         # AVERAGE SALARY VARIALBES #########################
         # for ease of calling later, there is some redundancy here
         #   avg salary is binned as k-8, 9-12, though calcs are based on
@@ -236,19 +241,45 @@ class controlvar():
         self.AIsped = {'sp_core' : cvdf['AIspedCV'].iloc[0,1],
                        'instruct_assist' : cvdf['AIspedCV'].iloc[0,2],
                        'sp_psych' : cvdf['AIspedCV'].iloc[0,3]}
+        
+        
+        # PER STUDENT INVESTMENTS ############################################
+        self.PSIgifted = {'elem' : cvdf['PSIperstudentCV'].iloc[0,1],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,1],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,1]}
+        
+        self.PSIprofdev = {'elem' : cvdf['PSIperstudentCV'].iloc[0,2],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,2],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,2]}
+        
+        self.PSIim = {'elem' : cvdf['PSIperstudentCV'].iloc[0,3],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,3],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,3]}
+        
+        self.PSIassess = {'elem' : cvdf['PSIperstudentCV'].iloc[0,4],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,4],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,4]}
+        
+        self.PSItech = {'elem' : cvdf['PSIperstudentCV'].iloc[0,5],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,5],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,5]}
+        
+        self.PSIactiv = {'elem' : cvdf['PSIperstudentCV'].iloc[0,6],
+                          'mid' : cvdf['PSIperstudentCV'].iloc[1,6],
+                          'hs' : cvdf['PSIperstudentCV'].iloc[2,6]}
 
 # maybe I should make each control var type a subclass, inheriting cvdf['table'],
 #   and just setting the iloc?
 
 class coreInvestments():
     
-    def __init__(self, cvobject, sourceData):
+    def __init__(self, cvobject, sourceData, AIftespecteach, AIfteIA):
         self.cv = cvobject
         self.source = sourceData
         self.CTfte = 99
         self.CTcost = 99
-        self.SPedfte = 00
-        self.SPedcost = 99
+        self.SPfte = 00
+        self.SPcost = 99
         self.IFfte = 99
         self.IFcost = 99
         self.TUTfte = 99
@@ -269,6 +300,11 @@ class coreInvestments():
         self.APcost = 99
         self.SSSfte = 99
         self.SSScost = 99
+        # FTE for special population "teacher" positions
+        self.CIsubTCDfte = AIftespecteach
+        self.CIIAfte = AIfteIA
+        self.CIteachfte = 99
+        self.Subcost = 99
         # will need to add attributes for FTE CI "teacher" positions,
         # FTE special population "teacher" positions, FTE for instructional assistant positions,
         # Substitute Teacher cost, Total Cost, and Total Salary Cost
@@ -336,14 +372,14 @@ class coreInvestments():
 
 
         # Specialist teacher FTE
-        self.SPedfte = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.SPinvestments['elem_pk_5'])
+        self.SPfte = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.SPinvestments['elem_pk_5'])
                                                 + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.SPinvestments['mid_6_8'])
                                                 + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.SPinvestments['hs_9_12']))
                                                 * 100) / 100, columns = ['fte_spec_teach'])
 
         # = fte_coreteacher['grade']*avgsalaryCV[0 or 1]*CIinvestmentsCV[0, 1, or 2]
         # Specialist teacher cost
-        self.SPedcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'] * self.cv.SPinvestments['elem_pk_5'])
+        self.SPcost = pd.DataFrame(np.floor(((self.CTfte['k_3'].loc[:,'k_3'] * self.cv.CTavgsalary['elem_pk_5'] * self.cv.SPinvestments['elem_pk_5'])
                                                   + (self.CTfte['4_8'].loc[:,'4_8'] * self.cv.CTavgsalary['mid_6_8'] * self.cv.SPinvestments['mid_6_8'])
                                                   + (self.CTfte['9_12'].loc[:,'9_12'] * self.cv.CTavgsalary['hs_9_12'] * self.cv.SPinvestments['hs_9_12']))
                                                 * 100) / 100, columns = ['SpecTeachCost'])
@@ -362,9 +398,6 @@ class coreInvestments():
         fte_tutor = {}
         self.TUTfte = fteStaffCalc(fte_tutor, self.cv.CITinvestments)
         self.TUTcost = fteStaffCost(self.TUTfte, self.cv.CTavgsalary, 'TutorCost')
-
-        #TODO: remember to come back to the FTE for core investment
-        #   special population teacher positions -> requires additional investments calc
 
         # FTE Guidance Counselor
         fte_guide = {}
@@ -408,24 +441,41 @@ class coreInvestments():
         self.SSSfte = fteStaffCalc(fte_schsite, self.cv.SSSinvestments)
         self.SSScost = fteStaffCost(self.SSSfte, self.cv.SSSassumedsalary,
                                     'SchoolSiteStaffCost')
-
+        
+        #TODO: remember to come back to the FTE for core investment
+        #   special population teacher positions -> requires additional investments calc
         # FTE for Core Investment "Teacher" Positions
-        fte_CIteachpos = (self.CTfte['k_3'].iloc[:,0] + self.CTfte['4_8'].iloc[:,0] +
-                          self.CTfte['9_12'].iloc[:,0] + self.Nurfte['elem_pk_5'].iloc[:,0] +
-                          self.Nurfte['hs_9_12'].iloc[:,0] + self.Nurfte['mid_6_8'].iloc[:,0] +
-                          self.TUTfte['elem_pk_5'].iloc[:,0] + self.TUTfte['hs_9_12'].iloc[:,0] +
-                          self.TUTfte['mid_6_8'].iloc[:,0] + self.IFfte['elem_pk_5'].iloc[:,0] +
-                          self.IFfte['hs_9_12'].iloc[:,0] +
-                          self.IFfte['mid_6_8'].iloc[:,0])
+        self.CIteachfte = np.sum(self.CTfte['k_3'].loc[:,'k_3'],
+                                 self.CTfte['4_8'].loc[:,'4_8'],
+                                 self.CTfte['9_12'].loc[:,'9_12'],
+                                 self.SPfte.loc[:,'fte_spec_teach'],
+                                 self.IFfte['elem_pk_5'].loc[:,'elem_pk_5'],
+                                 self.IFfte['mid_6_8'].loc[:,'mid_6_8'],
+                                 self.IFfte['hs_9_12'].loc[:,'hs_9_12'],
+                                 self.TUTfte['elem_pk_5'].loc[:,'elem_pk_5'],
+                                 self.TUTfte['mid_6_8'].loc[:,'mid_6_8'],
+                                 self.TUTfte['hs_9_12'].loc[:,'hs_9_12'],
+                                 self.Nurfte['elem_pk_5'].loc[:,'elem_pk_5'],
+                                 self.Nurfte['mid_6_8'].loc[:,'mid_6_8'],
+                                 self.Nurfte['hs_9_12'].loc[:,'hs_9_12'],axis=0)
 
-        # total cost - INCOMPLETE WITHOUT "TEACHER" POSITIONS
-        total = [self.APcost.iloc[:,0], self.GCcost.iloc[:,0],
+        # Substitute Teacher cost
+        self.Subcost = np.floor(((((self.CIteachfte + self.CIsubTCDfte) *
+                                   self.cv.SubTeachAvgSalary['sub_perc_days']) *
+                                  self.cv.SubTeachAvgSalary['k_12_teach']) +
+                                 ((self.CIIAfte * self.cv.SubTeachAvgSalary['sub_perc_days']) *
+                                  self.cv.SubTeachAvtSalary['k_12_IA'])) * 100) / 100
+
+        # Total Cost
+        self.tot_cost = np.sum(self.APcost.iloc[:,0], self.GCcost.iloc[:,0],
                 self.IFcost.iloc[:,0], self.LibAcost.iloc[:,0],
                 self.Libcost.iloc[:,0], self.Nurcost.iloc[:,0],
-                self.Princost.iloc[:,0],
-                self.SSScost.iloc[:,0], self.SPedcost.iloc[:,0],
+                self.Princost.iloc[:,0], self.Subcost,
+                self.SSScost.iloc[:,0], self.SPcost.iloc[:,0],
                 self.SuAcost.iloc[:,0], self.TUTcost.iloc[:,0],
-                self.CTcost.iloc[:,0]]
+                self.CTcost.iloc[:,0], axis=0)
+        
+        self.tot_sal_cost_nosub = self.tot_cost - self.Subcost
         
         #merge dist id and dist name to attributes
         attributes = vars(self)
@@ -828,8 +878,88 @@ class additionalInvestments():
         #     elif ('fte_' in key) | ('cost_' in key):
         #         self.probdict[key] = self.attributes[key].iloc[135,:]
         
+
+class perStudInvest():
+    
+    def __init__(self, cvdf_year, sourcedf, CItotsalcost_nosub, AIspecpopsal):
+        # import from other objects
+        self.cv = cvdf_year
+        self.source = sourcedf
+        self.tot_sal_cost_nosub = CItotsalcost_nosub
+        self.tot_sp_pop_salary_cost = AIspecpopsal
+        self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
+        self.pk_5_enroll = pd.concat([self.source['enroll_all']['enroll_school_elem_pk_5'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
+        self.k_5_enroll = pd.concat([self.source['enroll_all']['enroll_school_elem_k_5'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
+        self.mid_6_8_enroll = pd.concat([self.source['enroll_all']['enroll_school_mid_6_8'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
+        self.hs_9_12_enroll = pd.concat([self.source['enroll_all']['enroll_school_hs_9_12'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
         
-        # I'M MAKING A CHANGE
+        # Gifted costs
+        self.gifted_k_5 = 99
+        self.gifted_6_8 = 99
+        self.gifted_9_12 = 99
+        self.tot_gifted_cost = 99
+        
+        # Professional Development costs
+        self.pd_pk_5 = 99
+        self.pd_6_8 = 99
+        self.pd_9_12 = 99
+        self.tot_pd_cost = 99
+        
+        # Instruction materials costs
+        self.im_pk_5 = 99
+        self.im_6_8 = 99
+        self.im_9_12 = 99
+        self.tot_im_cost = 99
+        
+        # Assessments costs
+        self.assess_pk_5 = 99
+        self.assess_6_8 = 99
+        self.assess_9_12 = 99
+        self.tot_assess_cost = 99
+        
+        # Tech and Computer costs
+        self.tech_pk_5 = 99
+        self.tech_6_8 = 99
+        self.tech_9_12 = 99
+        self.tot_tech_cost = 99
+        
+        # Activities costs
+        self.activ_k_5 = 99
+        self.activ_6_8 = 99
+        self.activ_9_12 = 99
+        self.tot_activ_cost = 99
+        
+        # Maintenance and Ops costs
+        self.mo_pk_5 = 99
+        self.mo_6_8 = 99
+        self.mo_9_12 = 99
+        self.tot_mo_cost = 99
+        
+        # Central Office costs
+        self.centoff_pk_5 = 99
+        self.centoff_6_8 = 99
+        self.centoff_9_12 = 99
+        self.tot_centoff_cost = 99
+        
+        # Employee Benefits
+        self.core_ben_k_12 = 99
+        self.centoff_ben_pk_12 = 99
+        self.mo_ben_pk_12 = 99
+        self.tot_ben = 99
+        
+        # Total Costs
+        self.tot_cost = 99
+        self.tot_cost_cwi = 99
+        self.tot_cost_nocwi = 99
+        
+        
+        # Gifted
+        self.gifted_k_5 = pd.concat(self.k_5_enroll.loc[:,'enroll_school_elem_k_5'] * self.cv.PSIgifted['elem']
+        self.gifted_6_8 = self.mid_6_8_enroll[:,]
+        
+        
+        
+        
 
         
 
