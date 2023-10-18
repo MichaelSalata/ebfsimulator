@@ -529,12 +529,12 @@ class coreInvestments():
                                             right_index=True)
             
             
-        #return self
+        
     
-    def test(self, CIinvestPrefix):
-        print(dir(self.cv))
-        blah = [i for i in dir(self.cv) if i.startswith(f'{CIinvestPrefix}')]
-        print(blah)
+    # def test(self, CIinvestPrefix):
+    #     print(dir(self.cv))
+    #     blah = [i for i in dir(self.cv) if i.startswith(f'{CIinvestPrefix}')]
+    #     print(blah)
     
     # def run(self):
         
@@ -1084,6 +1084,49 @@ class perStudInvest():
                                       self.tot_cost_nocwi,
                                       self.pk_5_enroll.iloc[:,1:]],
                                     axis=1)
+        
+
+class baseCalc1():
+    
+    def __init__(self, cvdf_object, sourcedata, CItot, AItot, PSItotcwi,
+                 PSItotnocwi):
+        
+        self.cv = cvdf_object
+        self.source = sourcedata
+        self.CItot = CItot
+        self.AItot = AItot
+        self.PSItot_cwi = PSItotcwi
+        self.PSItot_nocwi = PSItotnocwi
+        self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
+                                     self.source['enroll_all'].loc[:,'distid':'orgtype']],
+                                     axis=1)
+        
+        # Adequacy Target
+        self.ad_target = pd.Series(np.sum([self.CItot,
+                                           self.AItot,
+                                           self.PSItot_cwi,
+                                           self.PSItot_nocwi],
+                                          axis=0),
+                                   name='adequacy_target')
+        
+        # Regionalization Factor
+        self.reg_factor = self.source['region_factor'].loc[:,'region_factor_ebm']
+        
+        # Final Adequacy Target (adjusted for regionalization)
+        self.final_ad_target = pd.Series(np.floor((((self.CItot + self.PSItot_cwi + self.AItot) *
+                                                    self.reg_factor) + self.PSItot_nocwi) *100) / 100,
+                                         name='final_adequacy_target')
+        
+        # Final Adequacy Target Per Student (adjusted for regionalization)
+        self.final_ad_targ_perstud = pd.Series(np.floor((self.final_ad_target /
+                                                         self.enrollment.loc[:,'tot_ase']) *
+                                                        100) / 100, name="final_adequacy_targ_per_student")
+        
+        self.allAdequacy = pd.concat([self.ad_target,
+                                      self.reg_factor,
+                                      self.final_ad_target,
+                                      self.final_ad_targ_perstud],
+                                     axis=1)
         
         
         
