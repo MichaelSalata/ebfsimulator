@@ -30,8 +30,15 @@ folders = os.listdir(path)
 # jk, I'm going to include a year variable and separate by year in a dict.
 # slap years on at the end with the descriptive info?
 
+# keeping this up top, as I'll copy/paste it a lot for testing
+# cv_base = controlvar(cvdfdict_all['FY2023_CV'])
+# AI_base = additionalInvestments(cv_base, sourcedf_all['FY2023_source'])
+# CI_base = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_base.SubTCDfte, AI_base.IAfte_sp.loc[:,'count_FTE'])
+# PSI_base = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost, 2023)
+# BC1_base = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost,PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
 
-# MAKE DATA DICTIONARIES
+
+# MAKE DICTIONARIES OF DATA
 cvdfdict_all = {}
 
 for folder in folders:
@@ -1125,7 +1132,8 @@ class baseCalc1():
         self.allAdequacy = pd.concat([self.ad_target,
                                       self.reg_factor,
                                       self.final_ad_target,
-                                      self.final_ad_targ_perstud],
+                                      self.final_ad_targ_perstud,
+                                      self.enrollment.iloc[:,1:]],
                                      axis=1)
         
         
