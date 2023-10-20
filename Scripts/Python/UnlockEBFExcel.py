@@ -15,12 +15,13 @@ Created on Mon Sep 25 09:58:42 2023
 import os
 import xml.dom.minidom as mini
 
-path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\RawData\EBFCalcWorkbooks\EBF_fy2022_FullCalcRevised_UNLOCKED_EDITING\xl\worksheets"
+path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY20-EBF-Full-Calc-Revised_UNLOCKED_EDITING/xl/worksheets"
+
 files = os.listdir(path)
 
 for file in files:
     if "sheet" in file:
-        text = mini.parse(f'{path}\{file}')
+        text = mini.parse(f'{path}/{file}')
         
         nodes = text.getElementsByTagName('sheetProtection')
         for node in nodes:
@@ -35,12 +36,4 @@ for file in files:
         with open(f'{path}\{file}', 'w') as fs:
             fs.write(text.toxml())
             fs.close()
-            
-
-
-
-
-
-
-
 
