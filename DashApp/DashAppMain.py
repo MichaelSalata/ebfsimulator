@@ -150,7 +150,7 @@ def results(n_clicks, li_k3_classsize, li_412_classsize):
                        xaxis_title='District',
                        barmode='overlay',
                        xaxis = dict(tickfont=dict(size=11)),
-                       transition_duration=500)
+                       transition_duration=750)
     fig.update_yaxes({"title_font_size" : 12})
     
     
