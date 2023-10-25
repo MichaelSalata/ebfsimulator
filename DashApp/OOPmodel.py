@@ -93,6 +93,8 @@ for folder in folders:
         sourcedf_all[rootkey] = tempdict
         
 #adding "1 = FY 22 % of Adequacy < 90%" column from PSI
+relPath = r"..\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
+path = os.path.join(absolutePath, relPath)
 sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(r'C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx',
                                                              sheet_name='Per Student Investments',
                                                              skiprows=5,
