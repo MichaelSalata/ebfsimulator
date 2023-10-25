@@ -13,8 +13,10 @@ from decimal import Decimal, getcontext
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
-#THIS IS UPDATING AS OF 9/25, CODE WILL NOT RUN RIGHT NOW
-path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
+#path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
+absolutePath = os.path.dirname(os.path.realpath('__file__'))
+relPath = r'..\Data\CleanData\Inputs\DistrictLevel'
+path = os.path.join(absolutePath, relPath)
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
