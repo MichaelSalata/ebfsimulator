@@ -4,10 +4,8 @@ Created on Tue Sep  5 14:53:17 2023
 
 @author: Micaelan Valesky
 """
-# to run app on localhost, cd to repo's Scripts/Python and type
-#   'python DashAppMain.py' in terminal (ask MVG if you need help with
-#   this, as python will need to be in your PATH; MVG uses git bash to run)
-# then navigate to local host IP (127.0.0.1:8050) in your browser
+# to run app on local host, run this script,
+# then navigate to local host IP (type "127.0.0.1:7080") in your browser
 
 # be able to graph differences based on different assumptions (base vs. edited)
 # adequacy target, alter class size
