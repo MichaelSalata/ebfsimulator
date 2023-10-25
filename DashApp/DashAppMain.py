@@ -122,11 +122,16 @@ def results(n_clicks, li_k3_classsize, li_412_classsize):
     # maintain low income to non low income ratio?
     # note that the model will save 4-8 as 9-12 class size as well, 
     #   as these are the same in the EBF doc
-    nonlik3 = round((cv.classsizek_3_li*100)/75)
-    nonli412 = round((cv.classsize4_8_li*100)/80)
+    # update 10/25: MVG does not believe the low income / nonli ratio
+    #   should be maintained. class size was determined by effect size
+    #   of research, li was independently analyzed. Also, the PPP rationale
+    #   indicates smaller class sizes promote better outcomes-- might influence
+    #   recommended li class size
+    # nonlik3 = round((cv.classsizek_3_li*100)/75)
+    # nonli412 = round((cv.classsize4_8_li*100)/80)
     
-    cv.classsizek_3_noli = nonlik3
-    cv.classsize4_8_noli = nonli412
+    # cv.classsizek_3_noli = nonlik3
+    # cv.classsize4_8_noli = nonli412
     
     # run all necessary calcs
     AI = model.additionalInvestments(cv, model.sourcedf_all['FY2023_source'])
