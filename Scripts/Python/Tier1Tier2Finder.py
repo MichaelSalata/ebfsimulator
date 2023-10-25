@@ -1,51 +1,76 @@
 # -*- coding: utf-8 -*-
 """
-Created on Fri Oct  6 16:00:36 2023
-
-@author: Christopher Poulos
-
 EBF Base Calculation Script
 
+Purpose:    Establish code that solves the missing tier 1 target ratio and 
+            tier 2 funding allocation rates.
+            
+            This is meant to be a starting point for Micaelan to finish
+            the EBF calculations. In "NOTES" I provide a broad overview, and
+            the comments throughout note the steps and the variables needed.
+            
+Output:     1)  A sum of selected variables to compare against the EBF Offical
+                Calcluation variables;
+            2)  Selected Tier statistics to compare against the EBF Offical
+                Calculation tier statistics, including target rates, 
+                district counts, funding allocation rates, and max tier funding 
+                per student).
+                                            
+##############################################################################
+##############################################################################
+                                         
+NOTES: 
+    
+1) INPUT DATA
+                   
+The files used below were manually copy and pasted and cleaned from the EBF 
+Official Calculation files. 
+
+-   IsbeEbfBaseCalcFY## is the BaseCalc sheet, minus
+    the last two the columns (Rep no. and Senator no.) and blank columns.
+ 
+-   IsbeEbfLocalCapRatioCappedFY## contain the local capacity percentage capped 
+    at 90% variable and the previous year's gross funding minimum variable from 
+    the Local Capacity Target sheet. 
+    
+2) ROUNDING
+
+The rounding seen below was the result of an ad hoc method of manually
+changing the rounding to find the smallest difference between the offical 
+calculations and my calculations.
+
+TO ADD ###########################################################
+
+An overview of steps for Micaelan + Data needed (+sheets)
+
+Step 1. Final Adequacy Gap
+    
+##############################################################################
+##############################################################################
+
 """
-import os
+
 import pandas as pd
 import numpy as np
 from scipy.optimize import minimize_scalar
-import statistics
+    
+# Set paths
 
-#from mpmath import mp
+FileFolderPath = r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Data\RawData\EBFCalcWorkbooks"
+SaveFolderPath = r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Information"
 
-# Set the precision to float128 (128 bits)
-#mp.dps = 128
-
-#from decimal import Decimal
-
-#total = Decimal(0)
-#for _ in range(9):
-#    total += Decimal('1') / Decimal('9')
-
-#print(total)
-#pd.options.display.float_format = '{:.100f}'.format
-
-## ISSUE WITH CSV - DIST IDs are in scientific notation causes problem with merge. Changed this manually before
-##                  by copy and pasting form the EBF calc. But when I edited the CSV to try and round correctly
-##                  and saved it reverted.
-
-## ISSUE WITH CSV - DIST IDs are in scientific notation causes problem with merge. Changed this manually before
-##                  by copy and pasting form the EBF calc. But when I edited the CSV to try and round correctly
-##                  and saved it reverted.
-
-
-FolderPath = r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Data\RawData\EBFCalcWorkbooks"
-Files = os.listdir(FolderPath)
+# Looping through the years (YY)
 
 for FY in [23,24]:
-    print(str(FY-1))
 
-    EbfBaseCalc = pd.read_excel(FolderPath+r"\IsbeEbfBaseCalcFY"+str(FY)+".xlsx")
-    LocalCapCapped = pd.read_csv(FolderPath+r"\IsbeEbfLocalCapRatioCappedFY"+str(FY)+".csv")
+    # Joining Base Calc variables with Local Capity Target
+    
+    EbfBaseCalc = pd.read_excel(FileFolderPath+r"\IsbeEbfBaseCalcFY"+str(FY)+".xlsx")
+    LocalCapCapped = pd.read_csv(FileFolderPath+r"\IsbeEbfLocalCapRatioCappedFY"+str(FY)+".csv")
     
     EbfBaseCalc = pd.merge(EbfBaseCalc, LocalCapCapped, left_on='District ID', right_on='District ID')
+    
+    # Cleaning and renaming the variables (keeping the original variables "Orig")
     
     ColNames = ['OrigDistrictID',
                 'OrigDistrictName',
@@ -95,203 +120,161 @@ for FY in [23,24]:
     
     EbfBaseCalc.columns = ColNames
     
+    ##############################################
+    ##############################################
+    #    
+    #   STEP 1: Calculate Final Adequacy Level
+    #
+    ##############################################
+    ##############################################     
+    
+    #   Final Adequacy Level (Fal) = Final Resources (Fir) / 
+    #   Final Adequacy Target Adjusted For Regionalization Factor.
+    
+    #   Final Adequacy Targeted Adjusted For Regionalization Factor =
+    
+    #     Core Investment Cost
+    #     Per Student Investment Cost (Subject to CWI)
+    #     Additional Investment Cost
+    #   + Per Student Investment Cost (Not subject to CWI)
+    #   --------------------------------------------------
+    #   = Final Adequacy Target * Regionalization Factor (CWI).
+    
+    #   Final Resources =
+    #   Adjusted Local Capacity Target + Adjusted Base Funding Minimum
+    
+    #   Note:
+    #   Final Adequacy Level (from what I can tell) is the same as
+    #   Final Percent of Adequacy in the Local Capacity Target sheet.
+    
     Fat = 'OrigFinalAdequacyTargetAdjustedForRegionalizationFactor'
-    Afl = 'OrigFinalAdequacyLevel'
+    Fal = 'OrigFinalAdequacyLevel'
     Fir = 'OrigFinalResources'
     Lcp = 'OrigLocalCapacityPercentageCappedAt90Per'
     
     EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc[Fat].round(2)
-    
-    # Comparison to EBF official excel sheet
-    
-    FatSum = EbfBaseCalc[Fat].sum()
-    #27519893430.11
-    IsbeFatSum = 27519893430.29 
-    FatDiff = FatSum - IsbeFatSum
-    #-0.18000030517578125
-    
-    FatMean = EbfBaseCalc[Fat].mean()
-    #29687047.928921252
-    IsbeFatMean = 29687047.9291154
-    FatMeanDiff = FatMean - IsbeFatMean
-    #-0.0001941472291946411
-    
-    FatStDev = np.std(EbfBaseCalc[Fat])
-    #187857180.0183494
-    IsbeFatStDev = 187958587.414827
-    FatStDevDiff = FatStDev - IsbeFatStDev
-    #-101407.39647758007
-    
-    #EbfBaseCalc.to_excel(FolderPath+r"\EbfComparisons.xlsx")
-    
-    
-    EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Afl].round(15) # Afl is rounding to fewer decimal places than the EBF official calc. However this isn't affecting the tiering (see below).
-    
-    # Comparison to EBF official excel sheet
-    
-    AflSum = EbfBaseCalc[Afl].sum()
-    #823.7309650958362
-    IsbeAflSum = 823.730965095835
-    AflDiff = AflSum - IsbeAflSum
-    #1.1368683772161603e-12
-    
-    AflMean = EbfBaseCalc[Afl].mean()
-    #0.8885986678487985
-    IsbeAflMean = 0.888598667848797
-    AflMeanDiff = AflMean - IsbeAflMean
-    #1.4432899320127035e-15
-    
-    AflStDev = np.std(EbfBaseCalc[Afl])
-    #0.5676702034922655
-    IsbeAflStDev = 0.56797663817234
-    AflStDevDiff = AflStDev - IsbeAflStDev
-    #-0.0003064346800745188
-    
+        
+    EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Fal].round(15) # Fal is rounding to fewer decimal places than the EBF official calc. However this isn't affecting the tiering (see below).
+        
     EbfBaseCalc["FinalResources"] = EbfBaseCalc[Fir].round(2)
+
+    ###########################################################
+    ###########################################################
+    #
+    #   STEP 2: SOLVE THE MISSING TIER 1 TARGET RATIO PROBLEM
+    #
+    ###########################################################
+    ###########################################################
     
-    # Comparison to EBF official excel sheet
+    # The problem:
     
-    FirSum = EbfBaseCalc[Fir].sum()
-    #22544761040.02
-    IsbeFirSum = 22544761039.98
-    FirDiff = FirSum - IsbeFirSum
-    #0.04000091552734375
-    
-    FirMean = EbfBaseCalc[Fir].mean()
-    #24320130.57175836
-    IsbeFirMean = 24320130.5717152
-    FirMeanDiff = FirMean - IsbeFirMean
-    #4.3161213397979736e-05
-    
-    FirStDev = np.std(EbfBaseCalc[Fir])
-    #140567919.75462088
-    IsbeFirStDev = 140643799.878702
-    FirStDevDiff = FirStDev - IsbeFirStDev
-    #-75880.1240811348
-    
-    #EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc[Fat].apply(lambda x: mp.mpf(str(x)))
-    #EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Afl].apply(lambda x: mp.mpf(str(x)))
-    #EbfBaseCalc["FinalResources"] = EbfBaseCalc[Fir].apply(lambda x: mp.mpf(str(x)))
-    #EbfBaseCalc["LocalCapacityPercentageCapped"] = EbfBaseCalc[Lcp].apply(lambda x: mp.mpf(str(x)))
-    
-    #EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc["FinalAdequacyTarget"].astype('float128')
-    #EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc["FinalAdequacyLevel"].astype('float128')
-    #EbfBaseCalc["FinalResources"] = EbfBaseCalc["FinalResources"].astype('float128')
+    # ISBE does not provide a methodology as to how it determines the tier 1
+    # target ratio, which determines the Final Adequacy Level cut off for tier
+    # 1 districts. This in turn allows us to calculate tier 2 districts. Any
+    # district falling below the tier 1 target ratio is a tier 1 district and 
+    # any district falling at that ratio or up to less than 90% is tier 2. 
     
     
-    # Define the 'gap' function
-    def Gap(y):
-        EbfBaseCalc['T1CutOff'] = np.where(EbfBaseCalc[Afl].astype(float).round(15) < y, (y * EbfBaseCalc[Fat].astype(float).round(2)) - EbfBaseCalc[Fir].astype(float).round(2), 0)
-        return EbfBaseCalc['T1CutOff'].sum()
-    print("check 186")
-    # New Annual Appropriation - This will shape tier funding.
+    #************************************
+    # Calculate New Annual Appropriation
+    #************************************
     
-    Naa = 300000000 # Set at the Minumum Funding Level ($350,000,000), $50 million goes to the Property Tax Relief Grant.
-#    Naa = 1400000000
-#    Naa = 3000000000 # ValueError: array length 4 does not match index length 3
-    # Tier 1 new annual appropriations
-    
-    print("check 194")
+    Naa = 300000000 # Set at the Minumum Funding Level ($350,000,000), $50 million goes to the Property Tax Relief Grant the rest goes to the EBF grant.
+
+    #Naa = 4850388661.11/(2027-2024) # Set at the current Adequacy Funding Gap (Sum of Positive Funding gaps) divided by 3 (years to 2027 target year)
+
+    # PROBLEM: When set at a large enough NAA, Tiers 2 and Tier 3 are 0 which
+    #           causes a Value error when compiling the tier statistics.
+
+    # SOLUTION: Add a loop that adds missing tiers.
+
+    #*********************************************
+    # Calculate new annual appropriations by tier
+    #*********************************************
     
     T1Naa = Naa * 0.5
-    T3Funding = Naa * .009
-    T4Funding = Naa * .001
+    T2Naa = Naa * 0.49
+    T3Naa = Naa * 0.009
+    T3Naa = Naa * 0.001
     
+    # Est. by State statute 105 ILCS 5/18-8.15(g)(1)
     
-    # Tier 1 Funding Gap
+    #******************************
+    # Calculate tier 1 Funding Gap 
+    #******************************
+    
     T1FG = T1Naa / 0.3
+
+    # Est. by State statute 105 ILCS 5/18-8.15(g)(4)(A)
+    
+    # Note:
+    # You can technically set tier 3 and 4 funding gaps,
+    # but I will do this after establishing the tier 1 cut off.
+    
+    #*******************************
+    # Target ratio finder functions!
+    #*******************************
+    
+    # What this does:
+    # This finds the the value that produces the smallest possible gap
+    # between a tier 1 funding gap calculated by iterating from 0 to 1 and
+    # the known tier 1 funding gap (Tier 1 new annual appropriation /0.3).
+    
+    # In theory, this should be 0. The summed tier 1 funding gaps should equal
+    # the known tier 1 funding gap.
+        
+    # Define the 'gap' function
+    
+    def Gap(y):
+        EbfBaseCalc['T1CutOff'] = np.where(EbfBaseCalc[Fal].astype(float).round(15) < y, (y * EbfBaseCalc[Fat].astype(float).round(2)) - EbfBaseCalc[Fir].astype(float).round(2), 0)
+        return EbfBaseCalc['T1CutOff'].sum()
     
     # Define the 'targetratio' function
     
     def TargetRatio(x):
         return np.abs(Gap(x) - T1FG)
     
+    optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0) # With Fal rounding set to 15. The tol = sets a high level of precision (not 100% sure how this works). Getting RuntimeWarning: Method 'bounded' does not support relative tolerance in x; defaulting to absolute tolerance. warn("Method 'bounded' does not support relative tolerance in x; "
     
-    # Find the optimal cutoff using optimization
+    #*******************************
+    # Calculate Tier 1 Target Ratio 
+    #*******************************
     
-    # Method 1
-    
-    #lb = 0
-    #ub = 1
-    
-    #optimalCutOff = minimize_scalar(TargetRatio, bounds=(lb, ub), tol=0)
-    
-    # Method 2
-    
-    #optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1),method='bounded')
-    
-    # Method 3
-    
-    lb = 0
-    ub = 1
-    
-    optimalCutOff = minimize_scalar(TargetRatio, bounds=(lb, ub), tol=0) # set Afl rounding to 15
-    
-    print("check 230")
-    # Tier 1 Target Ratio 
-    T1TR = optimalCutOff.x # Got run time error but result was pretty accurate (see below) "RuntimeWarning: Method 'bounded' does not support relative tolerance in x; defaulting to absolute tolerance. warn("Method 'bounded' does not support relative tolerance in x; "
-    
-    T1TR1 = float(T1TR)
-    print(str("***************************************************************THIS IS THE TIER 1 CUT OFF FOR FY"+str(FY)+": "+str(T1TR)))
-    
-    
-    IsbeT1TR = 73.1817144661339/100
-    T1TRAccuracy = T1TR-IsbeT1TR
-    
-    #0.7318171500295462
-    #0.73817144661339 # Isbe official
-    #0.7318299794202673 # Method 1
-    #0.7318288783692336 # Method 2
-    #0.7318171500295462 # Method 3
-    
-    
-    # Use the target ratio to assign tiers and calculate tier2 funding gap
+    T1TR = optimalCutOff.x 
+
+    #*********************
+    # Assign tiers
+    #*********************
     
     EbfBaseCalc['Tiers'] = np.select(
         [
-            EbfBaseCalc[Afl] < T1TR,
-            (EbfBaseCalc[Afl] >= T1TR) & (EbfBaseCalc[Afl] < 0.9),
-            (EbfBaseCalc[Afl] >= 0.9) & (EbfBaseCalc[Afl] < 1),
-            EbfBaseCalc[Afl] >= 1,
+            EbfBaseCalc[Fal] < T1TR,
+            (EbfBaseCalc[Fal] >= T1TR) & (EbfBaseCalc[Fal] < 0.9),
+            (EbfBaseCalc[Fal] >= 0.9) & (EbfBaseCalc[Fal] < 1),
+            EbfBaseCalc[Fal] >= 1,
         ],
         [1.00, 2.00, 3.00, 4.00],
         default=0,
     )
-    print("check 260")
-    # TIER COUNT COMPARISON - MATCHES WITH EBF OFFICIAL
-    print("#"+str(len(EbfBaseCalc[EbfBaseCalc["Tiers"] == 1])))
-    print("#"+str(len(EbfBaseCalc[EbfBaseCalc["Tiers"] == 2])))
-    print("#"+str(len(EbfBaseCalc[EbfBaseCalc["Tiers"] == 3])))
-    print("#"+str(len(EbfBaseCalc[EbfBaseCalc["Tiers"] == 4])))
-    #384
-    #275
-    #72
-    #196
-    #EbfBaseCalc['Tiers'] = pd.to_numeric(EbfBaseCalc['Tiers'], errors='coerce') # attempting to solve TypeError: unsupported operand type(s) for -: 'int' and 'str' when I run the tier 2 funding gap code
+
+
+    #############################################################
+    #############################################################
+    #
+    #   STEP 3: SOLVE THE MISSING TIER 2 ALLOCATION RATE PROBLEM 
+    #
+    #############################################################
+    #############################################################
+
+
+    #
+    # Calculate
+    #
     
-    
-    # golden rounding
     EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR.astype(float).round(10) * EbfBaseCalc["FinalAdequacyTarget"].astype(float).round(2)) - EbfBaseCalc["FinalResources"].astype(float).round(2)).astype(float).round(2), 0).astype(float).round(2)
-    print("check 275")
-    # low rounding
-    #EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR.astype(float).round(2) * EbfBaseCalc["FinalAdequacyTarget"].astype(float).round(2)) - EbfBaseCalc["FinalResources"].astype(float).round(2)).astype(float).round(2), np.nan).astype(float).round(2)
     
-    # max rounding
-    #EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR.astype(float).round(10) * EbfBaseCalc["FinalAdequacyTarget"].astype(float).round(64)) - EbfBaseCalc["FinalResources"].astype(float).round(64)).astype(float).round(64), 0).astype(float).round(64)
-    
-    T1FGSum = EbfBaseCalc['Tier1FundingGap'].sum()
-    IsbeT1FGSum =  500000000.00 
-    T1FGDiff = T1FGSum - IsbeT1FGSum
-    #At T1TR rounded to 10 : 53.919999957084656. The gap is is very large (~18 million) at 2 decimals and shrinks until 10, then increases by about 30 cents
-    #Same results when the where clause ends with 0 and np.nan.
-    
-    # golden rounding
     EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'].astype(float).round(10) * 0.3, 0).astype(float).round(64)
-    #min rounding
-    #EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'].astype(float).round(2) * 0.3, np.nan).astype(float).round(2)
-    # max rounding
-    #EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'].astype(float).round(64) * 0.3, np.nan).astype(float).round(64)
-    
+
     EbfBaseCalc["Tier1PerPupilFinal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier1Funding"]/EbfBaseCalc["OrigTotalAse"],0)
     
     Tier1PerPupilMax = EbfBaseCalc["Tier1PerPupilFinal"].max()
@@ -393,10 +376,10 @@ for FY in [23,24]:
     # Creating allocation rates for tier 2, 3, and 4 for next set of calculations
     
     T3FG = EbfBaseCalc.loc[EbfBaseCalc["Tiers"] == 3,"OrigFinalAdequacyTargetAdjustedForRegionalizationFactor"].sum().astype(float).round(2)
-    T3AR = T3Funding / T3FG
+    T3AR = T3Naa / T3FG
     
     T4FG = EbfBaseCalc.loc[EbfBaseCalc["Tiers"] == 4,"OrigFinalAdequacyTargetAdjustedForRegionalizationFactor"].sum().astype(float).round(2)
-    T4AR = T4Funding / T4FG
+    T4AR = T3Naa / T4FG
     
     
     # Tier 3 funding
@@ -502,9 +485,9 @@ for FY in [23,24]:
     print("check 496")
     TierData = pd.DataFrame(data)
     
-    df.to_csv(r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Information\IsbeEbfCalcComparisonsFY"+str(FY)+".csv")
+    df.to_csv(SavePath+r"\IsbeEbfCalcComparisonsFY"+str(FY)+".csv")
     print("check 500")
-    TierData.to_csv(r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Information\IsbeEbfCalcTierComparisonsFY"+str(FY)+".csv")
+    TierData.to_csv(SavePath+r"\IsbeEbfCalcTierComparisonsFY"+str(FY)+".csv")
     print("check 502")
 #    Chicago = EbfBaseCalc[EbfBaseCalc["OrigDistrictID"] == "d1501629902500"]
 #    print(Chicago["NewFYTierFunding"])
