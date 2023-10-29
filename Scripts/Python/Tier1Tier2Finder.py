@@ -154,8 +154,8 @@ for FY in [23,24]:
     
     EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc[Fat].round(2)
         
-    EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Fal].round(15) # Fal is rounding to fewer decimal places than the EBF official calc. However this isn't affecting the tiering (see below).
-        
+    EbfBaseCalc["FinalAdequacyLevel"] = EbfBaseCalc[Fal].round(15) 
+    
     EbfBaseCalc["FinalResources"] = EbfBaseCalc[Fir].round(2)
 
     ###########################################################
@@ -172,30 +172,75 @@ for FY in [23,24]:
     # target ratio, which determines the Final Adequacy Level cut off for tier
     # 1 districts. This in turn allows us to calculate tier 2 districts. Any
     # district falling below the tier 1 target ratio is a tier 1 district and 
-    # any district falling at that ratio or up to less than 90% is tier 2. 
+    # any district falling at that ratio or up to less than 90% is tier 2.
     
+    # The legislaiton states the following: "The Tier 1 Target Ratio is the 
+    # ratio level that allows for Tier 1 Aggregate Funding to be distributed 
+    # with the Tier 1 Allocation Rate" (105 ILCS 5/18-8.15(g)(3)(A)).
     
-    #************************************
-    # Calculate New Annual Appropriation
-    #************************************
+    # The aggregate funding gap can be determined before district level
+    # funding gaps, since we don't know which tiers will fall into the
+    # tier 1 funding gap bucket, which is the tier 1 new appropration allocation
+    # (set through the budget process and by the State Legislator) divided by
+    # the tier 1 funding allocation rate (set by the state statute, see below).
     
-    Naa = 300000000 # Set at the Minumum Funding Level ($350,000,000), $50 million goes to the Property Tax Relief Grant the rest goes to the EBF grant.
+    # Two things will determine how many districts fall into the tier 1 
+    # cateogry: adequacy level (also called final percent of the adequacy
+    # target) and new appropriation allocation (NAA). Here is what happens to 
+    # the number of districts per tier when new appropriation allocation 
+    # increases from $300 million to $1 billion, the tier counts would change 
+    # accordingly:
+        
+    # Tiers     NAA at 300m     NAA at 1bn
+    #  1.0      384             524
+    #  2.0      275             64
+    #  3.0       72             99
+    #  4.0      196             242
+    
+    # In fact, at a certain point, for example if the NAA was set to the amount
+    # needed to reach full funding by 2027, then paragraph 6 of subsection g
+    # of the legislation would kick in and tier 1 districts would not exist.
+    # "If, at any point, the Tier 1 Target Ratio is greater than 90%, then all 
+    # Tier 1 funding shall be allocated to Tier 2 and no Tier 1 Organizational 
+    # Unit's funding may be identified" (105 ILCS 5/18-8.15(g)(6)). With out
+    # readjusting the tiering here is what happens when the NAA is set to
+    # fully funding the formula.
+    
+    #    Tiers      TargetRatios  Count
+    #      1        0.902881      590.0
+    #      2        NaN           NaN
+    #      3        NaN           97.0
+    #      4        NaN           242.0
+        
+    
+    #**************************************
+    # Set the New Appropriation Allocation
+    #**************************************
+    
+    Naa = 300000000 # Set at the Minumum Funding Level ($350,000,000), 
+                    # $50 million goes to the Property Tax Relief Grant the 
+                    # rest goes to the EBF grant.
+                    
+    #Naa = 1000000000
 
-    #Naa = 4850388661.11/(2027-2024) # Set at the current Adequacy Funding Gap (Sum of Positive Funding gaps) divided by 3 (years to 2027 target year)
+    #Naa = 4850388661.11/(2027-2024)    # Set at the current Adequacy Funding 
+                                        # Gap (Sum of Positive Funding gaps) 
+                                        # divided by 3 (years to 2027 target 
+                                        # year)
 
     # PROBLEM: When set at a large enough NAA, Tiers 2 and Tier 3 are 0 which
     #           causes a Value error when compiling the tier statistics.
 
     # SOLUTION: Add a loop that adds missing tiers.
 
-    #*********************************************
-    # Calculate new annual appropriations by tier
-    #*********************************************
+    #***********************************************
+    # Calculate new appropriation allocation by tier
+    #***********************************************
     
     T1Naa = Naa * 0.5
     T2Naa = Naa * 0.49
     T3Naa = Naa * 0.009
-    T3Naa = Naa * 0.001
+    T4Naa = Naa * 0.001
     
     # Est. by State statute 105 ILCS 5/18-8.15(g)(1)
     
@@ -218,7 +263,7 @@ for FY in [23,24]:
     # What this does:
     # This finds the the value that produces the smallest possible gap
     # between a tier 1 funding gap calculated by iterating from 0 to 1 and
-    # the known tier 1 funding gap (Tier 1 new annual appropriation /0.3).
+    # the known tier 1 funding gap (Tier 1 new appropriation allocation /0.3).
     
     # In theory, this should be 0. The summed tier 1 funding gaps should equal
     # the known tier 1 funding gap.
@@ -234,7 +279,7 @@ for FY in [23,24]:
     def TargetRatio(x):
         return np.abs(Gap(x) - T1FG)
     
-    optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0) # With Fal rounding set to 15. The tol = sets a high level of precision (not 100% sure how this works). Getting RuntimeWarning: Method 'bounded' does not support relative tolerance in x; defaulting to absolute tolerance. warn("Method 'bounded' does not support relative tolerance in x; "
+    optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0) 
     
     #*******************************
     # Calculate Tier 1 Target Ratio 
@@ -258,236 +303,275 @@ for FY in [23,24]:
     )
 
 
-    #############################################################
-    #############################################################
+    #####################################################################
+    #####################################################################
     #
-    #   STEP 3: SOLVE THE MISSING TIER 2 ALLOCATION RATE PROBLEM 
+    #   STEP 3: SOLVE THE MISSING TIER 2 FUNDING ALLOCATION RATE PROBLEM 
     #
-    #############################################################
-    #############################################################
+    #####################################################################
+    #####################################################################
+    
+    # The problem:
+    
+    # ISBE does not provide the excel formula for the tier 2 funding allocation
+    # rate. It is in the legislation: "The Tier 2 Allocation Rate is the result 
+    # of the following equation: Tier 2 Aggregate Funding, divided by the sum 
+    # of the Funding Gaps for all Tier 2 Organizational Units, unless the 
+    # result of such equation is higher than 1.0. If the result of such equation 
+    # is higher than 1.0, then the Tier 2 Allocation Rate is 1.0. 
+    # (105 ILCS 5/18-8.15(g)(4)(B)).
+    
+    # In hindsight "problem" is an overstatement. The problem is that in order
+    # to calculate the tier 2 funding allocation rates we need to be able
+    # to determine the tier 1 target ratio.
 
-
-    #
-    # Calculate
-    #
+    #******************************
+    # Calculate tier 1 funding gap
+    #******************************
     
     EbfBaseCalc['Tier1FundingGap'] = np.where(EbfBaseCalc['Tiers'] == 1, ((T1TR.astype(float).round(10) * EbfBaseCalc["FinalAdequacyTarget"].astype(float).round(2)) - EbfBaseCalc["FinalResources"].astype(float).round(2)).astype(float).round(2), 0).astype(float).round(2)
+
+    #******************************
+    # Calculate tier 1 funding
+    #******************************
     
     EbfBaseCalc['Tier1Funding'] = np.where(EbfBaseCalc['Tiers'] == 1, EbfBaseCalc['Tier1FundingGap'].astype(float).round(10) * 0.3, 0).astype(float).round(64)
+
+    #*******************************************************************
+    # Calculating tier 1 per pupil max (NOT A NECESSARY CALCULATION)
+    #*******************************************************************
+
+    # Note: This isn't used in any calculations but the EBF Official 
+    #       Calculation sheet has this statistic. I am collecting it to compare 
+    #       for accuracy.
 
     EbfBaseCalc["Tier1PerPupilFinal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier1Funding"]/EbfBaseCalc["OrigTotalAse"],0)
     
     Tier1PerPupilMax = EbfBaseCalc["Tier1PerPupilFinal"].max()
     
-    T1FSum = EbfBaseCalc['Tier1Funding'].sum()
-    IsbeT1FSum = 150000000.00 
-     
-    T1FDiff = T1FSum - IsbeT1FSum
-    #16.175999999046326
+    #******************************
+    # Calculate tier 2 funding gap
+    #******************************
     
-    # golden rounding
+    # Note: The tier 2 funding gap includes tier 1 districts. I will look into this.
+
     EbfBaseCalc['Tier2FundingGap'] = np.where((EbfBaseCalc['Tiers'] < 3), ((0.9 * EbfBaseCalc[Fat].astype(float).round(64)) - EbfBaseCalc[Fir].astype(float).round(64) - EbfBaseCalc["Tier1Funding"].astype(float).round(64)) * (1 - EbfBaseCalc[Lcp].astype(float).round(64)), 0).astype(float).round(64)
-    
-    T1FSum = EbfBaseCalc['Tier1Funding'].sum()
-    IsbeT1FSum = 150000000.00 
-     
-    T1FDiff = T1FSum - IsbeT1FSum
-    #16.175999999046326
-    
-    #EbfBaseCalc['Tier2FundingGap'] = EbfBaseCalc['Tier2FundingGap'].round(2)
-    
-    # Calculate tier 2 allocation rate (Tier 2 Allocation Rate is the only undefined rate, it depends on how New Annual Appropriations affect tiering)
-    
-    
-    # Tier 2 Funding is definied in the legislation
-    
-    T2Funding = Naa * 0.49
-    
-    # Total Tier 2 funding gap
     
     T2FG = EbfBaseCalc['Tier2FundingGap'].sum()
     
-    # Tier 2 Allocation Rate
+    #******************************************
+    # Calculate tier 2 funding allocation rate
+    #******************************************
+        
+    T2AR = T2Naa / T2FG
+    if T2AR >= 1:
+        T2AR = 1
+    else:
+        T2AR = T2AR
     
-    T2AR = T2Funding / T2FG
+    #####################################################################
+    #####################################################################
+    #
+    #   STEP 4: CALCULATE TIER 2, 3, AND 4 FUNDING
+    #
+    #####################################################################
+    #####################################################################
+
+    #******************************************
+    # Calculate tier 3 and 4 allocation rates
+    #******************************************    
     
-    IsbeT2AR = 6.28315988096113/100
-    ARAccuracy = T2AR - IsbeT2AR
+    # These are defined in the legislation: "The Tier 3 Allocation Rate is the 
+    # result of the following equation: Tier 3 Aggregate Funding, divided by 
+    # the sum of the Adequacy Targets of all Tier 3 Organizational Units"
+    # (105 ILCS 5/18-8.15(g)(4)(C)). "The Tier 4 Allocation Rate is the result 
+    # of the following equation: Tier 4 Aggregate Funding, divided by the sum 
+    # of the Adequacy Targets of all Tier 4 Organizational Units"
+    # (105 ILCS 5/18-8.15(g)(4)(D)).
     
-    # Accuracy is very precise now -- this is after increasing rounding above (10 for funding gap and 64 for overall t1 funding)
-    # in the EBF Tier1Funding and Funding gap variable, changing np.nans to 0s, and changing the
-    # FAT rounding to 100 EbfBaseCalc["FinalAdequacyTarget"] = EbfBaseCalc[Fat].round(100).
-    # Current versus EBF official 
-    # 0.06273365880206214
-    # 0.0628315988096113
-    # Difference: -9.794000754916043e-05
-    
-    # Further note: I changed the Fat rounding to 2 decimals. Results.
-    # In addition when I changed the tier 1 funding and funding gap all to 2 decimals
-    # the result is 0.06262569298230516 a larger difference -0.0002059058273061326
-    # when I change the 0's in the where clause to np.nan the result is
-    # 0.09709171999369871 a difference of 0.034260121184087416.
-    
-    # Further note: When I round to 10 across the board in Tier2FundingGap
-    # accuracy improves. Difference is 3.1898285401954496e-10
-    
-    # new T2AR = 0.06283159912859415
-    
-    IsbeT2FG =  2339587131.08 
-    
-    T2FGDiff = T2FG - IsbeT2FG
-    
-    # The tier 2 funding gap is 2339587119.200051, this is an -11.87994909286499 difference from the official
-    # When I increase rounding to 64 nothing changes.
-    
-    # When I increase all decimals to 64 the gap grows considerably....(#max rounding) 
-    # I am using #golden rounding which produces smallest T2 gap
-    
-    # When I add my T2AR and T1TR to the EBF calc
-    
-    IsbeT2FGRevised = 2339587119.14858
-    T2FGDiffRevised = T2FG - IsbeT2FGRevised
-    
-    # Difference is 0.05147075653076172
-    
-    
-    # Prior to the changes above in decimals places:
-    
-    # Accuracy ratio off negative 2%. T2 funding gap over by 1.2 billion
-    # UPDATE - when I aded np.nan instead of 0 in Tier1FundingGap, Tier1Funding, and Tier2FundingGap variables accuraccy improved
-    # AR = is off by 0.008814252091760177 and sum is off by 287,828,401.8499999
-    # EBF official T2 funding gap = 2339587131.08 
-    
-    #print(2339587131.08 -T2FGSum)
-    
-    #EbfBaseCalc["Tier1TestFG"] = EbfBaseCalc["OrigTier1FundingGap"] - EbfBaseCalc["Tier1FundingGap"]
-    #EbfBaseCalc["Tier1TestF"] = EbfBaseCalc["OrigTier1Funding"] - EbfBaseCalc["Tier1Funding"]
-    #EbfBaseCalc["Tier2TestFG"] = EbfBaseCalc["OrigTier2FundingGap"] - EbfBaseCalc["Tier2FundingGap"]
-    
-    #CheckMe = EbfBaseCalc[["OrigTier1FundingGap","Tier1FundingGap","OrigTier1Funding","Tier1Funding","Tier1TestFG","Tier1TestF"]]
-    
-    #FGAccuracy = EbfBaseCalc["Tier1TestFG"].sum()
-    #FG2Accuracy = EbfBaseCalc["Tier2TestFG"].sum()
-    #FAccuracy = EbfBaseCalc["Tier1TestF"].sum()
-    
-    SumT2FGo = EbfBaseCalc["OrigTier2FundingGap"].sum()
-    SumT2FG = EbfBaseCalc["Tier2FundingGap"].sum()
-    
-    # Creating allocation rates for tier 2, 3, and 4 for next set of calculations
+    # Tier 3
     
     T3FG = EbfBaseCalc.loc[EbfBaseCalc["Tiers"] == 3,"OrigFinalAdequacyTargetAdjustedForRegionalizationFactor"].sum().astype(float).round(2)
     T3AR = T3Naa / T3FG
     
+    # Tier 4
+    
     T4FG = EbfBaseCalc.loc[EbfBaseCalc["Tiers"] == 4,"OrigFinalAdequacyTargetAdjustedForRegionalizationFactor"].sum().astype(float).round(2)
-    T4AR = T3Naa / T4FG
+    T4AR = T4Naa / T4FG
     
+    #******************************************
+    # Calculate tier 3 funding
+    #******************************************  
     
-    # Tier 3 funding
-       
+    # This is necessary to complete tier 2 funding calculations, which require
+    # the tier 3 maximum per pupil funding
+        
     EbfBaseCalc["Tier3Funding"] = np.where(EbfBaseCalc["Tiers"]==3,EbfBaseCalc["FinalAdequacyTarget"]*T3AR.astype(float).round(64),0).astype(float).round(64)
+    
+    #******************************************
+    # Calculate tier 3 maximum per pupil funding
+    #******************************************
+    
+    # This is used in step 2 of 3 of the tier 2 funding calculation.
     
     EbfBaseCalc["Tier3PerPupil"] = np.where(EbfBaseCalc["OrigTotalAse"] > 0, EbfBaseCalc["Tier3Funding"]/EbfBaseCalc["OrigTotalAse"],0).astype(float).round(2)
     
     Tier3PerPupilMax = EbfBaseCalc["Tier3PerPupil"].max()
     
-    # Tier 4 funding
+    #*******************************************************************
+    # Calculate tier 2 funding step 1/3
+    #*******************************************************************
     
+    EbfBaseCalc["Tier2FundingStep1"] = np.where(EbfBaseCalc["Tiers"] < 3, EbfBaseCalc["Tier2FundingGap"]*T2AR.astype(float).round(64),0).astype(float).round(64)
+
+    #*******************************************************************
+    # Calculate tier 2 per pupil original funding
+    #*******************************************************************
+    
+    EbfBaseCalc["Tier2PerPupilOriginal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep1"]/EbfBaseCalc["OrigTotalAse"],0).astype(float).round(2)     
+    
+    #*******************************************************************
+    # Calculate tier 2 funding step 2/3
+    #******************************************************************* 
+    
+    EbfBaseCalc["Tier2FundingStep2"] = np.where((EbfBaseCalc["Tiers"] == 2) & (EbfBaseCalc["Tier2PerPupilOriginal"]<Tier3PerPupilMax),Tier3PerPupilMax*EbfBaseCalc["OrigTotalAse"],EbfBaseCalc["Tier2FundingStep1"]).astype(float).round(64)
+    
+    #*******************************************************************
+    # Calculate tier 2 funding step 2 revision
+    #*******************************************************************
+
+    Tier2FundingStep2Revised = EbfBaseCalc["Tier2FundingStep1"].sum().astype(float).round(10)/EbfBaseCalc["Tier2FundingStep2"].sum().astype(float).round(10)
+    
+    #*******************************************************************
+    # Calculate tier 2 funding step 3/3
+    #*******************************************************************
+         
+    EbfBaseCalc["Tier2FundingStep3"] = EbfBaseCalc["Tier2FundingStep2"]*Tier2FundingStep2Revised
+           
+    # Final Tier 2 Per Student
+       
+    EbfBaseCalc["Tier2PerPupilFinal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep3"]/EbfBaseCalc["OrigTotalAse"],0)
+
+    #*******************************************************************
+    # Calculating tier 2 per pupil step 3 max (NOT A NECESSARY CALCULATION)
+    #*******************************************************************    
+
+    # This is being calculated to compare against the official 
+    # calculation for accuracy.
+    
+    Tier2PerPupilFinalMax = EbfBaseCalc["Tier2PerPupilFinal"].max()
+        
+    #******************************************
+    # Calculate tier 4 funding
+    #******************************************  
+
     EbfBaseCalc["Tier4Funding"] = np.where(EbfBaseCalc["Tiers"]==4,EbfBaseCalc["FinalAdequacyTarget"]*T4AR.astype(float).round(64),0).astype(float).round(2)
+
+    #*******************************************************************
+    # Calculating tier 4 per pupil max (NOT A NECESSARY CALCULATION)
+    #*******************************************************************    
+
+    # This is being calculated to compare against the official calculation
+    # for accuracy.
+
     EbfBaseCalc["Tier4PerPupil"] = np.where(EbfBaseCalc["OrigTotalAse"] > 0, EbfBaseCalc["Tier4Funding"]/EbfBaseCalc["OrigTotalAse"],0).astype(float).round(2)
     
     Tier4PerPupilMax = EbfBaseCalc["Tier4PerPupil"].max()
     
-    #EbfBaseCalc["Tier4PerPupil"] = np.where(EbfBaseCalc["OrigTotalAse"] > 0, EbfBaseCalc["Tier4Funding"]/EbfBaseCalc["OrigTotalAse"],0).astype(float).round(2)
-         
-    # Tier 2 funding
-         
-    #   Step 1
+    #***********************************************************************
+    # Adjusting tier 1 and tier 2 funding if tier 1 target ratio is greater
+    # than 90%
+    #***********************************************************************
     
-    EbfBaseCalc["Tier2FundingStep1"] = np.where(EbfBaseCalc["Tiers"] < 3, EbfBaseCalc["Tier2FundingGap"]*T2AR.astype(float).round(64),0).astype(float).round(64)
-         
-    EbfBaseCalc["Tier2PerPupilOriginal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep1"]/EbfBaseCalc["OrigTotalAse"],0).astype(float).round(2)     
+    # "If, at any point, the Tier 1 Target Ratio is greater than 90%, then all 
+    # Tier 1 funding shall be allocated to Tier 2 and no Tier 1 Organizational 
+    # Unit's funding may be identified" (105 ILCS 5/18-8.15(g)(6).
     
-    #   Step 2
+    # NOTE: NOT ENTIRELY SURE THIS IS HOW THE CALCULATION WOULD LOOK
     
-    EbfBaseCalc["Tier2FundingStep2"] = np.where((EbfBaseCalc["Tiers"] == 2) & (EbfBaseCalc["Tier2PerPupilOriginal"]<Tier3PerPupilMax),Tier3PerPupilMax*EbfBaseCalc["OrigTotalAse"],EbfBaseCalc["Tier2FundingStep1"]).astype(float).round(64)
-         
-    T2FS1Sum = EbfBaseCalc["Tier2FundingStep1"].sum()
-    T2FS2Sum = EbfBaseCalc["Tier2FundingStep2"].sum()
+    if T1TR > .9:
+        EbfBaseCalc["Tier2FundingStep3"] = EbfBaseCalc["Tier2FundingStep3"] + EbfBaseCalc["Tier1Funding"]
+        EbfBaseCalc["Tier1Funding"] = 0
+        EbfBaseCalc["Tiers"] = np.where(EbfBaseCalc["Tiers"]<3,2,EbfBaseCalc["Tiers"])
+        EbfBaseCalc["Tier2PerPupilFinal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep3"]/EbfBaseCalc["OrigTotalAse"],0)
+        Tier2PerPupilFinalMax = EbfBaseCalc["Tier2PerPupilFinal"].max()
+        Tier1PerPupilMax = None
     
-    Tier2FundingStep2Revised = EbfBaseCalc["Tier2FundingStep1"].sum().astype(float).round(10)/EbfBaseCalc["Tier2FundingStep2"].sum().astype(float).round(10)
-    
-    # Step 3
-         
-    EbfBaseCalc["Tier2FundingStep3"] = EbfBaseCalc["Tier2FundingStep2"]*Tier2FundingStep2Revised
-    
-    T2FS3Sum = EbfBaseCalc["Tier2FundingStep3"].sum()
-       
-    # Final Tier 2 Per Student
-       
-    EbfBaseCalc["Tier2PerPupilFinal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep3"]/EbfBaseCalc["OrigTotalAse"],0)
-    
-    Tier2PerPupilFinalMax = EbfBaseCalc["Tier2PerPupilFinal"].max()
-    
-    EbfBaseCalc["Tier2PerPupilOriginal"] = np.where(EbfBaseCalc["OrigTotalAse"]>0,EbfBaseCalc["Tier2FundingStep1"]/EbfBaseCalc["OrigTotalAse"],0)
-    
-    Tier2PerPupilOrigMax = EbfBaseCalc["Tier2PerPupilFinal"].max()
-         
-    # Calculating total state contribution
-          
-    # Calculated new FY Funding
+    #####################################################################
+    #####################################################################
+    #
+    #   STEP 4: CALCULATE NEW FY FUNDING AND GROSS FY STATE CONTRIBUTION
+    #
+    #####################################################################
+    #####################################################################
+     
+    #******************************************
+    # Calculate new FY tier funding
+    #******************************************  
     
     EbfBaseCalc["NewFYTierFunding"] = np.floor((EbfBaseCalc["Tier1Funding"] + EbfBaseCalc["Tier2FundingStep3"] + EbfBaseCalc["Tier3Funding"] + EbfBaseCalc["Tier4Funding"])*100)/100
     
-    NewFundingSum = EbfBaseCalc["NewFYTierFunding"].sum()
+    #******************************************
+    # Calculate new FY tier funding per pupil
+    #******************************************
     
-    # Calculated new FY Funding (per pupil)
-    
+    # This doesn't figure into the calculation. I think it is for purposes of
+    # analysis.
+        
     EbfBaseCalc["NewFYFundingPerPupil"] = np.where(EbfBaseCalc["OrigTotalAse"] > 0, EbfBaseCalc["NewFYTierFunding"]/EbfBaseCalc["OrigTotalAse"],0).round(64)
          
-    # Total gross state FY contribution
+    #******************************************
+    # Calculate gross FY state contribution
+    #******************************************  
     
-    EbfBaseCalc["GrossFYFunding"] = EbfBaseCalc["NewFYTierFunding"] + EbfBaseCalc["OrigGrossBaseFundingMinimumFY"+str(FY-1)]
-         
-    GrossFYFundingSum = EbfBaseCalc["GrossFYFunding"].sum()
+    EbfBaseCalc["GrossFYStateContribution"] = EbfBaseCalc["NewFYTierFunding"] + EbfBaseCalc["OrigGrossBaseFundingMinimumFY"+str(FY-1)]
     
+    #***********************************************************
+    # Calculating sum of positive funding gaps (THIS MAY BE NECESSARY)
+    #***********************************************************
+    
+    # This is the total gap. It isn't used in calculations but we may want
+    # to use it down the line. For example, the new approriation allocation
+    # needed to fully funded the formula by 2027 is the sum of positive gaps 
+    # divided by the years to 2027.
+             
     EbfBaseCalc["SumOfPositiveFundingGaps"] = np.where(EbfBaseCalc["OrigAdequacyFundingGap"] > 0,EbfBaseCalc["OrigAdequacyFundingGap"],0)
-    print("check 471")
-    AnalysisMode = []
-    for col in EbfBaseCalc.columns:
-        if EbfBaseCalc[str(col)].dtypes == float:
-            AnalysisMode.append(EbfBaseCalc[str(col)].sum())
-        else:
-            AnalysisMode.append("IgnoreMePlz")
-    print("check 478")
-    data = [AnalysisMode]
-    df = pd.DataFrame(data,columns=EbfBaseCalc.columns)
     
-    # PROBLEM: When the NAA changes the tiering changes. When NAA is great enough
-    #           There are no tier 2 districts. There will only ever be the problem
-    #           of no Tier 1, 2, or 3 districts. If tier X doesn't exist then
-    #           the count is 0.
+    # OUTPUT TO COMPARE FOR ACCURACY
     
-    Tiers = EbfBaseCalc["Tiers"].value_counts()
-    Tiers = pd.DataFrame(Tiers)
+    # TIER DATA: counts, per pupil maxes, target ratios, and allocations
+    #            rates.
     
-    Tiers = Tiers.sort_values('Tiers')
-    print("check 285")
+    TiersCount = EbfBaseCalc["Tiers"].value_counts()
+    TiersCount = pd.DataFrame(TiersCount)
+    
+    TiersCount = TiersCount.sort_values('Tiers')
+
     PerPupil = [Tier1PerPupilMax,Tier2PerPupilFinalMax,Tier3PerPupilMax,Tier4PerPupilMax]
-    TargetRatios = [T1TR,None,None,None]
+    TargetRatios = [T1TR,.9,1,None]
     AllocationRates = [.3,T2AR,T3AR,T4AR]
-    print("check 489")
+
     data = {
           "Tiers" : [1,2,3,4],
-          "TierCount" : Tiers["count"],
           "PerPupil" : PerPupil,
           "TargetRatios" : TargetRatios,
           "AllocationRates" : AllocationRates}
-    print("check 496")
-    TierData = pd.DataFrame(data)
     
-    df.to_csv(SavePath+r"\IsbeEbfCalcComparisonsFY"+str(FY)+".csv")
-    print("check 500")
-    TierData.to_csv(SavePath+r"\IsbeEbfCalcTierComparisonsFY"+str(FY)+".csv")
-    print("check 502")
-#    Chicago = EbfBaseCalc[EbfBaseCalc["OrigDistrictID"] == "d1501629902500"]
-#    print(Chicago["NewFYTierFunding"])
+    TierData = pd.DataFrame(data)
+    TierData = TierData.merge(TiersCount, how = "left", left_on='Tiers', right_on='Tiers')
+    
+    # Summed data
+    
+    Sumpelstiltskin = []
+    for col in EbfBaseCalc.columns:
+        if EbfBaseCalc[str(col)].dtypes == float:
+            Sumpelstiltskin.append(EbfBaseCalc[str(col)].sum())
+        else:
+            Sumpelstiltskin.append("IgnoreMePlz")
+            
+    data = [Sumpelstiltskin]
+     
+    EbfCalcSums = pd.DataFrame(data,columns=EbfBaseCalc.columns)
+    
+    EbfCalcSums.to_csv(SaveFolderPath+r"\IsbeEbfCalcComparisonsFY"+str(FY)+".csv")
+    TierData.to_csv(SaveFolderPath+r"\IsbeEbfCalcTierComparisonsFY"+str(FY)+".csv")
