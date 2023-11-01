@@ -50,6 +50,8 @@ Step 1. Final Adequacy Gap
 
 """
 
+
+
 import pandas as pd
 import numpy as np
 from scipy.optimize import minimize_scalar
