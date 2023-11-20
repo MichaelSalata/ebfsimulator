@@ -4,227 +4,187 @@
 
 import pandas as pd
 import numpy as np
+import os
+import json
+
+# Specify the relative path for the JSON file
+relative_path_json = "../../Data/CleanData/IsbeReportCardVars/list_vars.json"
+
+# Get the absolute path of the script
+script_path = os.path.dirname(os.path.abspath(__file__))
+
+# Combine the script path and the relative path to get the full path
+json_file_path = os.path.join(script_path, relative_path_json)
+
+# Load the data from the JSON file
+with open(json_file_path, "r") as json_file:
+    data = json.load(json_file)
+
+# Load SCH_VARS and DIS_VARS
+SCH_VARS_long = data["SCH_VARS_long"]
+DIS_VARS_long = data["DIS_VARS_long"]
+SCH_VARS_short = data["SCH_VARS_short"]
+DIS_VARS_short = data["DIS_VARS_short"]
 
 # Define a function to load and preprocess the data for a single year
-def load_and_preprocess_data(year):
-    # Update the file path for each year
-    file_path = f"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/RawData/ISBEReportCard/ISBE_IRC_{year}.xlsx"
+def load_and_preprocess_data(year, list_type):
+
+    # Specify the relative path for the Excel file
+    relative_path = f"../../Data/RawData/ISBEReportCard/ISBE_IRC_{year}.xlsx"
+    
+    # Combine the script path and the relative path to get the full file path
+    file_path = os.path.join(script_path, relative_path)
+
     # Load data for the year
     isbe_gen = pd.read_excel(file_path, sheet_name="General")
+
     if (year == 18 or year == 19):
         isbe_fin = pd.read_excel(file_path, sheet_name="Financial")
     else:
         isbe_fin = pd.read_excel(file_path, sheet_name="Finance")
+    
+    if list_type == "long":
+        # Rename variables in isbe_gen based on sch_vars
+        isbe_gen.rename(columns=SCH_VARS_long, inplace=True)
 
-    # Define variables for school
-    sch_vars = [
-    "RCDTS",
-    "Type",
-    "School Name",
-    "District",
-    "City",
-    "County",
-    "District Type",
-    "District Size",
-    "School Type",
-    "# Student Enrollment",
-    "% Student Enrollment - White",
-    "% Student Enrollment - Black or African American",
-    "% Student Enrollment - Hispanic or Latino",
-    "% Student Enrollment - Asian",
-    "% Student Enrollment - Native Hawaiian or Other Pacific Islander",
-    "% Student Enrollment - American Indian or Alaska Native",
-    "% Student Enrollment - Two or More Races",
-    "% Student Enrollment - Children with Disabilities",
-    "% Student Enrollment - IEP",
-    "% Student Enrollment - EL",
-    "% Student Enrollment - Low Income",
-    ]
+        # Getting list of unique columns
+        sch_vars_list = []
+        for var_name in SCH_VARS_long.values():
+            if var_name in sch_vars_list:
+                continue
+            sch_vars_list.append(var_name)
+    
+    if list_type == "short":
+        # Rename variables in isbe_gen based on sch_vars
+        isbe_gen.rename(columns=SCH_VARS_short, inplace=True)
 
-    # Define variables for district
-    dis_vars = [
-    "RCDTS",
-    "$ Total Expenditures",
-    "$ Local Property Taxes",
-    "% Local Property Taxes",
-    "$ Other Local Funding",
-    "% Other Local Funding",
-    "$ General State Aid",
-    "% General State Aid",
-    "$ Other State Funding",
-    "% Other State Funding",
-    "$ Federal Funding",
-    "% Federal Funding",
-    "$ Total Revenue Source",
-    "$ EAV per Pupil",
-    "$ Total School Tax Rate per $100",
-    "$ Instructional Expenditure per Pupil",
-    "$ Operating Expenditures",
-    "$ Instruction",
-    "% Instruction",
-    "$ General Admin",
-    "% General Admin",
-    "$ Supporting Services",
-    "% Supporting Services",
-    "$ Other Expenditures",
-    "% Other Expenditures",
-    "$ Education Fund",
-    "% Education Fund",
-    "$ Operations/B/M",
-    "% Operations/B/M",
-    "$ Transportation",
-    "% Transportation",
-    "$ Debt Service",
-    "% Debt Service",
-    "$ Tort",
-    "% Tort",
-    "$ Munic. Ret. / Soc. Security",
-    "% Munic. Ret. / Soc. Security",
-    "$ Fire Prev. & Safety",
-    "% Fire Prev. & Safety",
-    "$ Capital Projects Fund",
-    "% Capital Projects Fund"
-]
+        # Getting list of unique columns
+        sch_vars_list = []
+        for var_name in SCH_VARS_short.values():
+            if var_name in sch_vars_list:
+                continue
+            sch_vars_list.append(var_name)
 
-    # Define variable name modifications for the year 2018
-    if year == 18:
-        sch_vars.remove("% Student Enrollment - Children with Disabilities") # not in 2018
+    # Ensure the column "enroll_disabilities_percent" exists in the DataFrame (in 2018 it does not exist)
+    if "enroll_disabilities_percent" not in isbe_gen.columns:
+        # Add the column with NaN values in the desired position
+        disabilities_index = sch_vars_list.index("enroll_disabilities_percent")
+        isbe_gen.insert(disabilities_index, "enroll_disabilities_percent", np.nan)
+
+    if list_type == "long":
+        if "hs_dropout_disabilities" not in isbe_gen.columns:
+            # Add the column with NaN values in the desired position
+            disabilities_dropout_index = sch_vars_list.index("hs_dropout_disabilities")
+            isbe_gen.insert(disabilities_dropout_index, "hs_dropout_disabilities", np.nan)
+        
+        if "hs_graduation_iep" not in isbe_gen.columns:
+            # Add the column with NaN values in the desired position
+            iep_graduation_index = sch_vars_list.index("hs_graduation_iep")
+            isbe_gen.insert(iep_graduation_index, "hs_graduation_iep", np.nan)
+        
+        if "hs_graduation_homeless" not in isbe_gen.columns:
+            # Add the column with NaN values in the desired position
+            homeless_graduation_index = sch_vars_list.index("hs_graduation_homeless")
+            isbe_gen.insert(homeless_graduation_index, "hs_graduation_homeless", np.nan)
+        
+        if "hs_graduation_migrant" not in isbe_gen.columns:
+            # Add the column with NaN values in the desired position
+            migrant_graduation_index = sch_vars_list.index("hs_graduation_migrant")
+            isbe_gen.insert(migrant_graduation_index, "hs_graduation_migrant", np.nan)
+
+        if "hs_graduation_youth_in_care" not in isbe_gen.columns:
+            # Add the column with NaN values in the desired position
+            youth_graduation_index = sch_vars_list.index("hs_graduation_youth_in_care")
+            isbe_gen.insert(youth_graduation_index, "hs_graduation_youth_in_care", np.nan)
+
+    if list_type == "long":
+        # Rename variables in isbe_fin based on dis_vars
+        isbe_fin.rename(columns=DIS_VARS_long, inplace=True)
+
+        # Getting list of unique columns
+        dis_vars_list = []
+        for var_name in DIS_VARS_long.values():
+            if var_name in dis_vars_list:
+                continue
+            dis_vars_list.append(var_name)
+
+        # adding blank columns for missing data in 2018
+        if year == 18:
+            vars_not_2018 = [
+                'site_per_pupil_exp_federal', 'site_per_pupil_exp_state_local', 
+                'site_per_pupil_exp_subtotal', 'district_exp_federal', 
+                'district_exp_state_local', 'district_exp_subtotal', 
+                'total_exp_federal', 'total_exp_state_local', 
+                'total_exp_subtotal', 'exclusions'
+                ]
             
-        gen_modifications = {
-            "# Student Enrollment": "Student Enrollment - Total",
-            "% Student Enrollment - White": "Student Enrollment - White %",
-            "% Student Enrollment - Black or African American": "Student Enrollment - Black or African American %",
-            "% Student Enrollment - Hispanic or Latino": "Student Enrollment - Hispanic or Latino %",
-            "% Student Enrollment - Asian": "Student Enrollment - Asian %",
-            "% Student Enrollment - Native Hawaiian or Other Pacific Islander": "Student Enrollment - Native Hawaiian or Other Pacific Islander %",
-            "% Student Enrollment - American Indian or Alaska Native": "Student Enrollment - American Indian or Alaska Native %",
-            "% Student Enrollment - Two or More Races": "Student Enrollment - Two or More Races %",
-            "% Student Enrollment - IEP": "Student Enrollment - IEP %",
-            "% Student Enrollment - EL": "Student Enrollment - EL %",
-            "% Student Enrollment - Low Income": "Student Enrollment - Low Income %",
-        }
-
-        fin_modifications = {
-            "$ Total Expenditures": "Total Expenditures 2016-17",
-            "$ Local Property Taxes": "Local Property Taxes 2016-17 - Dollars",
-            "% Local Property Taxes": "Local Property Taxes 2016-17 - Percent",
-            "$ Other Local Funding": "Other Local Funding 2016-17  - Dollars",
-            "% Other Local Funding": "Other Local Funding 2016-17 - Percent",
-            "$ General State Aid": "General State Aid 2016-17 - Dollars",
-            "% General State Aid": "General State Aid 2016-17 - Percent",
-            "$ Other State Funding": "Other State Funding 2016-17  - Dollars",
-            "% Other State Funding": "Other State Funding 2016-17  - Percent",
-            "$ Federal Funding": "Federal Funding 2016-17 - Dollars",
-            "% Federal Funding": "Federal Funding 2016-17 - Percent",
-            "$ Total Revenue Source": "Total Revenue Source 2016-17",
-            "$ EAV per Pupil": "EAV per Pupil 2016-17",
-            "$ Total School Tax Rate per $100": "Total School Tax Rate per $100 2016-17",
-            "$ Instructional Expenditure per Pupil": "Instructional Expenditure per Pupil 2016-17",
-            "$ Operating Expenditures": "Operating Expenditures 2016-17",
-            "$ Instruction": "Instruction 2016-17 - Dollars",
-            "% Instruction": "Instruction 2016-17 - Dollars %",
-            "$ General Admin": "General Admin 2016-17 - Dollars",
-            "% General Admin": "General Admin 2016-17 - Dollars",
-            "$ Supporting Services": "Supporting Services 2016-17 - Dollars",
-            "% Supporting Services": "Supporting Services 2016-17 - Dollars %",
-            "$ Other Expenditures": "Other Expenditures 2016-17 - Dollars",
-            "% Other Expenditures": "Other Expenditures 2016-17 - Dollars %",
-            "$ Education Fund": "Education Fund 2016-17 - Dollars",
-            "% Education Fund": "Education Fund 2016-17 - Dollars %",
-            "$ Operations/B/M": "Operations/B/M 2016-17 -Dollars",
-            "% Operations/B/M": "Operations/B/M 2016-17 -Dollars %",
-            "$ Transportation": "Transportation 2016-17 - Dollars",
-            "% Transportation": "Transportation 2016-17 - Dollars %",
-            "$ Debt Service": "Debt Service 2016-17 - Dollars",
-            "% Debt Service": "Debt Service 2016-17 - Dollars %",
-            "$ Tort": "Tort 2016-17 - Dollars",
-            "% Tort": "Tort 2016-17 - Dollars %",
-            "$ Munic. Ret. / Soc. Security": "Munic. Ret. / Soc. Security 2016-17 - Dollars",
-            "% Munic. Ret. / Soc. Security": "Munic. Ret. / Soc. Security 2016-17 - Dollars %",
-            "$ Fire Prev. & Safety": "Fire Prev. & Safety 2016-17 - Dollars",
-            "% Fire Prev. & Safety": "Fire Prev. & Safety 2016-17 - Dollars %",
-            "$ Capital Projects Fund": "Capital Projects Fund 2016-17 - Dollars",
-            "% Capital Projects Fund": "Capital Projects Fund 2016-17 - Dollars %"
-        }
-    
-        # Update the variable names for 2018
-        sch_vars = [gen_modifications.get(var, var) for var in sch_vars]
-        dis_vars = [fin_modifications.get(var, var) for var in dis_vars]
-    
-    elif year == 19:
+            for var in vars_not_2018:
+                var_index = dis_vars_list.index(var)
+                isbe_fin.insert(var_index, var, np.nan)
         
-        fin_modifications = {
-            "$ Total Expenditures": "$ Total Expenditures 2017-18",
-            "$ Local Property Taxes": "% Local Property Taxes 2017-18",
-            "% Local Property Taxes": "$ Other Local Funding 2017-18",
-            "$ Other Local Funding": "% Other Local Funding 2017-18",
-            "% Other Local Funding": "$ General State Aid 2017-18",
-            "$ General State Aid": "% General State Aid 2017-18",
-            "% General State Aid": "$ Other State Funding 2017-18",
-            "$ Other State Funding": "% Other State Funding 2017-18",
-            "% Other State Funding": "$ Federal Funding 2017-18",
-            "$ Federal Funding": "% Federal Funding 2017-18",
-            "% Federal Funding": "$ Total Revenue Source 2017-18",
-            "$ Total Revenue Source": "$ EAV per Pupil 2017-18",
-            "$ EAV per Pupil": "$ Total School Tax Rate per $100 2017-18",
-            "$ Total School Tax Rate per $100": "$ Instructional Expenditure per Pupil 2017-18",
-            "$ Instructional Expenditure per Pupil": "$ Operating Expenditures 2017-18",
-            "$ Operating Expenditures": "$ Instruction 2017-18",
-            "$ Instruction": "% Instruction 2017-18",
-            "% Instruction": "$ General Admin 2017-18",
-            "$ General Admin": "% General Admin 2017-18",
-            "% General Admin": "$ Supporting Services 2017-18",
-            "$ Supporting Services": "% Supporting Services 2017-18",
-            "% Supporting Services": "$ Other Expenditures 2017-18",
-            "$ Other Expenditures": "% Other Expenditures 2017-18",
-            "% Other Expenditures": "$ Education Fund 2017-18",
-            "$ Education Fund": "% Education Fund 2017-18",
-            "% Education Fund": "$ Operations/B/M 2017-18",
-            "$ Operations/B/M": "% Operations/B/M 2017-18",
-            "% Operations/B/M": "$ Transportation 2017-18",
-            "$ Transportation": "% Transportation 2017-18",
-            "% Transportation": "$ Debt Service 2017-18",
-            "$ Debt Service": "% Debt Service 2017-18",
-            "% Debt Service": "$ Tort 2017-18",
-            "$ Tort": "% Tort 2017-18",
-            "% Tort": "$ Munic. Ret. / Soc. Security 2017-18",
-            "$ Munic. Ret. / Soc. Security": "% Munic. Ret. / Soc. Security 2017-18",
-            "% Munic. Ret. / Soc. Security": "$ Fire Prev. & Safety 2017-18",
-            "$ Fire Prev. & Safety": "$ Fire Prev. & Safety 2017-18",
-            "% Fire Prev. & Safety": "% Fire Prev. & Safety 2017-18",
-            "$ Capital Projects Fund": "$ Capital Projects Fund 2017-18",
-            "% Capital Projects Fund": "% Capital Projects Fund 2017-18"
-        }
+    if list_type == "short":
+        # Rename variables in isbe_fin based on dis_vars
+        isbe_fin.rename(columns=DIS_VARS_short, inplace=True)
 
-        # Update the variable names for 2019
-        dis_vars = [fin_modifications.get(var, var) for var in dis_vars]
+        # Getting list of unique columns
+        dis_vars_list = []
+        for var_name in DIS_VARS_short.values():
+            if var_name in dis_vars_list:
+                continue
+            dis_vars_list.append(var_name)
 
-    # Subset of school variables
-    isbe_sch = isbe_gen[sch_vars]
+    # Drop columns that are not in dis_vars, temporary second half of district data
+    isbe_dis_temp = isbe_fin[dis_vars_list]
 
-    # Create the district dataset, eliminating School Name and School Type
-    isbe_dis = isbe_sch.drop(columns=["School Name", "School Type"])
-    isbe_dis = isbe_dis.loc[isbe_dis["Type"] == "District", :]
+    # Drop columns that are not in sch_vars
+    isbe_sch = isbe_gen[sch_vars_list]
 
-    # Limitting school dataset
-    isbe_sch = isbe_dis.loc[isbe_dis["Type"] == "School", :]
-        
-    # Building temporary second half of district data
-    isbe_dis_temp = isbe_fin[dis_vars]
+    if list_type == "long":
+         # Creating financial info available for schools
+        isbe_sch_temp = isbe_dis_temp.iloc[:, :10]
+
+    # Create the district dataset using the school one and eliminating School Name and School Type
+    isbe_dis = isbe_sch.drop(columns=["sch_name", "sch_type"])
+    isbe_dis = isbe_dis.loc[isbe_dis["type"] == "District", :] # only keeping district rows
+
+    # Limitting school dataset to only schools
+    isbe_sch = isbe_sch[isbe_sch["type"] == "School"]
+    if list_type == "long":
+        isbe_sch = pd.merge(isbe_sch, isbe_sch_temp, on="id", how="left")
 
     # Getting final district dataset
-    isbe_dis = pd.merge(isbe_dis, isbe_dis_temp, on="RCDTS", how="left")
+    isbe_dis = pd.merge(isbe_dis, isbe_dis_temp, on="id", how="left")
 
     # Add a "Year" column to track the year
-    isbe_sch['Year'] = year
-    isbe_dis['Year'] = year
+    isbe_sch['year'] = year
+    isbe_dis['year'] = year
 
     return isbe_sch, isbe_dis
 
-# Iterate over the years
-for year in range(18, 23):
-    isbe_sch, isbe_dis = load_and_preprocess_data(year)
+def main():
+    
+    # Relative path for saving CSV files
+    relative_path = "../../Data/CleanData/Inputs/ISBE/"
 
-    # Save the school and district datasets to separate CSV files
-    isbe_sch.to_csv(f"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/CleanData/Inputs/ISBE/sch_short_{year}.csv", index=False)
-    isbe_dis.to_csv(f"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/CleanData/Inputs/ISBE/dis_short_{year}.csv", index=False)
+    for list_type in ("long", "short"):
+        # Create empty DataFrames to store the stacked data
+        all_sch_data = pd.DataFrame()
+        all_dis_data = pd.DataFrame()
+
+        for year in range(18, 23):
+            isbe_sch, isbe_dis = load_and_preprocess_data(year, list_type)
+
+            # Concatenate the current year's data to the existing stacked data
+            all_sch_data = pd.concat([all_sch_data, isbe_sch], ignore_index=True)
+            all_dis_data = pd.concat([all_dis_data, isbe_dis], ignore_index=True)
+
+        # Combine the script path and the relative path to get the full path
+        save_path_sch = os.path.join(script_path, f"{relative_path}sch_{list_type}.csv")
+        save_path_dis = os.path.join(script_path, f"{relative_path}dis_{list_type}.csv")
+
+        # Save the stacked school and district datasets to a single CSV file for each type
+        all_sch_data.to_csv(save_path_sch, index=False)
+        all_dis_data.to_csv(save_path_dis, index=False)
+
+if __name__ == "__main__":
+    main()
