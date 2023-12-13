@@ -1108,7 +1108,7 @@ class LCT():
         # Calculated Real Receipts adjustments
         self.crr_adj = pd.Series([0 if elem < self.lct.loc[idx] else np.floor((elem - self.lct.loc[idx]) * self.lcp.loc[idx]) for idx, elem in enumerate(self.clr)])
         
-        #TODO: Final adjusted LCT. Will need to adjust cleaning script to rip this
+        # Final adjusted LCT
         def roundme(x):
             x = round(x, 2)
             return x
