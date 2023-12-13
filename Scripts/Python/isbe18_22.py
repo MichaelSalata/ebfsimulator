@@ -141,7 +141,7 @@ def load_and_preprocess_data(year, list_type):
 
     if list_type == "long":
          # Creating financial info available for schools
-        isbe_sch_temp = isbe_dis_temp.iloc[:, :10]
+        isbe_sch_temp = isbe_dis_temp.iloc[:, :11]
 
     # Create the district dataset using the school one and eliminating School Name and School Type
     isbe_dis = isbe_sch.drop(columns=["sch_name", "sch_type"])

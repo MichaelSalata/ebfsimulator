@@ -1,3 +1,7 @@
+'''
+@ Author: Manuel Mendez
+'''
+
 import os
 import json
 import pandas as pd
@@ -308,6 +312,12 @@ def main():
     isbe_dis_long = pd.concat([isbe_dis_long, dis_long], ignore_index=True)
     isbe_sch_short = pd.concat([isbe_sch_short, sch_short], ignore_index=True)
     isbe_dis_short = pd.concat([isbe_dis_short, dis_short], ignore_index=True)
+
+    # Sort the dataframes by year
+    isbe_sch_long = isbe_sch_long.sort_values(by=['year', 'id'])
+    isbe_dis_long = isbe_dis_long.sort_values(by=['year', 'id'])
+    isbe_sch_short = isbe_sch_short.sort_values(by=['year', 'id'])
+    isbe_dis_short = isbe_dis_short.sort_values(by=['year', 'id'])
 
     # Export the updated DataFrames to the same file paths
     isbe_sch_long.to_csv(isbe_sch_long_path, index=False)
