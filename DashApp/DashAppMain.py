@@ -4,10 +4,8 @@ Created on Tue Sep  5 14:53:17 2023
 
 @author: Micaelan Valesky
 """
-# to run app on localhost, cd to repo's Scripts/Python and type
-#   'python DashAppMain.py' in terminal (ask MVG if you need help with
-#   this, as python will need to be in your PATH; MVG uses git bash to run)
-# then navigate to local host IP (127.0.0.1:8050) in your browser
+# to run app on local host, run this script,
+# then navigate to local host IP (type "127.0.0.1:7080") in your browser
 
 # be able to graph differences based on different assumptions (base vs. edited)
 # adequacy target, alter class size
@@ -16,6 +14,7 @@ import dash
 from dash import Dash, html, dash_table, dcc, callback, Output, Input, State
 import pandas as pd
 import plotly.express as px
+from plotly import graph_objs as go
 import dash_bootstrap_components as dbc
 import OOPmodel as model
 
@@ -28,9 +27,18 @@ import OOPmodel as model
 #### App Instance #####################################################
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
 
+#### Immutable 2023 models (EBF calculations) ###############################
+cv_base = model.controlvar(model.cvdfdict_all['FY2023_CV'])
+AI_base = model.additionalInvestments(cv_base, model.sourcedf_all['FY2023_source'])
+CI_base = model.coreInvestments(cv_base, model.sourcedf_all['FY2023_source'], AI_base.SubTCDfte, AI_base.IAfte_sp.loc[:,'count_FTE'])
+PSI_base = model.perStudInvest(cv_base, model.sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost, 2023)
+BC1_base = model.baseCalc1(cv_base, model.sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost,PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
+
+
+
 #### Mutable 2023 models (EBF calculations) #################################
-controlVar = model.controlvar(model.cvdfdict_all['FY2023_CV'])
-coreInvest = model.coreInvestments(controlVar, model.sourcedf_all['FY2023_source'])
+cv = model.controlvar(model.cvdfdict_all['FY2023_CV'])
+
 
 #### Navbar ############################################################
 # Input
@@ -74,7 +82,7 @@ classSizeInput = html.Div(
     [
      dbc.Label("Number of Students Per Low-Income Class"), #what on earth does this even mean? should know rationale
      dcc.Input(id="k3-li-classSize", placeholder="Number of Students",
-               type="number", value=controlVar.classsizek_3_li),
+               type="number", value=cv.classsizek_3_li),
      html.Br(),
      dbc.FormText("Grades K-3, Low-income"),
      dbc.FormFeedback("Please enter a whole number.", type="invalid"),
@@ -82,7 +90,7 @@ classSizeInput = html.Div(
      html.Br(),html.Br(),
      
      dcc.Input(id="412-li-classSize", placeholder="Number of Students",
-               type="number", value=controlVar.classsize4_8_li),
+               type="number", value=cv.classsize4_8_li),
      html.Br(),
      dbc.FormText("Grades 4-12, Low-income"),
      dbc.FormFeedback("Please enter a whole number.", type="invalid"),
@@ -99,7 +107,7 @@ graphPane = html.Div([
     dcc.Graph(id='graph')
     ])
 
-# Graph output
+# Graph output: Final Adequacy Target
 @app.callback(
         Output(component_id='graph', component_property='figure'),
         Input(component_id='run', component_property='n_clicks'),
@@ -108,27 +116,61 @@ graphPane = html.Div([
     )
 def results(n_clicks, li_k3_classsize, li_412_classsize):
     # save input as new control variable value
-    controlVar.classsizek_3_li = li_k3_classsize
-    controlVar.classsize4_8_li = li_412_classsize
+    cv.classsizek_3_li = li_k3_classsize
+    cv.classsize4_8_li = li_412_classsize
     
     # maintain low income to non low income ratio?
     # note that the model will save 4-8 as 9-12 class size as well, 
     #   as these are the same in the EBF doc
-    nonlik3 = round((controlVar.classsizek_3_li*100)/75)
-    nonli412 = round((controlVar.classsize4_8_li*100)/80)
+    # update 10/25: MVG does not believe the low income / nonli ratio
+    #   should be maintained. class size was determined by effect size
+    #   of research, li was independently analyzed. Also, the PPP rationale
+    #   indicates smaller class sizes promote better outcomes-- might influence
+    #   recommended li class size
+    # nonlik3 = round((cv.classsizek_3_li*100)/75)
+    # nonli412 = round((cv.classsize4_8_li*100)/80)
     
-    controlVar.classsizek_3_noli = nonlik3
-    controlVar.classsize4_8_noli = nonli412
+    # cv.classsizek_3_noli = nonlik3
+    # cv.classsize4_8_noli = nonli412
     
-    # run core investments calc
-    coreInvest = model.coreInvestments(controlVar, model.sourcedf)
-    
+    # run all necessary calcs
+    AI = model.additionalInvestments(cv, model.sourcedf_all['FY2023_source'])
+    CI = model.coreInvestments(cv, model.sourcedf_all['FY2023_source'], AI.SubTCDfte, AI.IAfte_sp.loc[:,'count_FTE'])
+    PSI = model.perStudInvest(cv, model.sourcedf_all['FY2023_source'], CI.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI.tot_cost, 2023)
+    BC1 = model.baseCalc1(cv, model.sourcedf_all['FY2023_source'],CI.tot_cost.loc[:,'total_cost'], AI.tot_cost,PSI.tot_cost_cwi, PSI.tot_cost_nocwi)
+
     # for testing purposes, just grab the first ten schools
-    sampledata = coreInvest.CTcost.iloc[0:10,:]
-    fig = px.histogram(sampledata, x='distname', y='coreteacher')
-    fig.update_layout(yaxis_title='Total Core Teacher Cost',
-                      xaxis_title='District',
-                      transition_duration=500)
+    altereddata = BC1.allAdequacy.iloc[0:10,:]
+    basedata = BC1_base.allAdequacy.iloc[0:10,:]
+    
+    #build figure
+    fig = go.Figure()
+    
+    fig.add_bar(x=basedata.loc[:,'distname'], y=basedata.loc[:,'final_adequacy_target'], name='Original EBF')
+    fig.add_bar(x=altereddata.loc[:,'distname'], y=altereddata.loc[:,'final_adequacy_target'], width = 0.5, name='Updated EBF')
+    
+    fig.update_layout(yaxis_title='Final Adequacy Target (Adjusted for Regionalization Factor)',
+                       xaxis_title='District',
+                       barmode='overlay',
+                       xaxis = dict(tickfont=dict(size=11)),
+                       transition_duration=750)
+    fig.update_yaxes({"title_font_size" : 12})
+    
+    
+    # fig = {
+    #     'data' : [go.Bar(x=altereddata.loc[:,'distname'], y=altereddata.loc[:,'final_adequacy_target']),
+    #              go.Bar(x=basedata.loc[:,'distname'], y=basedata.loc[:,'final_adequacy_target'], width=0.5)],
+    #              # go.Bar(x=altereddata.loc[:,'distname'], y=[70000000, 70000000, 70000000, 70000000, 70000000, 70000000, 70000000, 70000000, 70000000, 70000000],
+    #              #        width=0.5)],
+    #     'layout' : go.Layout(barmode='overlay')
+    #     }
+    # fig.update_yaxes(
+    #     title_text = "Final Adequacy Target (Adjusted for Regionalization",
+    #     title_standoff = 15)
+    # fig.updatexaxes(
+    #     title_text = "District",
+    #     title_standoff = 15)
+
     
     return fig
     
