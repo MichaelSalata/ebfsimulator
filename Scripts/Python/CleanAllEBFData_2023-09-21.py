@@ -23,7 +23,9 @@ save_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI 
 # then press enter.
 
 year = input('What is the fiscal year associated with the data you are extracting?\nEnter as 20XX format.\n')
+stryeartrunc = year[-2:]
 year = int(year)
+
 #year = 2022
 
 # FUNCTIONS ##################################################################
@@ -84,6 +86,17 @@ for name, params in excel_data_loc.items():
 
 # list of dataframes (for easy export later)
 dictOfDfs = {}
+
+## LOCAL CAPACITY TARGET columns that are not calculated ####################
+lct_raw = pd.read_excel(file_path, sheet_name='Local Capacity Target', skiprows=4)
+lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
+dictOfDfs['LCT_clean'] = lct_clean
+
+## PER STUDENT INVESTMENT column that is not calculated #####################
+prevyear1 = year-1
+psi_raw = pd.read_escel(file_path, sheet_name='Per Student Investments', skiprows=5)
+adequacy90 = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
+dictOfDfs['PSI_adequacy<90'] = adequacy90
 
 ## ENROLL-ALL ###############################################################
 
