@@ -13,8 +13,8 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY19-EBF-Full-Calc-Revised.xlsx"
-save_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY19"
+file_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY18_Evidence_Based_Funding_Formula_Full_Calculation.xlsx"
+save_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY18"
 
 
 ##################### IMPORTANT NOTE ########################################
@@ -23,7 +23,6 @@ save_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI 
 # then press enter.
 
 year = input('What is the fiscal year associated with the data you are extracting?\nEnter as 20XX format.\n')
-stryeartrunc = year[-2:]
 year = int(year)
 
 #year = 2022
@@ -90,13 +89,22 @@ dictOfDfs = {}
 ## LOCAL CAPACITY TARGET columns that are not calculated ####################
 lct_raw = pd.read_excel(file_path, sheet_name='Local Capacity Target', skiprows=4)
 lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
+lct_clean = lct_clean.rename(columns={'District ID':'distid', 'FY 17 SGSA':'FY17SGSA'})
 dictOfDfs['LCT_clean'] = lct_clean
 
 ## PER STUDENT INVESTMENT column that is not calculated #####################
-prevyear1 = year-1
-psi_raw = pd.read_escel(file_path, sheet_name='Per Student Investments', skiprows=5)
-adequacy90 = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
-dictOfDfs['PSI_adequacy<90'] = adequacy90
+if year != 2018:
+    prevyear1 = year-1
+    prevyear1 = str(prevyear1)
+    stryeartrunc = prevyear1[-2:]
+    psi_raw = pd.read_excel(file_path, sheet_name='Per Student Investments', skiprows=5)
+    if (year == 2023) | (year == 2022):
+        techFundBonus = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
+        techFundBonus = techFundBonus.rename(columns={'District ID':'distid'})
+    else:
+        techFundBonus = psi_raw[['District ID', f'1 = Tier 1 or 2 in FY {stryeartrunc}']]
+        techFundBonus = techFundBonus.rename(columns={'District ID':'distid'})
+    dictOfDfs['PSI_techFundBonus'] = techFundBonus
 
 ## ENROLL-ALL ###############################################################
 
@@ -107,8 +115,8 @@ enroll_all_raw = pd.read_excel(file_path, sheet_name='ENROLL-ALL', skiprows=4, u
 enroll_all_raw = enroll_all_raw.drop([len(enroll_all_raw)-1])
 
 # fy22 has extra blank, but named, columns
-if 'fy2022' in file_path:
-    enroll_all_raw = enroll_all_raw.iloc[:,0:-3]
+# if 'fy2022' in file_path:
+#     enroll_all_raw = enroll_all_raw.iloc[:,0:-3]
 
 # New column names
 new_names = [
