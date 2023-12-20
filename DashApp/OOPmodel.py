@@ -15,14 +15,10 @@ from scipy.stats import norm
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
-<<<<<<< HEAD
->>>>>>> perStudInvest
 #path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
 absolutePath = os.path.dirname(os.path.realpath('__file__'))
 relPath = r'..\Data\CleanData\Inputs\DistrictLevel'
 path = os.path.join(absolutePath, relPath)
-<<<<<<< HEAD
->>>>>>> perStudInvest
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
@@ -44,7 +40,9 @@ folders = os.listdir(path)
 # CI_base = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_base.SubTCDfte, AI_base.IAfte_sp.loc[:,'count_FTE'])
 # PSI_base = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost, 2023)
 # BC1_base = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost,PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
-# LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud)
+# LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
+# BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_base.bfm, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023)
+
 
 # MAKE DICTIONARIES OF DATA
 cvdfdict_all = {}
@@ -78,11 +76,13 @@ for folder in folders:
     rootkey = f'FY20{year}_source'
    
     for file in files:
+        #print(file)
         #read in only source data files
-        if "clean" in file:
+        if ("clean" in file) | ('techFund' in file):
             df = pd.read_csv(f"{path}\{folder}\{file}")
             #trim file title
             keyname = file.removesuffix('_clean.csv')
+            keyname = keyname.removesuffix('.csv')
             keyname = keyname.removeprefix(f'FY20{year}_')
             if "il_" in keyname:
                 keyname = keyname.removeprefix(f"il_fy{year}_")
@@ -95,15 +95,36 @@ for folder in folders:
             #slap that dict in a dict
             
         sourcedf_all[rootkey] = tempdict
+
+# make a dictionary of tier funding-related variables
+tierdict_all = {}
+for folder in folders:
+    tempdict = {}
+    files = os.listdir(f'{path}\{folder}')
+    year = folder[4:6]
+    rootkey = f'FY20{year}_tier'
+    for file in files:
+    #read in tier files
+        if "tier" in file:
+            df = pd.read_csv(f"{path}\{folder}\{file}")
+            #trim file title
+            keyname = file.removesuffix('_tier.csv')
+            keyname = keyname.removeprefix(f'FY20{year}_')
+            keyname = f"{keyname}"
+            #slap that in a dict, then put that dict in a dict
+            
+            tempdict[keyname] = df
+            
+        tierdict_all[rootkey] = tempdict
         
 #adding "1 = FY 22 % of Adequacy < 90%" column from PSI
 relPath = r"..\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
 path = os.path.join(absolutePath, relPath)
-sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(path,
-                                                             sheet_name='Per Student Investments',
-                                                             skiprows=5,
-                                                             usecols="A,BM")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid',
-                                                                                                                             '1 = FY 22 % of Adequacy < 90%' : 'adequacy<90'})
+# sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(path,
+#                                                              sheet_name='Per Student Investments',
+#                                                              skiprows=5,
+#                                                              usecols="A,BM")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid',
+#                                                                                                                             '1 = FY 22 % of Adequacy < 90%' : 'adequacy<90'})
 
 class controlvar():
     
@@ -784,8 +805,9 @@ class perStudInvest():
         self.source = sourcedf
         
         # some years have this adequacy column that affects compTech costs
-        if year == 2023:
-            self.adequacy90 = self.source['adequacy<90']
+        #TODO: UPDATE THIS TO REFLECT TECH FUNDING BONUS IN ALL YEARS BUT 2018
+        if year != 2018:
+            self.techFundBonus = self.source['PSI_techFundBonus']
         
         self.tot_sal_cost_nosub = CItotsalcost_nosub
         self.tot_sp_pop_salary_cost = AItotcost
@@ -815,10 +837,10 @@ class perStudInvest():
             enrollList = ['pk_5', '6_8', '9_12']
             enroll = [self.pk_5_enroll, self.mid_6_8_enroll, self.hs_9_12_enroll]
             
-            if year == 2023:
+            if year != 2018:
                 # get indices of 1s and 0s
-                index1 = [index for index,value in enumerate(self.adequacy90.loc[:,'adequacy<90']) if value == 1]
-                index0 = [index for index,value in enumerate(self.adequacy90.loc[:,'adequacy<90']) if value == 0]
+                index1 = [index for index,value in enumerate(self.techFundBonus.iloc[:,1]) if value == 1]
+                index0 = [index for index,value in enumerate(self.techFundBonus.iloc[:,1]) if value == 0]
                 
                 tempdict = {}
                 for idx, elem in enumerate(enrollList):
@@ -851,7 +873,24 @@ class perStudInvest():
                                       tempdict['9_12'].loc[:,'tech_9_12_cost'],
                                       total,
                                       enroll[0].iloc[:,1:]],axis=1)
-                    
+            elif year == 2018:
+                tempdict = {}
+                for idx,elem in enumerate(enrollList):
+                    temp = pd.Series(np.floor((enroll[idx].loc[:,f'enroll_school_{grade[idx]}_{elem}'] * self.cv.PSItech[f'{grade[idx]}']) *
+                                           100) / 100, name=f'tech_{elem}_cost')
+                    tempdict[f'{elem}'] = pd.concat([enroll[idx].iloc[:,1:], temp])
+                
+                total = pd.Series(np.sum([tempdict['pk_5'].loc[:,'tech_pk_5_cost'],
+                                          tempdict['6_8'].loc[:,'tech_6_8_cost'],
+                                          tempdict['9_12'].loc[:,'tech_9_12_cost']],axis=0),
+                                  name='tot_cost_compTech')
+                allCosts = pd.concat([tempdict['pk_5'].loc[:,'tech_pk_5_cost'],
+                                      tempdict['6_8'].loc[:,'tech_6_8_cost'],
+                                      tempdict['9_12'].loc[:,'tech_9_12_cost'],
+                                      total,
+                                      enroll[0].iloc[:,1:]],axis=1)
+                
+                
             return allCosts
         
         self.tech = tech(year)
@@ -973,7 +1012,7 @@ class LCT():
         self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
                                      self.source['enroll_all'].loc[:,'distid':'orgtype']],
                                      axis=1)
-        self.adj_eav = self.source['adjusted_eav'].loc[:,'distid':'step3_adjsuted_forebf']
+        self.adj_eav = self.source['adjusted_eav'].loc[:,'distid':'step3_adjusted_forebf']
         self.final_ad_targ = BCfin_adj_target
         self.final_ad_targ_perstud = BCfin_adj_targ_perstud
         
@@ -985,7 +1024,7 @@ class LCT():
             
             
             
-        self.LCR = np.floor((self.adj_eav.loc[:,'step3_adjsuted_forebf'] / self.final_ad_targ)*100)/100
+        self.LCR = np.floor((self.adj_eav.loc[:,'step3_adjusted_forebf'] / self.final_ad_targ)*100)/100
         
         #Adjusted LCR
         def adjLCR(orgtype, lcr):
@@ -1012,7 +1051,7 @@ class LCT():
         self.tot_enroll = sum(self.enrollment.loc[:,'tot_ase'])
         
         # Weighted Average
-        self.weighted_avg = np.floor((sum(self.weighted_LCR) / self.tot_enroll)*100)/100
+        self.weighted_avg = np.floor((sum(self.weighted_LCR.fillna(0)) / self.tot_enroll)*100)/100
         
         # Variance
         def variance(weighted_lcr, adjusted_lcr, weighted_avg):
@@ -1042,7 +1081,7 @@ class LCT():
         def lcp(x):
             if x >= .90:
                 x = .90
-            elif (x >= .1) & (x < .9):
+            elif (x >= .05) & (x < .9):
                 x = x
             else:
                 x = .10
@@ -1055,20 +1094,17 @@ class LCT():
         
         # CPPRT
         # gotta rip this directly
-        # for testing, will just read this in from the excel workbook,
-        # TODO: but will need to include this rip in the cleaning/processing script
-        self.cpprt = ((pd.read_excel(path,
-                                    sheet_name='Local Capacity Target',
-                                    skiprows=4,
-                                    usecols="A,X")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid'})
+        self.cpprt = self.source['LCT'].loc[:,'CPPRT']
         
         # Base Funding Minimum (Gross previous year distributions)
         prevyear = str(fiscalYear-1)
         string = f'total_bfm_fy{prevyear}'
         self.bfm = self.source['bfm_prevYear'].loc[:,string]
         
-        # Preliminary Resources
-        self.prelim_res = pd.Series([0 if elem == 0 else self.lct.loc[idx] + self.bfm.loc[idx] + self.cpprt.loc[idx,'CPPRT'] for idx, elem in enumerate(self.enrollment.loc[:,'tot_ase'])])
+        # TODO: Preliminary Resources
+        # this one is going to be a problem for years with mis-matched schools
+        # 2018, 2019, maybe 2020?
+        self.prelim_res = pd.Series([0 if elem == 0 else self.lct.loc[idx] + self.bfm.loc[idx] + self.cpprt.loc[idx] for idx, elem in enumerate(self.enrollment.loc[:,'tot_ase'])])
         
         # Preliminary % of Adequacy
         
@@ -1123,29 +1159,164 @@ class LCT():
                     temp.append(elem+compare)
                 else:
                     temp.append(compare)
-            temp = pd.Series(temp, name='adj_LCT').apply(roundme)
+            temp = pd.Series(temp, name='fin_adj_LCT').apply(roundme)
             return pd.Series(temp)
         
         self.fin_adj_lct = finLCT(self.crr_adj, self.lct)
         
         # FY 17 SGSA
-        #TODO: include this rip in cleaning script, then fix this code
-        # reading in like for testing purposes
-        self.sgsa = ((pd.read_excel(path,
-                                    sheet_name='Local Capacity Target',
-                                    skiprows=4,
-                                    usecols="A,AH")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid', 'FY 17 SGSA': 'FY17SGSA'})
-        
-        self.sgsa = self.sgsa.iloc[:-1,:]
+        # get rid of the totals row with the :-1
+        self.sgsa = self.source['LCT'].loc[:,'FY17SGSA']
         
         # Adjusted Base Funding Minimum
-        self.adj_base_fund_min = pd.Series([0 if self.enrollment.loc[idx,'tot_ase'] == 0 else round((self.bfm.loc[idx] - elem) + (elem * self.prelim_per_ad.loc[idx]), 2) for idx, elem in enumerate(self.sgsa.loc[:,'FY17SGSA'])])
+        self.adj_base_fund_min = pd.Series([0 if self.enrollment.loc[idx,'tot_ase'] == 0 else round((self.bfm.loc[idx] - elem) + (elem * self.prelim_per_ad.loc[idx]), 2) for idx, elem in enumerate(self.sgsa)])
         
         # Final Resources
-        self.fin_res = round(self.cpprt.loc[:,'CPPRT'] + self.fin_adj_lct + self.adj_base_fund_min, 2)
+        self.fin_res = round(self.cpprt + self.fin_adj_lct + self.adj_base_fund_min, 2)
         
         # Final Adequacy Target
         self.fin_perc_ad = self.fin_res / self.final_ad_targ
+        
+class baseCalc2():
+    
+    def __init__(self, sourcedf, tierdf, LCTbfm, LCTadjlct, LCTfinres, LCTfinperad,
+                 BC1finadtargadj, LCTlcp, year):
+        
+        self.source = sourcedf
+        self.tierdf = tierdf
+        self.bfm = LCTbfm
+        self.fin_adj_lct = LCTadjlct
+        self.fin_res = LCTfinres
+        self.fin_perc_ad = LCTfinperad
+        self.fin_adj_ad_targ = BC1finadtargadj
+        self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
+                                     self.source['enroll_all'].loc[:,'distid':'orgtype']],
+                                     axis=1)
+        self.lcp = LCTlcp
+        
+        # Adequacy Funding Gap
+        self.ad_fund_gap = self.fin_adj_ad_targ - self.fin_res
+        
+        # Final Adequacy Level
+        self.fin_ad_lv = self.fin_res / self.fin_adj_ad_targ
+        
+        # Tier Assignment
+        def tier_ass(fin_ad_level, targ_ratio):
+            temp = []
+            for idx,elem in enumerate(fin_ad_level):
+                if elem == 0:
+                    temp.append(0)
+                elif elem < targ_ratio.loc[:,'Tier1'][0]:
+                    temp.append(1)
+                elif elem < .9:
+                    temp.append(2)
+                elif (elem >= .9) & (elem < 1):
+                    temp.append(3)
+                elif elem > 1:
+                    temp.append(4)
+            return pd.Series(temp, name='tier')
+        
+        self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
+        
+        # Flag Tier 1
+        def tier1flag(x):
+            if x == 1:
+                x = 1
+            else:
+                x = 0
+            return x
+        
+        self.flagtier1 = self.tier.apply(tier1flag)
+        
+        # Tier 1 Funding Gap
+        self.t1_fund_gap = pd.Series([0 if elem == 0 else (self.tierdf['targetRatios'].loc[:,'Tier1'][0] * self.fin_adj_ad_targ[idx]) - self.fin_res[idx] for idx,elem in enumerate(self.flagtier1)])
+        
+        # Tier 1 Funding
+        self.t1_funding = pd.Series([0 if elem == 0 else self.t1_fund_gap[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier1'][0] for idx, elem in enumerate(self.flagtier1)])
+        
+        # Tier 2 Funding Gap
+        def t2fundgap(t2targratio, tier1fund, tierass, finadtargadj, finres, lcp):
+            temp = []
+            for idx,elem in enumerate(tierass):
+                if (elem == 2) | (elem == 1):
+                    temp.append(((t2targratio * finadtargadj[idx]) - finres[idx] - tier1fund[idx]) * (1-lcp[idx]))
+                else:
+                    temp.append(0)
+            return pd.Series(temp, name='tier2FundingGap')
+        
+        self.t2_fund_gap = t2fundgap(self.tierdf['targetRatios'].loc[:,'Tier2'][0],
+                                      self.t1_funding,
+                                      self.tier,
+                                      self.fin_adj_ad_targ,
+                                      self.fin_res,
+                                      self.lcp)
+        
+        # Tier 2 Funding Step 1
+        self.tier2funds1 = self.t2_fund_gap * self.tierdf['fundAllocRate'].loc[:,'Tier2'][0]
+            
+        # Original Tier 2 fundingper student
+        self.orig_t2_fund_perstud = self.tier2funds1 / self.enrollment.loc[:,'tot_ase']
+        
+        # Tier 2 Funding step 2
+        def t2fs2(t2_fund_s1, tierass, t3maxtfundpstud, orig_t2_pstud, totase):
+            temp = []
+            for idx, elem in enumerate(tierass):
+                if (elem == 2) & (orig_t2_pstud[idx] < t3maxtfundpstud):
+                    temp.append(t3maxtfundpstud * totase[idx])
+                else:
+                    temp.append(t2_fund_s1[idx])
+            return pd.Series(temp, name='t2_funding_step2')
+                
+        self.tier2funds2 = t2fs2(self.tier2funds1,
+                                  self.tier,
+                                  self.tierdf['maxTierFundPerStud'].loc[:,'Tier3'][0],
+                                  self.orig_t2_fund_perstud,
+                                  self.enrollment.loc[:,'tot_ase'])
+        
+        # Tier 2 Step 1 Orig / Revised Step 2 Funding %
+        self.fundPerc = sum(self.tier2funds1) / sum(self.tier2funds2)
+        
+        # Tier 2 funding step 3
+        self.t2funds3 = self.tier2funds2 * self.fundPerc
+        
+        # Tier 1 funding per student
+        self.t1_fund_perstud = pd.Series([0 if elem == 0 else elem / self.enrollment.loc[idx,'tot_ase'] for idx, elem in enumerate(self.t1_funding)],
+                                          name='tier1_funding_perstud')
+        
+        # Final Tier 2 per student
+        self.fin_t2_fund_perstud = self.t2funds3 / self.enrollment.loc[:,'tot_ase']
+        
+        # Tier 3 Funding
+        self.t3_funding = pd.Series([0 if elem != 3 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier3'][0] for idx,elem in enumerate(self.tier)],
+                                    name='tier3_funding')
+        
+        # Tier 3 Per Student
+        self.t3_fund_perstud = self.t3_funding / self.enrollment.loc[:,'tot_ase']
+        
+        
+        # Tier 4 Funding
+        self.t4_funding = pd.Series([0 if elem != 4 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier4'][0] for idx,elem in enumerate(self.tier)],
+                                    name='tier4_funding')
+        
+        # Tier 4 Funding Per Student
+        self.t4_fund_perstud = self.t4_funding / self.enrollment.loc[:,'tot_ase']
+        
+        # Calculated New FY Funding (tier funding)
+        self.tot_tier_funding = np.floor((self.t4_funding + self.t3_funding + self.t2funds3 + self.t1_funding) * 100) / 100
+        
+        # FY Tier Funding Per Pupil
+        self.tot_tier_fund_perstud = np.floor((self.tot_tier_funding / self.enrollment.loc[:,'tot_ase']) * 100) / 100
+        
+        # Total Gross FY State Contribution
+        self.tot_gross_state_contrib = self.tot_tier_funding + self.bfm
+        
+        # TODO: EBF adjustments -- CHECK OLDER YEARS FOR THIS
+        if year == 2023:
+            self.ebf_adjust = pd.Series([0] * len(self.flagtier1),
+                                        name='ebf_adjustments')
+        
+        # Total NET FY state contribution
+        self.tot_net_state_contrib = self.ebf_adjust + self.tot_gross_state_contrib
         
         
     
