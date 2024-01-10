@@ -87,6 +87,7 @@ for folder in folders:
             if "il_" in keyname:
                 keyname = keyname.removeprefix(f"il_fy{year}_")
             #sort by ID
+            
             df = df.sort_values(by='distid', ignore_index=True)
             #make dict for big dictionary
             
@@ -1181,6 +1182,8 @@ class LCT():
         self.adj_eav = self.source['adjusted_eav'].loc[:,'distid':'step3_adjusted_forebf']
         self.final_ad_targ = BCfin_adj_target
         self.final_ad_targ_perstud = BCfin_adj_targ_perstud
+        chi_idx = list(np.where(self.enrollment['distid'] == '1501629902500'))
+        chi_idx = chi_idx[0]
         
         
         #Local Capacity Ratio (LCR)
@@ -1328,6 +1331,8 @@ class LCT():
             x = round(x, 2)
             return x
         
+        #will need to write in handler for Chicago's pension issue
+        #TODO: identify where to get pension value, include this in inputs
         def finLCT(clr, lct, crr_adj):
             temp = []
             for idx, elem in enumerate(clr):
@@ -1352,6 +1357,9 @@ class LCT():
         # Final Resources
         self.fin_res = pd.Series(round(self.cpprt + self.fin_adj_lct + self.adj_base_fund_min, 2),
                                  name='final_resources')
+        
+        # adjust Final Resources for CHI to account for teacher pension
+        self.fin_res[chi_idx] = self.fin_res[chi_idx] - self.source['chi_pension'].iloc[0,1]
         
         # Final Adequacy Target
         self.fin_perc_ad = pd.Series(self.fin_res / self.final_ad_targ,
@@ -1395,11 +1403,12 @@ class LCT():
 class baseCalc2():
     
     def __init__(self, sourcedf, tierdf, LCTbfm, LCTadjlct, LCTfinres, LCTfinperad,
-                 BC1finadtargadj, LCTlcp, year):
+                 BC1finadtargadj, LCTlcp, year, LCTbfmnoadjust):
         
         self.source = sourcedf
         self.tierdf = tierdf
         self.bfm = LCTbfm
+        self.bfm_gross = LCTbfmnoadjust
         self.fin_adj_lct = LCTadjlct
         self.fin_res = LCTfinres
         self.fin_perc_ad = LCTfinperad
@@ -1536,7 +1545,7 @@ class baseCalc2():
                                                name='tot_tier_fund_perstudent')
         
         # Total Gross FY State Contribution
-        self.tot_gross_state_contrib = pd.Series(self.tot_tier_funding + self.bfm,
+        self.tot_gross_state_contrib = pd.Series(self.tot_tier_funding + self.bfm_gross,
                                                  name='tot_gross_state_contribution')
         
         # TODO: EBF adjustments -- CHECK OLDER YEARS FOR THIS
@@ -1642,7 +1651,7 @@ CI_base = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_base.SubTCD
 PSI_base = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2023)
 BC1_base = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
 LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
-BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023)
+BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023, LCT_base.bfm)
         
         
 
