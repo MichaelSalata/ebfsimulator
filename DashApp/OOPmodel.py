@@ -15,14 +15,14 @@ from scipy.stats import norm
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
-<<<<<<< HEAD
->>>>>>> perStudInvest
+# <<<<<<< HEAD
+# >>>>>>> perStudInvest
 #path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
 absolutePath = os.path.dirname(os.path.realpath('__file__'))
 relPath = r'..\Data\CleanData\Inputs\DistrictLevel'
 path = os.path.join(absolutePath, relPath)
-<<<<<<< HEAD
->>>>>>> perStudInvest
+# <<<<<<< HEAD
+# >>>>>>> perStudInvest
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
