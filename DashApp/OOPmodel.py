@@ -117,6 +117,8 @@ for folder in folders:
             tempdict[keyname] = df
             
         tierdict_all[rootkey] = tempdict
+#TODO: incorporate funding allocation calculations, 'cause Chris
+# pointed out a flaw and now I have more work to do
         
 #adding "1 = FY 22 % of Adequacy < 90%" column from PSI
 relPath = r"..\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
@@ -276,7 +278,11 @@ class controlvar():
         self.AIlowincome = {'intervention' : cvdf['AIlowincomeCV'].iloc[0,1],
                             'pupil_support' : cvdf['AIlowincomeCV'].iloc[0,2],
                             'ext_day' : cvdf['AIlowincomeCV'].iloc[0,3],
-                            'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4]}
+                            'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4],
+                            'inter_pupsup_conpov_1' : 115,
+                            'inter_pupsup_conpov_2' : 105,
+                            'extday_sumsch_conpov_1' : 110,
+                            'extday_sumsch_conpov_2' : 101}
         
         self.AIenglearn = {'intervention' : cvdf['AIenglearnCV'].iloc[0,1],
                            'pupil_support' : cvdf['AIenglearnCV'].iloc[0,2],
@@ -342,35 +348,11 @@ class coreInvestments():
     def __init__(self, cvobject, sourceData, AIsubTCD, AIfteIA):
         self.cv = cvobject
         self.source = sourceData
-        self.CTfte = 99
-        self.CTcost = 99
-        self.SPfte = 00
-        self.SPcost = 99
-        self.IFfte = 99
-        self.IFcost = 99
-        self.TUTfte = 99
-        self.TUTcost = 99
-        self.Nurfte = 99
-        self.Nurcost = 99
-        self.GCfte = 99
-        self.GCcost = 99
-        self.SuAfte = 99
-        self.SuAcost = 99
-        self.Libfte = 99
-        self.Libcost = 99
-        self.LibAfte = 99
-        self.LibAcost = 99
-        self.Prinfte = 99
-        self.Princost = 99
-        self.APfte = 99
-        self.APcost = 99
-        self.SSSfte = 99
-        self.SSScost = 99
+
         # FTE for special population "teacher" positions
         self.CIsubTCDfte = AIsubTCD
         self.CIIAfte = AIfteIA
-        self.CIteachfte = 99
-        self.Subcost = 99
+
         # will need to add attributes for FTE CI "teacher" positions,
         # FTE special population "teacher" positions, FTE for instructional assistant positions,
         # Substitute Teacher cost, Total Cost, and Total Salary Cost
@@ -508,8 +490,7 @@ class coreInvestments():
         self.SSScost = fteStaffCost(self.SSSfte, self.cv.SSSassumedsalary,
                                     'SchoolSiteStaffCost')
         
-        #TODO: remember to come back to the FTE for core investment
-        #   special population teacher positions -> requires additional investments calc
+
         # FTE for Core Investment "Teacher" Positions
         self.CIteachfte = pd.Series(np.sum([self.CTfte['k_3'].loc[:,'k_3'],
                             self.CTfte['4_8'].loc[:,'4_8'],
@@ -633,39 +614,15 @@ class coreInvestments():
 
 class additionalInvestments():
     
-    def __init__(self, cvdf_object, sourcedf):
+    def __init__(self, cvdf_object, sourcedf, concentrated_poverty=False):
         #getcontext().prec = 5
         self.cv = cvdf_object
         self.source = sourcedf
         self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
         self.li_enroll = pd.concat([self.source['enroll_li']['dhs_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
         self.el_enroll = pd.concat([self.source['enroll_el']['el_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
-        self.INTERfte_li = 99
-        self.INTERcost_li = 99
-        self.PupSupfte_li = 99
-        self.PupSupcost_li = 99
-        self.EXTfte_li = 99
-        self.EXTcost_li = 99
-        self.SUMMERfte_li = 99
-        self.SUMMERcost_li = 99
-        self.INTERfte_el = 99
-        self.INTERcost_el = 99
-        self.PupSupfte_el = 99
-        self.PupSupcost_el = 99
-        self.EXTfte_el = 99
-        self.EXTcost_el = 99
-        self.SUMMERfte_el = 99
-        self.SUMMERcost_el = 99
-        self.CTfte_el = 99
-        self.CTcost_el = 99
-        self.SPedfte_sp = 99
-        self.SPedcost_sp = 99
-        self.IAfte_sp = 99
-        self.IAcost_sp = 99
-        self.Psychfte_sp = 99
-        self.Psychcost_sp = 99
-        self.tot_cost = 99
-        self.SubTCDfte = 99
+
+        self.con_pov = concentrated_poverty
         
         #Define function for FTE calc
         # There is a difference in precision between Python and Excel that is,
@@ -683,7 +640,69 @@ class additionalInvestments():
         #     return result
         
         # fiddle with this : abs diff from excel = 15947
-        # TODO: add string for naming column
+        def conpov_FTE_ratio(dhs_final, tot_ase, teach_type):
+            """
+            Identify schools in each poverty bin.
+
+            Parameters
+            ----------
+            dhs_final : 
+                DESCRIPTION.
+            tot_ase : TYPE
+                DESCRIPTION.
+            teach_type: str
+                can be "intervention", 'pupil_support', 'extended_day',
+                or 'summer_school'
+
+            Returns
+            -------
+            None.
+
+            """
+            
+            proportion = pd.Series(dhs_final / tot_ase, name='prop_level_LI')
+            # 0 = low income proportion less than 40%, keep orig LI element ratios
+            # 1 = intervention teacher, pupil support teacher 1:115 ; ext_day
+            #   and sum_sch teachers 1:110
+            # 2 = intervention and pupil support 1:105 ; ext_day and sum_sch
+            #   1:101
+            less40_inter = self.cv.AIlowincome['intervention']
+            less40_extday = self.cv.AIlowincome['ext_day']
+            
+            btw4065_inter = self.cv.AIlowincome['inter_pupsup_conpov_1']
+            btw4065_extday = self.cv.AIlowincome['extday_sumsch_conpov_1']
+            
+            abv65_inter = self.cv.AIlowincome['inter_pupsup_conpov_2']
+            abv65_extday = self.cv.AIlowincome['extday_sumsch_conpov_2']
+            
+            def pov_threshold_interpupsup(x):
+                if x < 0.4:
+                    x = less40_inter
+                elif (x >= 0.4) & (x < 0.65):
+                    x = btw4065_inter
+                else:
+                    x = abv65_inter
+                return x
+            
+            def pov_threshold_extdaysumsch(x):
+                if x < 0.4:
+                    x = less40_extday
+                elif (x >= 0.4) & (x < 0.65):
+                    x = btw4065_extday
+                else:
+                    x = abv65_extday
+                return x
+            
+            if (teach_type == 'intervention') | (teach_type == 'pupil_support'):
+                pov_FTE = proportion.apply(pov_threshold_interpupsup)
+            elif (teach_type == 'extended_day') | (teach_type == 'summer_school'):
+                pov_FTE = proportion.apply(pov_threshold_extdaysumsch)
+
+            
+            return pov_FTE
+        
+        
+        
         def FTEcalc(enroll_attrib, control_studtofte):
             
             result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
@@ -691,23 +710,7 @@ class additionalInvestments():
             result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
             return result
         
-        # original, no float modification : abs diff from excel = 19883
-        # def FTEcalc(enroll_attrib, control_studtofte):
-            
-        #     result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
-        #     result = result.rename('count_FTE')
-        #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
-        #     return result
         
-        #closest? abs diff from excel = 15956
-        #Define function for total cost of FTE calculation
-        # def Costcalc(fteResult, salary):
-        #     result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
-        #     result = result.rename('cost_FTE')
-        #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
-        #     return result
-        
-        #fiddle with this : abs diff from excel = 15947
         def Costcalc(fteResult, salary):
             result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
             result = result.rename('cost_FTE')
@@ -722,23 +725,42 @@ class additionalInvestments():
         #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
         #     return result
         
-        # Intervention Teacher FTE (Low Income)
-        self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+        if self.con_pov == True:
+            # make FTE arrays
+            intpupFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'intervention')
+            extsumFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'extended_day')
+            
+            # run FTE calcs with adjusted conpov ratios
+            # Intervention Teacher
+            self.INTERfte_li = FTEcalc(self.li_enroll, intpupFTE)
+            # Pupil Support Staff
+            self.PupSupfte_li = FTEcalc(self.li_enroll, intpupFTE)
+            # Extended Day Teacher
+            self.EXTfte_li = FTEcalc(self.li_enroll, extsumFTE)
+            # Summer School Teacher
+            self.SUMMERfte_li = FTEcalc(self.li_enroll, extsumFTE)
+        else:
+            # Intervention Teacher FTE (Low Income)
+            self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+            # Pupil Support Staff FTE (Low Income)
+            self.PupSupfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['pupil_support'])
+            # Extended Day Teacher FTE (low income)
+            self.EXTfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['ext_day'])
+            # FTE Summer School Teacher (low income)
+            self.SUMMERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['summer_sch'])
+            
+            
+            
+            
         # Intervention Teacher Cost
         self.INTERcost_li = Costcalc(self.INTERfte_li, self.cv.CTavgsalary)
         
-        # Pupil Support Staff FTE (Low Income)
-        self.PupSupfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['pupil_support'])
         # Pupil Support Staff Cost
         self.PupSupcost_li = Costcalc(self.PupSupfte_li, self.cv.CTavgsalary)
         
-        # Extended Day Teacher FTE (low income)
-        self.EXTfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['ext_day'])
         # Extended Day Teacher Cost (low income)
         self.EXTcost_li = Costcalc(self.EXTfte_li, self.cv.CTavgsalary)
         
-        # FTE Summer School Teacher (low income)
-        self.SUMMERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['summer_sch'])
         # Summer School Teacher Cost (low income)
         self.SUMMERcost_li = Costcalc(self.SUMMERfte_li, self.cv.CTavgsalary)
         
@@ -1655,7 +1677,13 @@ BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'],
         
         
 
-        
+AI_conpov = additionalInvestments(cv_base, sourcedf_all['FY2023_source'], concentrated_poverty=True)
+CI_conpov = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_conpov.SubTCDfte.loc[:,'SubTCDfte'], AI_conpov.IAfte_sp.loc[:,'count_FTE'])
+PSI_conpov = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_conpov.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_conpov.tot_cost.loc[:,'tot_cost'], 2023)
+BC1_conpov = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_conpov.tot_cost.loc[:,'total_cost'], AI_conpov.tot_cost.loc[:,'tot_cost'],PSI_conpov.tot_cost_cwi, PSI_conpov.tot_cost_nocwi)
+LCT_conpov = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_conpov.final_ad_target, BC1_conpov.final_ad_targ_perstud, 2023)
+BC2_conpov = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_conpov.adj_base_fund_min, LCT_conpov.fin_adj_lct, LCT_conpov.fin_res, LCT_conpov.fin_perc_ad, BC1_conpov.final_ad_target, LCT_conpov.lcp, 2023, LCT_conpov.bfm)
+      
 
 
 
