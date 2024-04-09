@@ -727,6 +727,7 @@ class additionalInvestments():
         
         if self.con_pov == True:
             # make FTE arrays
+            print(self.con_pov)
             intpupFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'intervention')
             extsumFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'extended_day')
             
@@ -740,6 +741,7 @@ class additionalInvestments():
             # Summer School Teacher
             self.SUMMERfte_li = FTEcalc(self.li_enroll, extsumFTE)
         else:
+            print(self.con_pov)
             # Intervention Teacher FTE (Low Income)
             self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
             # Pupil Support Staff FTE (Low Income)
@@ -1425,7 +1427,7 @@ class LCT():
 class baseCalc2():
     
     def __init__(self, sourcedf, tierdf, LCTbfm, LCTadjlct, LCTfinres, LCTfinperad,
-                 BC1finadtargadj, LCTlcp, year, LCTbfmnoadjust):
+                 BC1finadtargadj, LCTlcp, year, LCTbfmnoadjust, conpov=False):
         
         self.source = sourcedf
         self.tierdf = tierdf
@@ -1438,6 +1440,7 @@ class baseCalc2():
         self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
                                      self.source['enroll_all'].loc[:,'distid':'orgtype']],
                                      axis=1)
+        self.conpov = conpov
         self.lcp = LCTlcp
         
         # Adequacy Funding Gap
@@ -1449,12 +1452,16 @@ class baseCalc2():
                                    name='fin_adequacy_lvl')
         
         # Tier Assignment
-        def tier_ass(fin_ad_level, targ_ratio):
+        def tier_ass(fin_ad_level, targ_ratio, conpov=False):
+            print(conpov)
             temp = []
             for idx,elem in enumerate(fin_ad_level):
                 if elem == 0:
                     temp.append(0)
-                elif elem < targ_ratio.loc[:,'Tier1'][0]:
+                elif (conpov==True) & (elem < 0.7262):
+                    #print('conpov assignment is on')
+                    temp.append(1)
+                elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False):
                     temp.append(1)
                 elif elem < .9:
                     temp.append(2)
@@ -1464,7 +1471,10 @@ class baseCalc2():
                     temp.append(4)
             return pd.Series(temp, name='tier')
         
-        self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
+        if self.conpov==False:
+            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
+        else:
+            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], conpov=True)
         
         # Flag Tier 1
         def tier1flag(x):
@@ -1570,8 +1580,10 @@ class baseCalc2():
         self.tot_gross_state_contrib = pd.Series(self.tot_tier_funding + self.bfm_gross,
                                                  name='tot_gross_state_contribution')
         
-        # TODO: EBF adjustments -- CHECK OLDER YEARS FOR THIS
-        if year == 2023:
+        # TODO: EBF adjustments -- CHECK EVERY YEARS FOR THIS
+        
+        blank_ebf_adjus_years = [2023, 2024]
+        if year in blank_ebf_adjus_years:
             self.ebf_adjust = pd.Series([0] * len(self.flagtier1),
                                         name='ebf_adjustments')
         
@@ -1666,23 +1678,23 @@ def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
         
         
         
-cv_base = controlvar(cvdfdict_all['FY2023_CV'])
+cv_base = controlvar(cvdfdict_all['FY2024_CV'])
 
-AI_base = additionalInvestments(cv_base, sourcedf_all['FY2023_source'])
-CI_base = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
-PSI_base = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2023)
-BC1_base = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
-LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
-BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023, LCT_base.bfm)
+AI_base = additionalInvestments(cv_base, sourcedf_all['FY2024_source'])
+CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
+PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
+BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
+LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
+BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2024, LCT_base.bfm)
         
         
 
-AI_conpov = additionalInvestments(cv_base, sourcedf_all['FY2023_source'], concentrated_poverty=True)
-CI_conpov = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_conpov.SubTCDfte.loc[:,'SubTCDfte'], AI_conpov.IAfte_sp.loc[:,'count_FTE'])
-PSI_conpov = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_conpov.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_conpov.tot_cost.loc[:,'tot_cost'], 2023)
-BC1_conpov = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_conpov.tot_cost.loc[:,'total_cost'], AI_conpov.tot_cost.loc[:,'tot_cost'],PSI_conpov.tot_cost_cwi, PSI_conpov.tot_cost_nocwi)
-LCT_conpov = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_conpov.final_ad_target, BC1_conpov.final_ad_targ_perstud, 2023)
-BC2_conpov = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_conpov.adj_base_fund_min, LCT_conpov.fin_adj_lct, LCT_conpov.fin_res, LCT_conpov.fin_perc_ad, BC1_conpov.final_ad_target, LCT_conpov.lcp, 2023, LCT_conpov.bfm)
+# AI_conpov = additionalInvestments(cv_base, sourcedf_all['FY2023_source'], concentrated_poverty=True)
+# CI_conpov = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_conpov.SubTCDfte.loc[:,'SubTCDfte'], AI_conpov.IAfte_sp.loc[:,'count_FTE'])
+# PSI_conpov = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_conpov.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_conpov.tot_cost.loc[:,'tot_cost'], 2023)
+# BC1_conpov = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_conpov.tot_cost.loc[:,'total_cost'], AI_conpov.tot_cost.loc[:,'tot_cost'],PSI_conpov.tot_cost_cwi, PSI_conpov.tot_cost_nocwi)
+# LCT_conpov = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_conpov.final_ad_target, BC1_conpov.final_ad_targ_perstud, 2023)
+# BC2_conpov = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_conpov.adj_base_fund_min, LCT_conpov.fin_adj_lct, LCT_conpov.fin_res, LCT_conpov.fin_perc_ad, BC1_conpov.final_ad_target, LCT_conpov.lcp, 2023, LCT_conpov.bfm, conpov=True)
       
 
 
