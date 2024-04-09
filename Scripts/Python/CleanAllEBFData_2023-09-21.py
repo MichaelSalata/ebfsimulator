@@ -13,8 +13,8 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY18_Evidence_Based_Funding_Formula_Full_Calculation.xlsx"
-save_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY18"
+file_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY-24-Evidence-Based-Funding-Full-Calc.xlsx"
+save_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY24"
 
 #TODO: get rid of total columns in PSI and LCT rips, rerun this again
 ##################### IMPORTANT NOTE ########################################
@@ -108,8 +108,12 @@ dictOfDfs = {}
 
 ## LOCAL CAPACITY TARGET columns that are not calculated ####################
 lct_raw = pd.read_excel(file_path, sheet_name='Local Capacity Target', skiprows=4)
-lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
-lct_clean = lct_clean.rename(columns={'District ID':'distid', 'FY 17 SGSA':'FY17SGSA'})
+if year == 2024:
+    lct_clean = lct_raw[['District ID', '2022 CPPRT', 'FY 17 SGSA']]
+    lct_clean = lct_clean.rename(columns={'District ID':'distid', '2022 CPPRT':'CPPRT', 'FY 17 SGSA':'FY17SGSA'})
+else:
+    lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
+    lct_clean = lct_clean.rename(columns={'District ID':'distid', 'FY 17 SGSA':'FY17SGSA'})
 #drop total rows
 lct_clean = lct_clean[pd.isna(lct_clean['distid']) == False]
 dictOfDfs['LCT_clean'] = lct_clean
@@ -120,7 +124,7 @@ if year != 2018:
     prevyear1 = str(prevyear1)
     stryeartrunc = prevyear1[-2:]
     psi_raw = pd.read_excel(file_path, sheet_name='Per Student Investments', skiprows=5)
-    if (year == 2023) | (year == 2022):
+    if (year == 2023) | (year == 2022) | (year==2024):
         techFundBonus = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
         techFundBonus = techFundBonus.rename(columns={'District ID':'distid'})
     else:
@@ -317,7 +321,15 @@ adjusted_eav_clean = pd.read_excel(file_path, sheet_name="ADJUSTED_EAV", skiprow
 years = [year-5, year-4, year-3, year-2, year-1]
 
 #TODO: CHECK THIS SECTION IN YEARS BEFORE 2022 TO SEE WHAT COL NAMES ARE
-if year == 2023:
+if year == 2024:
+    new_names = [
+    "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
+    f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", "change_2021v2020",
+    "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
+    "final_eav"
+    ]
+
+elif year == 2023:
     new_names = [
     "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
     f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", "change_2020v2019",
@@ -461,6 +473,10 @@ if year > 2018: # 2018 doesnt have this sheet
         # 2019 doesnt have Org Type so we will add it
         vlookup_df = pd.read_excel(file_path, sheet_name='Base Calc', skiprows=10)
         bfm_prevYear_clean = bfm_prevYear_clean.merge(vlookup_df[['District ID', 'Organization Type']], on='District ID', how='left')
+    
+    elif year == 2024:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6'],
+                                                        axis = 1)
 
     else:
         bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
@@ -470,7 +486,13 @@ if year > 2018: # 2018 doesnt have this sheet
     years = year-1
     # New column names
     #TODO: CHECK THIS SECTION IN OLDER YEARS
-    if year == 2023:
+    if year == 2024:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
+            f"ebf_corrections_fy{years}", f"total_bfm_fy{years}"
+        ]        
+    
+    elif year == 2023:
         new_names = [
             "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
             f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype"

@@ -28,13 +28,21 @@ import OOPmodel as model
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
 
 #### Immutable 2023 models (EBF calculations) ###############################        
+# cv_base = model.controlvar(model.cvdfdict_all['FY2023_CV'])
+# AI_base = model.additionalInvestments(cv_base, model.sourcedf_all['FY2023_source'])
+# CI_base = model.coreInvestments(cv_base, model.sourcedf_all['FY2023_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
+# PSI_base = model.perStudInvest(cv_base, model.sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2023)
+# BC1_base = model.baseCalc1(cv_base, model.sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
+# LCT_base = model.LCT(cv_base, model.sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
+# BC2_base = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023)
+# #
 cv_base = model.controlvar(model.cvdfdict_all['FY2023_CV'])
 AI_base = model.additionalInvestments(cv_base, model.sourcedf_all['FY2023_source'])
 CI_base = model.coreInvestments(cv_base, model.sourcedf_all['FY2023_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
 PSI_base = model.perStudInvest(cv_base, model.sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2023)
 BC1_base = model.baseCalc1(cv_base, model.sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
-LCT_base = model.LCT(cv_base, model.sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
-BC2_base = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023)
+LCT_base = model.LCT(model.cvdfdict_all['FY2023_CV'], model.sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
+BC2_base = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023, LCT_base.bfm)
  
 
 
@@ -144,13 +152,21 @@ def results(n_clicks, li_k3_classsize, li_412_classsize):
     # PSI = model.perStudInvest(cv, model.sourcedf_all['FY2023_source'], CI.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI.tot_cost, 2023)
     # BC1 = model.baseCalc1(cv, model.sourcedf_all['FY2023_source'],CI.tot_cost.loc[:,'total_cost'], AI.tot_cost,PSI.tot_cost_cwi, PSI.tot_cost_nocwi)
 
+    # AI = model.additionalInvestments(cv, model.sourcedf_all['FY2023_source'])
+    # CI = model.coreInvestments(cv, model.sourcedf_all['FY2023_source'], AI.SubTCDfte.loc[:,'SubTCDfte'], AI.IAfte_sp.loc[:,'count_FTE'])
+    # PSI = model.perStudInvest(cv, model.sourcedf_all['FY2023_source'], CI.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI.tot_cost.loc[:,'tot_cost'], 2023)
+    # BC1 = model.baseCalc1(cv, model.sourcedf_all['FY2023_source'],CI.tot_cost.loc[:,'total_cost'], AI.tot_cost.loc[:,'tot_cost'],PSI.tot_cost_cwi, PSI.tot_cost_nocwi)
+    # LCT = model.LCT(cv, model.sourcedf_all['FY2023_source'], BC1.final_ad_target, BC1.final_ad_targ_perstud, 2023)
+    # BC2 = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT.adj_base_fund_min, LCT.fin_adj_lct, LCT.fin_res, LCT.fin_perc_ad, BC1.final_ad_target, LCT.lcp, 2023)
+
     AI = model.additionalInvestments(cv, model.sourcedf_all['FY2023_source'])
     CI = model.coreInvestments(cv, model.sourcedf_all['FY2023_source'], AI.SubTCDfte.loc[:,'SubTCDfte'], AI.IAfte_sp.loc[:,'count_FTE'])
     PSI = model.perStudInvest(cv, model.sourcedf_all['FY2023_source'], CI.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI.tot_cost.loc[:,'tot_cost'], 2023)
     BC1 = model.baseCalc1(cv, model.sourcedf_all['FY2023_source'],CI.tot_cost.loc[:,'total_cost'], AI.tot_cost.loc[:,'tot_cost'],PSI.tot_cost_cwi, PSI.tot_cost_nocwi)
-    LCT = model.LCT(cv, model.sourcedf_all['FY2023_source'], BC1.final_ad_target, BC1.final_ad_targ_perstud, 2023)
-    BC2 = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT.adj_base_fund_min, LCT.fin_adj_lct, LCT.fin_res, LCT.fin_perc_ad, BC1.final_ad_target, LCT.lcp, 2023)
-
+    LCT = model.LCT(model.cvdfdict_all['FY2023_CV'], model.sourcedf_all['FY2023_source'], BC1.final_ad_target, BC1.final_ad_targ_perstud, 2023)
+    BC2 = model.baseCalc2(model.sourcedf_all['FY2023_source'], model.tierdict_all['FY2023_tier'], LCT.adj_base_fund_min, LCT.fin_adj_lct, LCT.fin_res, LCT.fin_perc_ad, BC1.final_ad_target, LCT.lcp, 2023, LCT.bfm)
+     
+    
     global combined
     combined = model.combine(BC1_base, BC1, BC2_base, BC2, CI_base, CI, PSI_base, PSI, AI_base, AI, LCT_base, LCT)
     
