@@ -59,14 +59,14 @@ from scipy.optimize import minimize_scalar
 import os
     
 # Set paths
-absolutePath = os.path.dirname(os.path.realpath('__file__'))
-FileFolderPath = r'..\Data\CleanData\RawData\EBFCalcWorkbooks'
-FileFolderPath = os.path.join(absolutePath, FileFolderPath)
-SaveFolderPath = r'..\Information'
-SaveFolderPath = os.path.join(absolutePath, SaveFolderPath)
+# absolutePath = os.path.dirname(os.path.realpath('__file__'))
+# FileFolderPath = r'..\..\Data\CleanData\RawData\EBFCalcWorkbooks'
+# FileFolderPath = os.path.join(absolutePath, FileFolderPath)
+# SaveFolderPath = r'..\Information'
+# SaveFolderPath = os.path.join(absolutePath, SaveFolderPath)
 
-#FileFolderPath = r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Data\RawData\EBFCalcWorkbooks"
-#SaveFolderPath = r"C:\Users\New Hire\Documents\GitHub2\ebfsimulator\Information"
+FileFolderPath = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\RawData\EBFCalcWorkbooks"
+SaveFolderPath = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Information"
 
 # Looping through the years (YY)
 
@@ -237,7 +237,7 @@ for FY in [24]:
     # Set the New Appropriation Allocation
     #**************************************
     
-    Naa = 500000000 # Set at the Minumum Funding Level ($350,000,000), 
+    Naa = 350_000_000 # Set at the Minumum Funding Level ($350,000,000), 
                     # $50 million goes to the Property Tax Relief Grant the 
                     # rest goes to the EBF grant.
                     
