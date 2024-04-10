@@ -13,17 +13,16 @@ pd.options.display.float_format = '{:.2f}'.format
 # Load the Excel file
 # Will need to change path for each year, for now. Might automate later, if
 #   necessary
-file_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY19-EBF-Full-Calc-Revised.xlsx"
-save_path = r"/Users/manuelmendez/Desktop/University of Chicago/4th Quarter/DSI Data Fellowship/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY19"
+file_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/RawData/EBFCalcWorkbooks/FY-24-Evidence-Based-Funding-Full-Calc.xlsx"
+save_path = r"C:/Users/Micaelan Valesky/Documents/ebfStuff/repos/ebfsimulator/Data/CleanData/Inputs/DistrictLevel/ILFY24"
 
-
+#TODO: get rid of total columns in PSI and LCT rips, rerun this again
 ##################### IMPORTANT NOTE ########################################
 # You will receive a prompt in the console to input the year of the data
 # you're extracting. Please type the year in four-digit, 20XX format,
 # then press enter.
 
 year = input('What is the fiscal year associated with the data you are extracting?\nEnter as 20XX format.\n')
-stryeartrunc = year[-2:]
 year = int(year)
 
 #year = 2022
@@ -39,26 +38,26 @@ year = int(year)
 # WILL NEED TO KEEP AN EYE ON SKIPROWS AND NROWS ACROSS YEARS, LOOK FOR
 #   CHANGES
 excel_data_loc = {
-    "protoschool" : ((2, 2, 3),["prototypical_school", "ideal_size"]),
-    "avgsalary"   : ((2, 7, 4),["grade", "core_teacher", "guidance_counselor", "social_worker",
+    "protoschool" : (('Control Variables', 2, 3),["prototypical_school", "ideal_size"]),
+    "avgsalary"   : (('Control Variables', 7, 4),["grade", "core_teacher", "guidance_counselor", "social_worker",
                             "school_psychologist", "librarian_mediaspecialist", "school_nurse",
                             "principal", "assistant_principal"]),
-    "assumedsalary" : ((2, 13, 4),["grade", "school_site_staff", "noninstruction_assistant"] ),
-    "CIclasssize" : ((2, 20, 3),["grade", "li", "nonli"]),
-    "CIinvestments" : ((2, 26, 4),["grade", "specialists_per_of_coreteachers", "instructional_facilitators",
+    "assumedsalary" : (('Control Variables', 13, 4),["grade", "school_site_staff", "noninstruction_assistant"] ),
+    "CIclasssize" : (('Control Variables', 20, 3),["grade", "li", "nonli"]),
+    "CIinvestments" : (('Control Variables', 26, 4),["grade", "specialists_per_of_coreteachers", "instructional_facilitators",
                                   "core_intervention_teacher", "guidance_counselor", "nurse", "supervisory_aide",
                                   "librarian", "librarian_aide", "principal", "assistant_principal", "school_site_staff"]),
-    "CIsubsalary" : ((2, 32, 4),["subtype", "daily_salary"]),
-    "PSIperstudent" : ((2, 41, 4),["grade", "gifted", "professional_development", "instructional_material",
+    "CIsubsalary" : (('Control Variables', 32, 4),["subtype", "daily_salary"]),
+    "PSIperstudent" : (('Control Variables', 41, 4),["grade", "gifted", "professional_development", "instructional_material",
                                        "assessments", "tech", "student_activities"]),
-    "PSIcentralserv" : ((2, 47, 3),["grade", "maint_ops", "central_office", "employee_benefits",
+    "PSIcentralserv" : (('Control Variables', 47, 3),["grade", "maint_ops", "central_office", "employee_benefits",
                                            "employee_benefits_central", "employee_benefits_maint_ops"]),
-    "AIlowincome" : ((2, 56, 4),["grade", "intervention_teacher", "pupil_support",
+    "AIlowincome" : (('Control Variables', 56, 4),["grade", "intervention_teacher", "pupil_support",
                                          "extended_day_teacher", "summerschool_teacher"]),
-    "AIenglearn" : ((2, 63, 4),["grade", "intervention_teacher", "pupil_support",
+    "AIenglearn" : (('Control Variables', 63, 4),["grade", "intervention_teacher", "pupil_support",
                                          "extended_day_teacher", "summerschool_teacher",
                                          "english_learner_core_teacher"]),
-    "AIsped" : ((2, 70, 4),["grade", "sped_core_teacher", "instructional_assistant", "pyschologist"])}
+    "AIsped" : (('Control Variables', 70, 4),["grade", "sped_core_teacher", "instructional_assistant", "pyschologist"])}
 
 cv_dict = {}
 
@@ -73,6 +72,26 @@ for name, params in excel_data_loc.items():
     tmpdf.columns = col_names
     
     cv_dict[name] = tmpdf
+
+
+tier_data_loc = {
+    'targetRatios' : (('Base Calc', 'AA:AD', 4, 1), ['Tier1', 'Tier2', 'Tier3', 'Tier4']),
+    'maxTierFundPerStud' : (('Base Calc', 'AG:AK', 3, 1), ['Tier1', 'Tier2', 'Tier2FIN', 'Tier3', 'Tier4']),
+    'fundAllocRate' : (('Base Calc', 'AM:AP', 4, 1), ['Tier1', 'Tier2', 'Tier3', 'Tier4'])
+    }    
+
+tier_dict = {}
+
+for name, params in tier_data_loc.items():
+    (sheet_name, usecols, skiprows, nrows), col_names = params
+    num_cols = len(col_names)
+    tmpdf = pd.read_excel(file_path,
+                          sheet_name=sheet_name,
+                          skiprows=skiprows,
+                          nrows=nrows,
+                          usecols=usecols)
+    tmpdf.columns=col_names
+    tier_dict[name] = tmpdf
     
 
 # this
@@ -89,14 +108,31 @@ dictOfDfs = {}
 
 ## LOCAL CAPACITY TARGET columns that are not calculated ####################
 lct_raw = pd.read_excel(file_path, sheet_name='Local Capacity Target', skiprows=4)
-lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
+if year == 2024:
+    lct_clean = lct_raw[['District ID', '2022 CPPRT', 'FY 17 SGSA']]
+    lct_clean = lct_clean.rename(columns={'District ID':'distid', '2022 CPPRT':'CPPRT', 'FY 17 SGSA':'FY17SGSA'})
+else:
+    lct_clean = lct_raw[['District ID', 'CPPRT', 'FY 17 SGSA']]
+    lct_clean = lct_clean.rename(columns={'District ID':'distid', 'FY 17 SGSA':'FY17SGSA'})
+#drop total rows
+lct_clean = lct_clean[pd.isna(lct_clean['distid']) == False]
 dictOfDfs['LCT_clean'] = lct_clean
 
 ## PER STUDENT INVESTMENT column that is not calculated #####################
-prevyear1 = year-1
-psi_raw = pd.read_escel(file_path, sheet_name='Per Student Investments', skiprows=5)
-adequacy90 = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
-dictOfDfs['PSI_adequacy<90'] = adequacy90
+if year != 2018:
+    prevyear1 = year-1
+    prevyear1 = str(prevyear1)
+    stryeartrunc = prevyear1[-2:]
+    psi_raw = pd.read_excel(file_path, sheet_name='Per Student Investments', skiprows=5)
+    if (year == 2023) | (year == 2022) | (year==2024):
+        techFundBonus = psi_raw[['District ID', f'1 = FY {stryeartrunc} % of Adequacy < 90%']]
+        techFundBonus = techFundBonus.rename(columns={'District ID':'distid'})
+    else:
+        techFundBonus = psi_raw[['District ID', f'1 = Tier 1 or 2 in FY {stryeartrunc}']]
+        techFundBonus = techFundBonus.rename(columns={'District ID':'distid'})
+    #drop total rows
+    techFundBonus = techFundBonus[pd.isna(techFundBonus['distid']) == False]
+    dictOfDfs['PSI_techFundBonus'] = techFundBonus
 
 ## ENROLL-ALL ###############################################################
 
@@ -107,8 +143,8 @@ enroll_all_raw = pd.read_excel(file_path, sheet_name='ENROLL-ALL', skiprows=4, u
 enroll_all_raw = enroll_all_raw.drop([len(enroll_all_raw)-1])
 
 # fy22 has extra blank, but named, columns
-if 'fy2022' in file_path:
-    enroll_all_raw = enroll_all_raw.iloc[:,0:-3]
+# if 'fy2022' in file_path:
+#     enroll_all_raw = enroll_all_raw.iloc[:,0:-3]
 
 # New column names
 new_names = [
@@ -285,7 +321,15 @@ adjusted_eav_clean = pd.read_excel(file_path, sheet_name="ADJUSTED_EAV", skiprow
 years = [year-5, year-4, year-3, year-2, year-1]
 
 #TODO: CHECK THIS SECTION IN YEARS BEFORE 2022 TO SEE WHAT COL NAMES ARE
-if year == 2023:
+if year == 2024:
+    new_names = [
+    "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
+    f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", "change_2021v2020",
+    "decrease_10per_or_greater", "step1_adjusted", "step2_ptell", "eav_selected", "step3_adjusted_forebf",
+    "final_eav"
+    ]
+
+elif year == 2023:
     new_names = [
     "distid", "distname", "delete3", f"adjeav_fy{years[4]}", "previousyear_eav", "delete6", f"realeav_{years[0]}",
     f"realeav_{years[1]}", f"realeav_{years[2]}", "delete10", "average_adj_eav_condtest1", "delete12", "change_2020v2019",
@@ -398,7 +442,7 @@ dictOfDfs["ptell_eav_clean"] = ptell_eav_clean
 
 if year > 2018: # 2018 doesnt have this sheet
 
-    # Read data from the "FY 21 BFM" sheet, skipping the first 5 rows and reading only 927 rows
+    # Read data from the "FY 21 BFM" sheet, skipping the first 5 rows
     yearstr = str(year-1)
     bfm_prevYear_clean = pd.read_excel(file_path, sheet_name=f"FY {yearstr[2:]} BFM", skiprows=5)
 
@@ -420,6 +464,8 @@ if year > 2018: # 2018 doesnt have this sheet
         vlookup_df = pd.read_excel(file_path, sheet_name='Base Calc', skiprows=10)
         df1 = df1.merge(vlookup_df[['District ID', 'Organization Type']], on='District ID', how='left')
         bfm_prevYear_clean = pd.concat([df1, df2], axis=1)
+        #remove total rows... for some reason, there are three now?
+        bfm_prevYear_clean = bfm_prevYear_clean[pd.isna(bfm_prevYear_clean['District ID']) == False]
 
     elif year == 2019:
         bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 5'],
@@ -427,6 +473,10 @@ if year > 2018: # 2018 doesnt have this sheet
         # 2019 doesnt have Org Type so we will add it
         vlookup_df = pd.read_excel(file_path, sheet_name='Base Calc', skiprows=10)
         bfm_prevYear_clean = bfm_prevYear_clean.merge(vlookup_df[['District ID', 'Organization Type']], on='District ID', how='left')
+    
+    elif year == 2024:
+        bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6'],
+                                                        axis = 1)
 
     else:
         bfm_prevYear_clean = bfm_prevYear_clean.drop(columns=['Unnamed: 6',
@@ -436,7 +486,13 @@ if year > 2018: # 2018 doesnt have this sheet
     years = year-1
     # New column names
     #TODO: CHECK THIS SECTION IN OLDER YEARS
-    if year == 2023:
+    if year == 2024:
+        new_names = [
+            "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
+            f"ebf_corrections_fy{years}", f"total_bfm_fy{years}"
+        ]        
+    
+    elif year == 2023:
         new_names = [
             "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
             f"ebf_corrections_fy{years}", f"total_bfm_fy{years}", "orgtype"
@@ -451,7 +507,7 @@ if year > 2018: # 2018 doesnt have this sheet
     elif year == 2020:
         new_names = [
             "distid", "distname", f"final_tierfunding_fy{years}", f"bfm_fy{years}_hh", f"fy{years}_prop_tax_relief",
-            "fy_18_supplemental", "fy_19_supplemental" f"total_bfm_fy{years}", "orgtype", f"fy{years}_tot_state_contribution_correction"
+            "fy_18_supplemental", "fy_19_supplemental", f"total_bfm_fy{years}", "orgtype"#, f"fy{years}_tot_state_contribution_correction"
         ]
 
     elif year == 2019:
@@ -483,3 +539,7 @@ if x == 'y':
         df = cv_dict[key]
         #print(key)
         df.to_csv(f"{save_path}/FY{str(year)}_{key}_controlvariable.csv", index=False)
+        
+    for key in tier_dict.keys():
+        df = tier_dict[key]
+        df.to_csv(f"{save_path}/FY{str(year)}_{key}_tier.csv", index=False)

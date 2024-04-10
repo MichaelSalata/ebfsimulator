@@ -15,14 +15,9 @@ from scipy.stats import norm
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
-# <<<<<<< HEAD
-# >>>>>>> perStudInvest
-#path = r"C:\Users\Micaelan Valesky\Documents\ebfStuff\repos\ebfsimulator\Data\CleanData\Inputs\DistrictLevel"
 absolutePath = os.path.dirname(os.path.realpath('__file__'))
 relPath = r'..\Data\CleanData\Inputs\DistrictLevel'
 path = os.path.join(absolutePath, relPath)
-# <<<<<<< HEAD
-# >>>>>>> perStudInvest
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
@@ -44,7 +39,9 @@ folders = os.listdir(path)
 # CI_base = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_base.SubTCDfte, AI_base.IAfte_sp.loc[:,'count_FTE'])
 # PSI_base = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost, 2023)
 # BC1_base = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost,PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
-# LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud)
+# LCT_base = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2023)
+# BC2_base = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_base.bfm, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2023)
+
 
 # MAKE DICTIONARIES OF DATA
 cvdfdict_all = {}
@@ -78,15 +75,18 @@ for folder in folders:
     rootkey = f'FY20{year}_source'
    
     for file in files:
+        #print(file)
         #read in only source data files
-        if "clean" in file:
+        if ("clean" in file) | ('techFund' in file):
             df = pd.read_csv(f"{path}\{folder}\{file}")
             #trim file title
             keyname = file.removesuffix('_clean.csv')
+            keyname = keyname.removesuffix('.csv')
             keyname = keyname.removeprefix(f'FY20{year}_')
             if "il_" in keyname:
                 keyname = keyname.removeprefix(f"il_fy{year}_")
             #sort by ID
+            
             df = df.sort_values(by='distid', ignore_index=True)
             #make dict for big dictionary
             
@@ -95,15 +95,38 @@ for folder in folders:
             #slap that dict in a dict
             
         sourcedf_all[rootkey] = tempdict
+
+# make a dictionary of tier funding-related variables
+tierdict_all = {}
+for folder in folders:
+    tempdict = {}
+    files = os.listdir(f'{path}\{folder}')
+    year = folder[4:6]
+    rootkey = f'FY20{year}_tier'
+    for file in files:
+    #read in tier files
+        if "tier" in file:
+            df = pd.read_csv(f"{path}\{folder}\{file}")
+            #trim file title
+            keyname = file.removesuffix('_tier.csv')
+            keyname = keyname.removeprefix(f'FY20{year}_')
+            keyname = f"{keyname}"
+            #slap that in a dict, then put that dict in a dict
+            
+            tempdict[keyname] = df
+            
+        tierdict_all[rootkey] = tempdict
+#TODO: incorporate funding allocation calculations, 'cause Chris
+# pointed out a flaw and now I have more work to do
         
 #adding "1 = FY 22 % of Adequacy < 90%" column from PSI
 relPath = r"..\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
 path = os.path.join(absolutePath, relPath)
-sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(path,
-                                                             sheet_name='Per Student Investments',
-                                                             skiprows=5,
-                                                             usecols="A,BM")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid',
-                                                                                                                             '1 = FY 22 % of Adequacy < 90%' : 'adequacy<90'})
+# sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(path,
+#                                                              sheet_name='Per Student Investments',
+#                                                              skiprows=5,
+#                                                              usecols="A,BM")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid',
+#                                                                                                                             '1 = FY 22 % of Adequacy < 90%' : 'adequacy<90'})
 
 class controlvar():
     
@@ -254,7 +277,11 @@ class controlvar():
         self.AIlowincome = {'intervention' : cvdf['AIlowincomeCV'].iloc[0,1],
                             'pupil_support' : cvdf['AIlowincomeCV'].iloc[0,2],
                             'ext_day' : cvdf['AIlowincomeCV'].iloc[0,3],
-                            'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4]}
+                            'summer_sch' : cvdf['AIlowincomeCV'].iloc[0,4],
+                            'inter_pupsup_conpov_1' : 115,
+                            'inter_pupsup_conpov_2' : 105,
+                            'extday_sumsch_conpov_1' : 110,
+                            'extday_sumsch_conpov_2' : 101}
         
         self.AIenglearn = {'intervention' : cvdf['AIenglearnCV'].iloc[0,1],
                            'pupil_support' : cvdf['AIenglearnCV'].iloc[0,2],
@@ -320,35 +347,11 @@ class coreInvestments():
     def __init__(self, cvobject, sourceData, AIsubTCD, AIfteIA):
         self.cv = cvobject
         self.source = sourceData
-        self.CTfte = 99
-        self.CTcost = 99
-        self.SPfte = 00
-        self.SPcost = 99
-        self.IFfte = 99
-        self.IFcost = 99
-        self.TUTfte = 99
-        self.TUTcost = 99
-        self.Nurfte = 99
-        self.Nurcost = 99
-        self.GCfte = 99
-        self.GCcost = 99
-        self.SuAfte = 99
-        self.SuAcost = 99
-        self.Libfte = 99
-        self.Libcost = 99
-        self.LibAfte = 99
-        self.LibAcost = 99
-        self.Prinfte = 99
-        self.Princost = 99
-        self.APfte = 99
-        self.APcost = 99
-        self.SSSfte = 99
-        self.SSScost = 99
+
         # FTE for special population "teacher" positions
-        self.CIsubTCDfte = pd.Series(AIsubTCD,name='spec_pop_teach_fte')
+        self.CIsubTCDfte = AIsubTCD
         self.CIIAfte = AIfteIA
-        self.CIteachfte = 99
-        self.Subcost = 99
+
         # will need to add attributes for FTE CI "teacher" positions,
         # FTE special population "teacher" positions, FTE for instructional assistant positions,
         # Substitute Teacher cost, Total Cost, and Total Salary Cost
@@ -486,8 +489,7 @@ class coreInvestments():
         self.SSScost = fteStaffCost(self.SSSfte, self.cv.SSSassumedsalary,
                                     'SchoolSiteStaffCost')
         
-        #TODO: remember to come back to the FTE for core investment
-        #   special population teacher positions -> requires additional investments calc
+
         # FTE for Core Investment "Teacher" Positions
         self.CIteachfte = pd.Series(np.sum([self.CTfte['k_3'].loc[:,'k_3'],
                             self.CTfte['4_8'].loc[:,'4_8'],
@@ -525,7 +527,7 @@ class coreInvestments():
         self.tot_sal_cost_nosub = pd.Series(self.tot_cost - self.Subcost,
                                             name='total_cost_no_sub')
         
-        #merge dist id and dist name to attributes
+        # #merge dist id and dist name to attributes
         attributes = vars(self)
         #TODO: add years to distDescriptors based on dict key for set
         #   undergoing calculation
@@ -541,9 +543,61 @@ class coreInvestments():
                                                   right_index=True)
             elif key != 'cv' and key != 'source':# and key != 'CIsubTCDfte' and key != 'CIIAfte':
                 attributes[key] = pd.merge(distDescriptors,
-                                           attributes[key],
+                                            attributes[key],
                                             left_index=True,
                                             right_index=True)
+                
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
+        
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                if key in ['CIIAfte','CTcost']:
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+                    
+        self.df_full = df_full.copy()
+        # tomerge = []
+        # for key in attributes.keys():
+        #     if key in ('cv','source'):
+        #         continue
+        #     if type(attributes[key]) is dict:
+        #         for i in attributes[key].keys():
+        #             colname = list(attributes[key][i].columns)
+        #             newcolname = f'{key}_{colname[0]}'
+        #             attributes[key][i] = attributes[key][i].rename(columns={f'{colname}' : newcolname})
+        #             tomerge.append(attributes[key][i])
+        #             # attributes[key][i] = pd.merge(distDescriptors,
+        #             #                               attributes[key][i],
+        #             #                               left_index=True,
+        #             #                               right_index=True)
+        #             #attributes[key][i] = attributes[key][i].rename(columns={f'{collist[-1]}' : newcolname})
+        #     elif key != 'cv' and key != 'source':# and key != 'CIsubTCDfte' and key != 'CIIAfte':
+        #         tomerge.append(attributes[key])
+        #         #     attributes[key] = pd.merge(distDescriptors,
+        #     #                                 attributes[key],
+        #     #                                 left_index=True,
+        #     #                                 right_index=True)
 
     
 
@@ -559,39 +613,15 @@ class coreInvestments():
 
 class additionalInvestments():
     
-    def __init__(self, cvdf_object, sourcedf):
+    def __init__(self, cvdf_object, sourcedf, concentrated_poverty=False):
         #getcontext().prec = 5
         self.cv = cvdf_object
         self.source = sourcedf
         self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
         self.li_enroll = pd.concat([self.source['enroll_li']['dhs_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
         self.el_enroll = pd.concat([self.source['enroll_el']['el_final'], self.source['enroll_li'].loc[:,'distid':'distname']], axis=1)
-        self.INTERfte_li = 99
-        self.INTERcost_li = 99
-        self.PupSupfte_li = 99
-        self.PupSupcost_li = 99
-        self.EXTfte_li = 99
-        self.EXTcost_li = 99
-        self.SUMMERfte_li = 99
-        self.SUMMERcost_li = 99
-        self.INTERfte_el = 99
-        self.INTERcost_el = 99
-        self.PupSupfte_el = 99
-        self.PupSupcost_el = 99
-        self.EXTfte_el = 99
-        self.EXTcost_el = 99
-        self.SUMMERfte_el = 99
-        self.SUMMERcost_el = 99
-        self.CTfte_el = 99
-        self.CTcost_el = 99
-        self.SPedfte_sp = 99
-        self.SPedcost_sp = 99
-        self.IAfte_sp = 99
-        self.IAcost_sp = 99
-        self.Psychfte_sp = 99
-        self.Psychcost_sp = 99
-        self.tot_cost = 99
-        self.SubTCDfte = 99
+
+        self.con_pov = concentrated_poverty
         
         #Define function for FTE calc
         # There is a difference in precision between Python and Excel that is,
@@ -609,6 +639,69 @@ class additionalInvestments():
         #     return result
         
         # fiddle with this : abs diff from excel = 15947
+        def conpov_FTE_ratio(dhs_final, tot_ase, teach_type):
+            """
+            Identify schools in each poverty bin.
+
+            Parameters
+            ----------
+            dhs_final : 
+                DESCRIPTION.
+            tot_ase : TYPE
+                DESCRIPTION.
+            teach_type: str
+                can be "intervention", 'pupil_support', 'extended_day',
+                or 'summer_school'
+
+            Returns
+            -------
+            None.
+
+            """
+            
+            proportion = pd.Series(dhs_final / tot_ase, name='prop_level_LI')
+            # 0 = low income proportion less than 40%, keep orig LI element ratios
+            # 1 = intervention teacher, pupil support teacher 1:115 ; ext_day
+            #   and sum_sch teachers 1:110
+            # 2 = intervention and pupil support 1:105 ; ext_day and sum_sch
+            #   1:101
+            less40_inter = self.cv.AIlowincome['intervention']
+            less40_extday = self.cv.AIlowincome['ext_day']
+            
+            btw4065_inter = self.cv.AIlowincome['inter_pupsup_conpov_1']
+            btw4065_extday = self.cv.AIlowincome['extday_sumsch_conpov_1']
+            
+            abv65_inter = self.cv.AIlowincome['inter_pupsup_conpov_2']
+            abv65_extday = self.cv.AIlowincome['extday_sumsch_conpov_2']
+            
+            def pov_threshold_interpupsup(x):
+                if x < 0.4:
+                    x = less40_inter
+                elif (x >= 0.4) & (x < 0.65):
+                    x = btw4065_inter
+                else:
+                    x = abv65_inter
+                return x
+            
+            def pov_threshold_extdaysumsch(x):
+                if x < 0.4:
+                    x = less40_extday
+                elif (x >= 0.4) & (x < 0.65):
+                    x = btw4065_extday
+                else:
+                    x = abv65_extday
+                return x
+            
+            if (teach_type == 'intervention') | (teach_type == 'pupil_support'):
+                pov_FTE = proportion.apply(pov_threshold_interpupsup)
+            elif (teach_type == 'extended_day') | (teach_type == 'summer_school'):
+                pov_FTE = proportion.apply(pov_threshold_extdaysumsch)
+
+            
+            return pov_FTE
+        
+        
+        
         def FTEcalc(enroll_attrib, control_studtofte):
             
             result = pd.Series(np.floor(np.float32((enroll_attrib.iloc[:,0] / control_studtofte))*100)/100)
@@ -616,23 +709,7 @@ class additionalInvestments():
             result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
             return result
         
-        # original, no float modification : abs diff from excel = 19883
-        # def FTEcalc(enroll_attrib, control_studtofte):
-            
-        #     result = np.floor((enroll_attrib.iloc[:,0] / control_studtofte)*100)/100
-        #     result = result.rename('count_FTE')
-        #     result = pd.concat([result, enroll_attrib.iloc[:,1:]], axis=1)
-        #     return result
         
-        #closest? abs diff from excel = 15956
-        #Define function for total cost of FTE calculation
-        # def Costcalc(fteResult, salary):
-        #     result = pd.Series(np.floor(np.round((fteResult.loc[:,'count_FTE'] * salary['sub_k_12']), decimals=20)*100)/100)
-        #     result = result.rename('cost_FTE')
-        #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
-        #     return result
-        
-        #fiddle with this : abs diff from excel = 15947
         def Costcalc(fteResult, salary):
             result = pd.Series(np.float32((fteResult.loc[:,'count_FTE'] * salary['sub_k_12'])*100/100))
             result = result.rename('cost_FTE')
@@ -647,23 +724,44 @@ class additionalInvestments():
         #     result = pd.concat([result, fteResult.iloc[:,1:]], axis=1)
         #     return result
         
-        # Intervention Teacher FTE (Low Income)
-        self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+        if self.con_pov == True:
+            # make FTE arrays
+            print(self.con_pov)
+            intpupFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'intervention')
+            extsumFTE = conpov_FTE_ratio(self.li_enroll['dhs_final'], self.tot_ase['tot_ase'], 'extended_day')
+            
+            # run FTE calcs with adjusted conpov ratios
+            # Intervention Teacher
+            self.INTERfte_li = FTEcalc(self.li_enroll, intpupFTE)
+            # Pupil Support Staff
+            self.PupSupfte_li = FTEcalc(self.li_enroll, intpupFTE)
+            # Extended Day Teacher
+            self.EXTfte_li = FTEcalc(self.li_enroll, extsumFTE)
+            # Summer School Teacher
+            self.SUMMERfte_li = FTEcalc(self.li_enroll, extsumFTE)
+        else:
+            print(self.con_pov)
+            # Intervention Teacher FTE (Low Income)
+            self.INTERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['intervention'])
+            # Pupil Support Staff FTE (Low Income)
+            self.PupSupfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['pupil_support'])
+            # Extended Day Teacher FTE (low income)
+            self.EXTfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['ext_day'])
+            # FTE Summer School Teacher (low income)
+            self.SUMMERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['summer_sch'])
+            
+            
+            
+            
         # Intervention Teacher Cost
         self.INTERcost_li = Costcalc(self.INTERfte_li, self.cv.CTavgsalary)
         
-        # Pupil Support Staff FTE (Low Income)
-        self.PupSupfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['pupil_support'])
         # Pupil Support Staff Cost
         self.PupSupcost_li = Costcalc(self.PupSupfte_li, self.cv.CTavgsalary)
         
-        # Extended Day Teacher FTE (low income)
-        self.EXTfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['ext_day'])
         # Extended Day Teacher Cost (low income)
         self.EXTcost_li = Costcalc(self.EXTfte_li, self.cv.CTavgsalary)
         
-        # FTE Summer School Teacher (low income)
-        self.SUMMERfte_li = FTEcalc(self.li_enroll, self.cv.AIlowincome['summer_sch'])
         # Summer School Teacher Cost (low income)
         self.SUMMERcost_li = Costcalc(self.SUMMERfte_li, self.cv.CTavgsalary)
         
@@ -708,7 +806,7 @@ class additionalInvestments():
         self.Psychcost_sp = Costcalc(self.Psychfte_sp, self.cv.Psychavgsalary)
         
         # TOTAL COST
-        self.tot_cost = np.sum([self.Psychcost_sp.loc[:,'cost_FTE'],
+        self.tot_cost = pd.DataFrame(np.sum([self.Psychcost_sp.loc[:,'cost_FTE'],
                                self.IAcost_sp.loc[:,'cost_FTE'],
                                self.SPedcost_sp.loc[:,'cost_FTE'],
                                self.CTcost_el.loc[:,'cost_FTE'],
@@ -720,17 +818,20 @@ class additionalInvestments():
                                self.EXTcost_li.loc[:,'cost_FTE'],
                                self.PupSupcost_li.loc[:,'cost_FTE'],
                                self.INTERcost_li.loc[:,'cost_FTE']],
-                               axis=0)
+                               axis=0), columns=['tot_cost'])
+        self.tot_cost = pd.concat([self.tot_cost, self.source['enroll_all'].loc[:,'distid':'distname']],axis=1)
         
         # FTE for Substitute Teacher Cost Determination "Teacher Salary"
-        self.SubTCDfte = np.sum([self.SPedfte_sp.loc[:,'count_FTE'],
+        self.SubTCDfte = pd.DataFrame(np.sum([self.SPedfte_sp.loc[:,'count_FTE'],
                                   self.CTfte_el.loc[:,'count_FTE'],
                                   self.SUMMERfte_el.loc[:,'count_FTE'],
                                   self.EXTfte_el.loc[:,'count_FTE'],
                                   self.INTERfte_el.loc[:,'count_FTE'],
                                   self.SUMMERfte_li.loc[:,'count_FTE'],
                                   self.EXTfte_li.loc[:,'count_FTE'],
-                                  self.INTERfte_li.loc[:,'count_FTE']], axis=0)
+                                  self.INTERfte_li.loc[:,'count_FTE']], axis=0),
+                                      columns=['SubTCDfte'])
+        self.SubTCDfte = pd.concat([self.SubTCDfte, self.source['enroll_all'].loc[:,'distid':'distname']],axis=1)
         
         #TODO: do some testing to take a closer look at total costs
         # that are off by like 1.4k (e.g., Lyons, index 135)
@@ -744,6 +845,43 @@ class additionalInvestments():
         #         continue
         #     elif ('fte_' in key) | ('cost_' in key):
         #         self.probdict[key] = self.attributes[key].iloc[135,:]
+        
+        
+        attributes = vars(self)
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
+        
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                #if key in ['tot_cost','SubTCDfte']:
+                df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            
+                    
+        self.df_full = df_full.copy()
+        self.df_full = self.df_full.rename(columns={'tot_cost_tot_cost':'tot_cost',
+                                                    'tot_ase_tot_ase':'tot_ase',
+                                                    'SubTCDfte_SubTCDfte':'SubTCDfte'})
         
 
 class perStudInvest():
@@ -784,11 +922,13 @@ class perStudInvest():
         self.source = sourcedf
         
         # some years have this adequacy column that affects compTech costs
-        if year == 2023:
-            self.adequacy90 = self.source['adequacy<90']
+        #TODO: UPDATE THIS TO REFLECT TECH FUNDING BONUS IN ALL YEARS BUT 2018
+        if year != 2018:
+            self.techFundBonus = self.source['PSI_techFundBonus']
         
         self.tot_sal_cost_nosub = CItotsalcost_nosub
         self.tot_sp_pop_salary_cost = AItotcost
+        self.tot_sp_pop_salary_cost = self.tot_sp_pop_salary_cost.rename("total_special_pop_salary_cost")
         self.tot_ase = pd.concat([self.source['enroll_all']['tot_ase'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
         self.pk_5_enroll = pd.concat([self.source['enroll_all']['enroll_school_elem_pk_5'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
         self.k_5_enroll = pd.concat([self.source['enroll_all']['enroll_school_elem_k_5'], self.source['enroll_all'].loc[:,'distid':'distname']], axis=1)
@@ -815,10 +955,10 @@ class perStudInvest():
             enrollList = ['pk_5', '6_8', '9_12']
             enroll = [self.pk_5_enroll, self.mid_6_8_enroll, self.hs_9_12_enroll]
             
-            if year == 2023:
+            if year != 2018:
                 # get indices of 1s and 0s
-                index1 = [index for index,value in enumerate(self.adequacy90.loc[:,'adequacy<90']) if value == 1]
-                index0 = [index for index,value in enumerate(self.adequacy90.loc[:,'adequacy<90']) if value == 0]
+                index1 = [index for index,value in enumerate(self.techFundBonus.iloc[:,1]) if value == 1]
+                index0 = [index for index,value in enumerate(self.techFundBonus.iloc[:,1]) if value == 0]
                 
                 tempdict = {}
                 for idx, elem in enumerate(enrollList):
@@ -851,7 +991,24 @@ class perStudInvest():
                                       tempdict['9_12'].loc[:,'tech_9_12_cost'],
                                       total,
                                       enroll[0].iloc[:,1:]],axis=1)
-                    
+            elif year == 2018:
+                tempdict = {}
+                for idx,elem in enumerate(enrollList):
+                    temp = pd.Series(np.floor((enroll[idx].loc[:,f'enroll_school_{grade[idx]}_{elem}'] * self.cv.PSItech[f'{grade[idx]}']) *
+                                           100) / 100, name=f'tech_{elem}_cost')
+                    tempdict[f'{elem}'] = pd.concat([enroll[idx].iloc[:,1:], temp])
+                
+                total = pd.Series(np.sum([tempdict['pk_5'].loc[:,'tech_pk_5_cost'],
+                                          tempdict['6_8'].loc[:,'tech_6_8_cost'],
+                                          tempdict['9_12'].loc[:,'tech_9_12_cost']],axis=0),
+                                  name='tot_cost_compTech')
+                allCosts = pd.concat([tempdict['pk_5'].loc[:,'tech_pk_5_cost'],
+                                      tempdict['6_8'].loc[:,'tech_6_8_cost'],
+                                      tempdict['9_12'].loc[:,'tech_9_12_cost'],
+                                      total,
+                                      enroll[0].iloc[:,1:]],axis=1)
+                
+                
             return allCosts
         
         self.tech = tech(year)
@@ -915,11 +1072,46 @@ class perStudInvest():
         self.tot_cost_nocwi = pd.Series(self.tot_cost-self.tot_cost_cwi,
                                         name='tot_cost_not_subject_cwi')
         
-        self.totalCosts = pd.concat([self.tot_cost,
-                                      self.tot_cost_cwi,
-                                      self.tot_cost_nocwi,
-                                      self.pk_5_enroll.iloc[:,1:]],
-                                    axis=1)
+        # self.totalCosts = pd.concat([self.tot_cost,
+        #                               self.tot_cost_cwi,
+        #                               self.tot_cost_nocwi,
+        #                               self.pk_5_enroll.iloc[:,1:]],
+        #                             axis=1)
+        
+        attributes = vars(self)
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
+        
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                #assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                #if key in ['tot_cost','SubTCDfte']:
+                #df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    #assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == pd.core.frame.Series:
+                df_full = pd.merge(df_full, to_add, left_index=True, right_index=True, how='left')
+            
+                    
+        self.df_full = df_full.copy()
         
 
 class baseCalc1():
@@ -929,7 +1121,9 @@ class baseCalc1():
         self.cv = cvdf_object
         self.source = sourcedata
         self.CItot = CItot
+        self.CItot = self.CItot.rename('tot_CI_cost')
         self.AItot = AItot
+        self.AItot = self.AItot.rename('tot_AI_cost')
         self.PSItot_cwi = PSItotcwi
         self.PSItot_nocwi = PSItotnocwi
         self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
@@ -957,12 +1151,47 @@ class baseCalc1():
                                                          self.enrollment.loc[:,'tot_ase']) *
                                                         100) / 100, name="final_adequacy_targ_per_student")
         
-        self.allAdequacy = pd.concat([self.ad_target,
-                                      self.reg_factor,
-                                      self.final_ad_target,
-                                      self.final_ad_targ_perstud,
-                                      self.enrollment.iloc[:,1:]],
-                                     axis=1)
+        # self.allAdequacy = pd.concat([self.ad_target,
+        #                               self.reg_factor,
+        #                               self.final_ad_target,
+        #                               self.final_ad_targ_perstud,
+        #                               self.enrollment.iloc[:,1:]],
+        #                              axis=1)
+        
+        attributes = vars(self)
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source','enrollment']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
+        
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source','enrollment']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                #assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                #if key in ['tot_cost','SubTCDfte']:
+                #df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    #assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == pd.core.frame.Series:
+                df_full = pd.merge(df_full, to_add, left_index=True, right_index=True, how='left')
+            
+                    
+        self.df_full = df_full.copy()
 
 class LCT():
     
@@ -973,9 +1202,11 @@ class LCT():
         self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
                                      self.source['enroll_all'].loc[:,'distid':'orgtype']],
                                      axis=1)
-        self.adj_eav = self.source['adjusted_eav'].loc[:,'distid':'step3_adjsuted_forebf']
+        self.adj_eav = self.source['adjusted_eav'].loc[:,'distid':'step3_adjusted_forebf']
         self.final_ad_targ = BCfin_adj_target
         self.final_ad_targ_perstud = BCfin_adj_targ_perstud
+        chi_idx = list(np.where(self.enrollment['distid'] == '1501629902500'))
+        chi_idx = chi_idx[0]
         
         
         #Local Capacity Ratio (LCR)
@@ -985,7 +1216,8 @@ class LCT():
             
             
             
-        self.LCR = np.floor((self.adj_eav.loc[:,'step3_adjsuted_forebf'] / self.final_ad_targ)*100)/100
+        self.LCR = pd.Series(np.floor((self.adj_eav.loc[:,'step3_adjusted_forebf'] / self.final_ad_targ)*100)/100,
+                             name='local_capacity_ratio')
         
         #Adjusted LCR
         def adjLCR(orgtype, lcr):
@@ -1003,16 +1235,18 @@ class LCT():
                 lcr_list.append(x)
             return pd.Series(lcr_list, name='adjLCR')
         
-        self.adj_LCR = adjLCR(self.enrollment.loc[:,'orgtype'], self.LCR)
+        self.adj_LCR = pd.Series(adjLCR(self.enrollment.loc[:,'orgtype'], self.LCR),
+                                 name='adjusted_LCR')
         
         # Weighted LCR value
-        self.weighted_LCR = np.floor((self.adj_LCR * self.enrollment.loc[:,'tot_ase'])*100)/100
+        self.weighted_LCR = pd.Series(np.floor((self.adj_LCR * self.enrollment.loc[:,'tot_ase'])*100)/100,
+                                      name='weighted_LCR')
         
         # Total State Enrollment
         self.tot_enroll = sum(self.enrollment.loc[:,'tot_ase'])
         
         # Weighted Average
-        self.weighted_avg = np.floor((sum(self.weighted_LCR) / self.tot_enroll)*100)/100
+        self.weighted_avg = np.floor((sum(self.weighted_LCR.fillna(0)) / self.tot_enroll)*100)/100
         
         # Variance
         def variance(weighted_lcr, adjusted_lcr, weighted_avg):
@@ -1024,10 +1258,12 @@ class LCT():
                     variance.append(0)
             return pd.Series(variance, name='variance')
         
-        self.variance = variance(self.weighted_LCR, self.adj_LCR, self.weighted_avg)
+        self.variance = pd.Series(variance(self.weighted_LCR, self.adj_LCR, self.weighted_avg),
+                                  name='variance')
         
         # Weighted Variance
-        self.weighted_var = np.floor((self.variance * self.enrollment.loc[:,'tot_ase'])*100)/100
+        self.weighted_var = pd.Series(np.floor((self.variance * self.enrollment.loc[:,'tot_ase'])*100)/100,
+                                      name='weighted_variance')
         
         # Total Weighted Variance
         self.tot_weight_var = sum(self.weighted_var)
@@ -1036,39 +1272,39 @@ class LCT():
         self.weighted_stdev = np.floor((math.sqrt(self.tot_weight_var / self.tot_enroll))*100)/100
         
         # Cumulative Distribution Resulting in a Percentile Rank of LCR
-        self.cumulative_dist = pd.Series(np.floor(norm.cdf(x=self.adj_LCR, loc=self.weighted_avg, scale=self.weighted_stdev)*10000)/10000)
+        self.cumulative_dist = pd.Series(np.floor(norm.cdf(x=self.adj_LCR, loc=self.weighted_avg, scale=self.weighted_stdev)*10000)/10000,
+                                         name='cumulative_dist_rank')
         
         # Local Capacity Percentage (LCP) capped at 90%
         def lcp(x):
             if x >= .90:
                 x = .90
-            elif (x >= .1) & (x < .9):
+            elif (x >= .05) & (x < .9):
                 x = x
             else:
                 x = .10
             return x
         
-        self.lcp = self.cumulative_dist.apply(lcp)
+        self.lcp = pd.Series(self.cumulative_dist.apply(lcp), name='local_capacity_percentage')
         
         # Local Capacity Target
-        self.lct = np.floor((self.final_ad_targ * self.lcp)*100)/100
+        self.lct = pd.Series(np.floor((self.final_ad_targ * self.lcp)*100)/100,
+                             name='local_capacity_target')
         
         # CPPRT
         # gotta rip this directly
-        # for testing, will just read this in from the excel workbook,
-        # TODO: but will need to include this rip in the cleaning/processing script
-        self.cpprt = ((pd.read_excel(path,
-                                    sheet_name='Local Capacity Target',
-                                    skiprows=4,
-                                    usecols="A,X")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid'})
+        self.cpprt = self.source['LCT'].loc[:,'CPPRT']
         
         # Base Funding Minimum (Gross previous year distributions)
         prevyear = str(fiscalYear-1)
         string = f'total_bfm_fy{prevyear}'
         self.bfm = self.source['bfm_prevYear'].loc[:,string]
         
-        # Preliminary Resources
-        self.prelim_res = pd.Series([0 if elem == 0 else self.lct.loc[idx] + self.bfm.loc[idx] + self.cpprt.loc[idx,'CPPRT'] for idx, elem in enumerate(self.enrollment.loc[:,'tot_ase'])])
+        # TODO: Preliminary Resources
+        # this one is going to be a problem for years with mis-matched schools
+        # 2018, 2019, maybe 2020?
+        self.prelim_res = pd.Series([0 if elem == 0 else self.lct.loc[idx] + self.bfm.loc[idx] + self.cpprt.loc[idx] for idx, elem in enumerate(self.enrollment.loc[:,'tot_ase'])],
+                                    name='preliminary_resources')
         
         # Preliminary % of Adequacy
         
@@ -1091,7 +1327,8 @@ class LCT():
                     temp.append(0)
             return pd.Series(temp, name='preliminary_percent_adequacy')
         
-        self.prelim_per_ad = prelimPercAd(self.prelim_res, self.final_ad_targ)
+        self.prelim_per_ad = pd.Series(prelimPercAd(self.prelim_res, self.final_ad_targ),
+                                       name='prelim_perc_adequacy')
         
         # Adjusted EAV for real receipts calculation
         self.adj_eav_rrc = self.enrollment.merge(right=self.adj_eav, how='left', on='distid')
@@ -1105,50 +1342,334 @@ class LCT():
         #TODO: convert nans to zeros
         
         # Calculated Local Revenue (real receipts)
-        self.clr = np.floor((self.adj_eav_rrc * self.adj_otr)*100)/100
+        self.clr = pd.Series(np.floor((self.adj_eav_rrc * self.adj_otr)*100)/100,
+                             name='calc_loc_revenue')
         
         # Calculated Real Receipts adjustments
-        self.crr_adj = pd.Series([0 if elem < self.lct.loc[idx] else np.floor((elem - self.lct.loc[idx]) * self.lcp.loc[idx]) for idx, elem in enumerate(self.clr)])
+        self.crr_adj = pd.Series([0 if elem < self.lct.loc[idx] else np.floor((elem - self.lct.loc[idx]) * self.lcp.loc[idx]) for idx, elem in enumerate(self.clr)],
+                                 name='calc_real_receipts_adj')
         
         # Final adjusted LCT
         def roundme(x):
             x = round(x, 2)
             return x
         
-        def finLCT(crr_adj, lct):
+        #will need to write in handler for Chicago's pension issue
+        #TODO: identify where to get pension value, include this in inputs
+        def finLCT(clr, lct, crr_adj):
             temp = []
-            for idx, elem in enumerate(crr_adj):
+            for idx, elem in enumerate(clr):
                 compare = lct.loc[idx]
                 if elem > compare:
-                    temp.append(elem+compare)
+                    temp.append(compare+crr_adj.loc[idx])
                 else:
                     temp.append(compare)
-            temp = pd.Series(temp, name='adj_LCT').apply(roundme)
+            temp = pd.Series(temp, name='fin_adj_LCT').apply(roundme)
             return pd.Series(temp)
         
-        self.fin_adj_lct = finLCT(self.crr_adj, self.lct)
+        self.fin_adj_lct = finLCT(self.clr, self.lct, self.crr_adj)
         
         # FY 17 SGSA
-        #TODO: include this rip in cleaning script, then fix this code
-        # reading in like for testing purposes
-        self.sgsa = ((pd.read_excel(path,
-                                    sheet_name='Local Capacity Target',
-                                    skiprows=4,
-                                    usecols="A,AH")).sort_values(by='District ID')).rename(columns={'District ID' : 'distid', 'FY 17 SGSA': 'FY17SGSA'})
-        
-        self.sgsa = self.sgsa.iloc[:-1,:]
+        # get rid of the totals row with the :-1
+        self.sgsa = self.source['LCT'].loc[:,'FY17SGSA']
         
         # Adjusted Base Funding Minimum
-        self.adj_base_fund_min = pd.Series([0 if self.enrollment.loc[idx,'tot_ase'] == 0 else round((self.bfm.loc[idx] - elem) + (elem * self.prelim_per_ad.loc[idx]), 2) for idx, elem in enumerate(self.sgsa.loc[:,'FY17SGSA'])])
+        self.adj_base_fund_min = pd.Series([0 if self.enrollment.loc[idx,'tot_ase'] == 0 else round((self.bfm.loc[idx] - elem) + (elem * self.prelim_per_ad.loc[idx]), 2) for idx, elem in enumerate(self.sgsa)],
+                                           name='adj_bfm')
         
         # Final Resources
-        self.fin_res = round(self.cpprt.loc[:,'CPPRT'] + self.fin_adj_lct + self.adj_base_fund_min, 2)
+        self.fin_res = pd.Series(round(self.cpprt + self.fin_adj_lct + self.adj_base_fund_min, 2),
+                                 name='final_resources')
+        
+        # adjust Final Resources for CHI to account for teacher pension
+        self.fin_res[chi_idx] = self.fin_res[chi_idx] - self.source['chi_pension'].iloc[0,1]
         
         # Final Adequacy Target
-        self.fin_perc_ad = self.fin_res / self.final_ad_targ
+        self.fin_perc_ad = pd.Series(self.fin_res / self.final_ad_targ,
+                                     name='final_perc_adequacy')
         
+        attributes = vars(self)
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source','adj_eav']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
         
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source','adj_eav','enrollment']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                #assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                #if key in ['tot_cost','SubTCDfte']:
+                #df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    #assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == pd.core.frame.Series:
+                df_full = pd.merge(df_full, to_add, left_index=True, right_index=True, how='left')
+            
+                    
+        self.df_full = df_full.copy()
+        
+class baseCalc2():
     
+    def __init__(self, sourcedf, tierdf, LCTbfm, LCTadjlct, LCTfinres, LCTfinperad,
+                 BC1finadtargadj, LCTlcp, year, LCTbfmnoadjust, conpov=False):
+        
+        self.source = sourcedf
+        self.tierdf = tierdf
+        self.bfm = LCTbfm
+        self.bfm_gross = LCTbfmnoadjust
+        self.fin_adj_lct = LCTadjlct
+        self.fin_res = LCTfinres
+        self.fin_perc_ad = LCTfinperad
+        self.fin_adj_ad_targ = BC1finadtargadj
+        self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
+                                     self.source['enroll_all'].loc[:,'distid':'orgtype']],
+                                     axis=1)
+        self.conpov = conpov
+        self.lcp = LCTlcp
+        
+        # Adequacy Funding Gap
+        self.ad_fund_gap = pd.Series(self.fin_adj_ad_targ - self.fin_res,
+                                     name='adequacy_fund_gap')
+        
+        # Final Adequacy Level
+        self.fin_ad_lv = pd.Series(self.fin_res / self.fin_adj_ad_targ,
+                                   name='fin_adequacy_lvl')
+        
+        # Tier Assignment
+        def tier_ass(fin_ad_level, targ_ratio, conpov=False):
+            print(conpov)
+            temp = []
+            for idx,elem in enumerate(fin_ad_level):
+                if elem == 0:
+                    temp.append(0)
+                elif (conpov==True) & (elem < 0.7262):
+                    #print('conpov assignment is on')
+                    temp.append(1)
+                elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False):
+                    temp.append(1)
+                elif elem < .9:
+                    temp.append(2)
+                elif (elem >= .9) & (elem < 1):
+                    temp.append(3)
+                elif elem > 1:
+                    temp.append(4)
+            return pd.Series(temp, name='tier')
+        
+        if self.conpov==False:
+            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
+        else:
+            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], conpov=True)
+        
+        # Flag Tier 1
+        def tier1flag(x):
+            if x == 1:
+                x = 1
+            else:
+                x = 0
+            return x
+        
+        self.flagtier1 = pd.Series(self.tier.apply(tier1flag),
+                                   name='flag_tier1')
+        
+        # Tier 1 Funding Gap
+        self.t1_fund_gap = pd.Series([0 if elem == 0 else (self.tierdf['targetRatios'].loc[:,'Tier1'][0] * self.fin_adj_ad_targ[idx]) - self.fin_res[idx] for idx,elem in enumerate(self.flagtier1)],
+                                     name='tier1_fund_gap')
+        
+        # Tier 1 Funding
+        self.t1_funding = pd.Series([0 if elem == 0 else self.t1_fund_gap[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier1'][0] for idx, elem in enumerate(self.flagtier1)],
+                                    name='tier1_funding')
+        
+        # Tier 2 Funding Gap
+        def t2fundgap(t2targratio, tier1fund, tierass, finadtargadj, finres, lcp):
+            temp = []
+            for idx,elem in enumerate(tierass):
+                if (elem == 2) | (elem == 1):
+                    temp.append(((t2targratio * finadtargadj[idx]) - finres[idx] - tier1fund[idx]) * (1-lcp[idx]))
+                else:
+                    temp.append(0)
+            return pd.Series(temp, name='tier2_fund_gap')
+        
+        self.t2_fund_gap = t2fundgap(self.tierdf['targetRatios'].loc[:,'Tier2'][0],
+                                      self.t1_funding,
+                                      self.tier,
+                                      self.fin_adj_ad_targ,
+                                      self.fin_res,
+                                      self.lcp)
+        
+        # Tier 2 Funding Step 1
+        self.tier2funds1 = pd.Series(self.t2_fund_gap * self.tierdf['fundAllocRate'].loc[:,'Tier2'][0],
+                                     name='tier2_fund_step1')
+            
+        # Original Tier 2 fundingper student
+        self.orig_t2_fund_perstud = pd.Series(self.tier2funds1 / self.enrollment.loc[:,'tot_ase'],
+                                              name='orig_tier2_fund_perstud')
+        
+        # Tier 2 Funding step 2
+        def t2fs2(t2_fund_s1, tierass, t3maxtfundpstud, orig_t2_pstud, totase):
+            temp = []
+            for idx, elem in enumerate(tierass):
+                if (elem == 2) & (orig_t2_pstud[idx] < t3maxtfundpstud):
+                    temp.append(t3maxtfundpstud * totase[idx])
+                else:
+                    temp.append(t2_fund_s1[idx])
+            return pd.Series(temp, name='t2_fund_step2')
+                
+        self.tier2funds2 = t2fs2(self.tier2funds1,
+                                  self.tier,
+                                  self.tierdf['maxTierFundPerStud'].loc[:,'Tier3'][0],
+                                  self.orig_t2_fund_perstud,
+                                  self.enrollment.loc[:,'tot_ase'])
+        
+        # Tier 2 Step 1 Orig / Revised Step 2 Funding %
+        self.fundPerc = sum(self.tier2funds1) / sum(self.tier2funds2)
+        
+        # Tier 2 funding step 3
+        self.t2funds3 = pd.Series(self.tier2funds2 * self.fundPerc,
+                                  name='tier2_fund_step3')
+        
+        # Tier 1 funding per student
+        self.t1_fund_perstud = pd.Series([0 if elem == 0 else elem / self.enrollment.loc[idx,'tot_ase'] for idx, elem in enumerate(self.t1_funding)],
+                                          name='tier1_funding_perstud')
+        
+        # Final Tier 2 per student
+        self.fin_t2_fund_perstud = pd.Series(self.t2funds3 / self.enrollment.loc[:,'tot_ase'],
+                                             name='final_tier2_funding_perstudent')
+        
+        # Tier 3 Funding
+        self.t3_funding = pd.Series([0 if elem != 3 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier3'][0] for idx,elem in enumerate(self.tier)],
+                                    name='tier3_funding')
+        
+        # Tier 3 Per Student
+        self.t3_fund_perstud = pd.Series(self.t3_funding / self.enrollment.loc[:,'tot_ase'],
+                                         name='tier3_fund_perstudent')
+        
+        
+        # Tier 4 Funding
+        self.t4_funding = pd.Series([0 if elem != 4 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier4'][0] for idx,elem in enumerate(self.tier)],
+                                    name='tier4_funding')
+        
+        # Tier 4 Funding Per Student
+        self.t4_fund_perstud = pd.Series(self.t4_funding / self.enrollment.loc[:,'tot_ase'],
+                                         name='tier4_fund_perstudent')
+        
+        # Calculated New FY Funding (tier funding)
+        self.tot_tier_funding = pd.Series(np.floor((self.t4_funding + self.t3_funding + self.t2funds3 + self.t1_funding) * 100) / 100,
+                                          name='tot_tier_funding')
+        
+        # FY Tier Funding Per Pupil
+        self.tot_tier_fund_perstud = pd.Series(np.floor((self.tot_tier_funding / self.enrollment.loc[:,'tot_ase']) * 100) / 100,
+                                               name='tot_tier_fund_perstudent')
+        
+        # Total Gross FY State Contribution
+        self.tot_gross_state_contrib = pd.Series(self.tot_tier_funding + self.bfm_gross,
+                                                 name='tot_gross_state_contribution')
+        
+        # TODO: EBF adjustments -- CHECK EVERY YEARS FOR THIS
+        
+        blank_ebf_adjus_years = [2023, 2024]
+        if year in blank_ebf_adjus_years:
+            self.ebf_adjust = pd.Series([0] * len(self.flagtier1),
+                                        name='ebf_adjustments')
+        
+        # Total NET FY state contribution
+        self.tot_net_state_contrib = pd.Series(self.ebf_adjust + self.tot_gross_state_contrib,
+                                               name='total_net_state_contribution')
+        
+        attributes = vars(self)
+        df_keys = list(attributes.keys())
+        while df_keys[0] in ['cv','source','enrollment','tierdf']:
+            df_keys.pop(0)
+        while attributes[df_keys[0]].__class__ != pd.core.frame.DataFrame:
+            df_keys.append(df_keys.pop(0))
+        # concat all DFs; start from first one instead of empty
+        #print(f'key 0: {df_keys[0]}')
+        df_full = attributes[df_keys[0]].copy()
+        
+        # rename cols from initial DF 
+        oldnames = [i for i in df_full.columns if i not in ['distid','distname']]
+        df_full = df_full.rename(columns={oldname: f'{df_keys[0]}_{oldname}' for oldname in oldnames})
+        for key in df_keys[1:]:
+            if key in ['cv','source','enrollment','tierdf']:
+                continue
+            to_add = attributes[key]
+            if to_add.__class__ == pd.core.frame.DataFrame:
+                to_merge = [i for i in to_add.columns if i not in ['distid','distname']]
+                #assert(len(to_merge) == 1) # should only be one column to merge
+                df_full = pd.merge(df_full, to_add[['distid'] + to_merge],on='distid', how='left')
+                #if key in ['tot_cost','SubTCDfte']:
+                #df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == dict:
+                for key2,df2 in to_add.items():
+                    to_merge = [i for i in df2.columns if i not in ['distid','distname']]
+                    #assert(len(to_merge) == 1) # should only be one column to merge
+                    df_full = pd.merge(df_full, df2[['distid'] + to_merge],on='distid', how='left')
+                    df_full = df_full.rename(columns={oldname: f'{key}_{oldname}' for oldname in to_merge})
+            elif to_add.__class__ == pd.core.frame.Series:
+                df_full = pd.merge(df_full, to_add, left_index=True, right_index=True, how='left')
+            
+                    
+        self.df_full = df_full.copy()
+        
+        
+def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
+            PSIalter, AIbase, AIalter, LCTbase, LCTalter):
+    
+    #make two whole datasets, one base, one altered, then concat descriptors
+    alter = [BC1alter.df_full, BC2alter.df_full, CIalter.df_full,
+             PSIalter.df_full, AIalter.df_full, LCTalter.df_full]
+    base = [BC1base.df_full, BC2base.df_full, CIbase.df_full,
+            PSIbase.df_full, AIbase.df_full, LCTbase.df_full]
+    
+
+    for idx,elem in enumerate(alter):
+        columns = alter[idx].columns
+        if 'enrollment_tot_ase' in columns:
+            alter[idx] = alter[idx].drop(['enrollment_tot_ase'], axis=1)
+        if 'distname' in columns:
+            alter[idx] = alter[idx].drop(['distname'], axis=1)
+
+    for idx,elem in enumerate(base):
+        columns = base[idx].columns
+        if 'enrollment_tot_ase' in columns:
+            base[idx] = base[idx].drop(columns=['enrollment_tot_ase'])
+        if 'distname' in columns:
+            base[idx] = base[idx].drop(columns='distname')
+    
+    all_BC1 = pd.merge(BC1alter.df_full, BC1base.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    all_BC2 = pd.merge(BC2alter.df_full, BC2base.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    all_CI = pd.merge(CIalter.df_full, CIbase.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    all_PSI = pd.merge(PSIalter.df_full, PSIbase.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    all_AI = pd.merge(AIalter.df_full, AIbase.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    all_LCT = pd.merge(LCTalter.df_full, LCTbase.df_full, on='distid',how='left',
+                       suffixes=['_altered','_original'])
+    
+    
+    return [all_BC1, all_BC2, all_CI, all_PSI, all_AI, all_LCT]
+
+            
+            
+    
+
         
         
         
@@ -1156,12 +1677,24 @@ class LCT():
         
         
         
-        
-        
+cv_base = controlvar(cvdfdict_all['FY2024_CV'])
+
+AI_base = additionalInvestments(cv_base, sourcedf_all['FY2024_source'])
+CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
+PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
+BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
+LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
+BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2024, LCT_base.bfm)
         
         
 
-        
+# AI_conpov = additionalInvestments(cv_base, sourcedf_all['FY2023_source'], concentrated_poverty=True)
+# CI_conpov = coreInvestments(cv_base, sourcedf_all['FY2023_source'], AI_conpov.SubTCDfte.loc[:,'SubTCDfte'], AI_conpov.IAfte_sp.loc[:,'count_FTE'])
+# PSI_conpov = perStudInvest(cv_base, sourcedf_all['FY2023_source'], CI_conpov.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_conpov.tot_cost.loc[:,'tot_cost'], 2023)
+# BC1_conpov = baseCalc1(cv_base, sourcedf_all['FY2023_source'],CI_conpov.tot_cost.loc[:,'total_cost'], AI_conpov.tot_cost.loc[:,'tot_cost'],PSI_conpov.tot_cost_cwi, PSI_conpov.tot_cost_nocwi)
+# LCT_conpov = LCT(cvdfdict_all['FY2023_CV'], sourcedf_all['FY2023_source'], BC1_conpov.final_ad_target, BC1_conpov.final_ad_targ_perstud, 2023)
+# BC2_conpov = baseCalc2(sourcedf_all['FY2023_source'], tierdict_all['FY2023_tier'], LCT_conpov.adj_base_fund_min, LCT_conpov.fin_adj_lct, LCT_conpov.fin_res, LCT_conpov.fin_perc_ad, BC1_conpov.final_ad_target, LCT_conpov.lcp, 2023, LCT_conpov.bfm, conpov=True)
+      
 
 
 
