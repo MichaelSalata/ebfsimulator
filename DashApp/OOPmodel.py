@@ -8,10 +8,14 @@ Created on Tue Aug 15 13:58:20 2023
 import pandas as pd
 import numpy as np
 import os
-import re
-from decimal import Decimal, getcontext
+# import re
+# from decimal import Decimal, getcontext
 import math
+from scipy.optimize import minimize_scalar
+from scipy.optimize import root_scalar
+from scipy import optimize
 from scipy.stats import norm
+import matplotlib.pyplot as plt
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
@@ -1425,22 +1429,26 @@ class LCT():
         
 class baseCalc2():
     
-    def __init__(self, sourcedf, tierdf, LCTbfm, LCTadjlct, LCTfinres, LCTfinperad,
-                 BC1finadtargadj, LCTlcp, year, LCTbfmnoadjust, conpov=False):
+    def __init__(self, sourcedf, tierdf, LCT,
+                 BC1, tot_ebf_funding, prop_tax_rel_amt, year, test_TDR=False, conpov=False):
         
         self.source = sourcedf
         self.tierdf = tierdf
-        self.bfm = LCTbfm
-        self.bfm_gross = LCTbfmnoadjust
-        self.fin_adj_lct = LCTadjlct
-        self.fin_res = LCTfinres
-        self.fin_perc_ad = LCTfinperad
-        self.fin_adj_ad_targ = BC1finadtargadj
+        self.ebf_funding = tot_ebf_funding - prop_tax_rel_amt
+        self.t1_alloc_rate = 0.3
+        self.bfm = LCT.adj_base_fund_min
+        self.bfm_gross = LCT.bfm
+        self.bc1 = BC1
+        self.fin_adj_lct = LCT.fin_adj_lct
+        self.fin_res = LCT.fin_res
+        self.fin_perc_ad = LCT.fin_perc_ad
+        self.fin_adj_ad_targ = BC1.final_ad_target
         self.enrollment = pd.concat([self.source['enroll_all'].loc[:,'tot_ase'],
                                      self.source['enroll_all'].loc[:,'distid':'orgtype']],
                                      axis=1)
         self.conpov = conpov
-        self.lcp = LCTlcp
+        self.t1test = test_TDR
+        self.lcp = LCT.lcp
         
         # Adequacy Funding Gap
         self.ad_fund_gap = pd.Series(self.fin_adj_ad_targ - self.fin_res,
@@ -1450,17 +1458,43 @@ class baseCalc2():
         self.fin_ad_lv = pd.Series(self.fin_res / self.fin_adj_ad_targ,
                                    name='fin_adequacy_lvl')
         
+            
+        # Fat = 'OrigFinalAdequacyTargetAdjustedForRegionalizationFactor'
+        # Fal = 'OrigFinalAdequacyLevel'
+        # Fir = 'OrigFinalResources'
+        # Lcp = 'OrigLocalCapacityPercentageCappedAt90Per'
+    
+        self.T1FG = (self.ebf_funding * 0.5) / self.t1_alloc_rate    
+        
+        def Gap(y):
+            T1cutoff = np.where(self.fin_ad_lv < y, (y * self.fin_adj_ad_targ.astype(float).round(2)) - self.fin_res.astype(float).round(2), 0)
+            return sum(T1cutoff)
+        
+        # Define the 'targetratio' function
+        
+        def TargetRatio(x):
+            return np.abs(Gap(x) - self.T1FG)
+        
+        
+        self.optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0)     
+   
+        
         # Tier Assignment
-        def tier_ass(fin_ad_level, targ_ratio, conpov=False):
-            print(conpov)
+        # TODO: change this around once we've fixed the tier1 allocation
+        #   modeling issue, so that conpov and target ratios can play nice
+        #   together
+        def tier_ass(fin_ad_level, targ_ratio, conpov=False, tier1test=False):
+            #print(conpov)
             temp = []
             for idx,elem in enumerate(fin_ad_level):
                 if elem == 0:
                     temp.append(0)
-                elif (conpov==True) & (elem < 0.7262):
+                elif (conpov==True) & (elem < 0.7262) & (tier1test==False):
                     #print('conpov assignment is on')
                     temp.append(1)
-                elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False):
+                elif (conpov==False) & (tier1test==True) & (elem < self.optimalCutOff.x):
+                    temp.append(1)
+                elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False) & (tier1test==False):
                     temp.append(1)
                 elif elem < .9:
                     temp.append(2)
@@ -1470,10 +1504,14 @@ class baseCalc2():
                     temp.append(4)
             return pd.Series(temp, name='tier')
         
-        if self.conpov==False:
+        if (self.conpov==False) & (self.t1test ==False):
             self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
-        else:
+        elif (self.t1test==True) & (self.conpov==False):
+            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], tier1test=True)
+        elif (self.t1test==False) & (self.conpov==True):
             self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], conpov=True)
+        else:
+            raise "Code not set up for conpov=True & t1test=True"
         
         # Flag Tier 1
         def tier1flag(x):
@@ -1667,10 +1705,7 @@ def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
     return [all_BC1, all_BC2, all_CI, all_PSI, all_AI, all_LCT]
 
             
-            
-    
-
-        
+     
         
         
         
@@ -1684,7 +1719,7 @@ CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCD
 PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
 BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
 LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
-BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2024, LCT_base.bfm)
+BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT=LCT_base, BC1=BC1_base, tot_ebf_funding=350_000_000, prop_tax_rel_amt=50_000_000, test_TDR=True, year=2024)
         
         
 
