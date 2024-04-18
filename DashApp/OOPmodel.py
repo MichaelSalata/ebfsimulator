@@ -1465,7 +1465,7 @@ class baseCalc2():
         # Lcp = 'OrigLocalCapacityPercentageCappedAt90Per'
     
         self.T1FG = (self.ebf_funding * 0.5) / self.t1_alloc_rate    
-        
+
         def Gap(y):
             T1cutoff = np.where(self.fin_ad_lv < y, (y * self.fin_adj_ad_targ.astype(float).round(2)) - self.fin_res.astype(float).round(2), 0)
             return sum(T1cutoff)
@@ -1489,7 +1489,7 @@ class baseCalc2():
             for idx,elem in enumerate(fin_ad_level):
                 if elem == 0:
                     temp.append(0)
-                elif (conpov==True) & (elem < 0.7262) & (tier1test==False):
+                elif (conpov==True) & (elem < self.optimalCutOff.x) & (tier1test==False):
                     #print('conpov assignment is on')
                     temp.append(1)
                 elif (conpov==False) & (tier1test==True) & (elem < self.optimalCutOff.x):
@@ -1525,7 +1525,7 @@ class baseCalc2():
                                    name='flag_tier1')
         
         # Tier 1 Funding Gap
-        self.t1_fund_gap = pd.Series([0 if elem == 0 else (self.tierdf['targetRatios'].loc[:,'Tier1'][0] * self.fin_adj_ad_targ[idx]) - self.fin_res[idx] for idx,elem in enumerate(self.flagtier1)],
+        self.t1_fund_gap = pd.Series([0 if elem == 0 else (self.optimalCutOff.x * self.fin_adj_ad_targ[idx]) - self.fin_res[idx] for idx,elem in enumerate(self.flagtier1)],
                                      name='tier1_fund_gap')
         
         # Tier 1 Funding
@@ -1549,8 +1549,15 @@ class baseCalc2():
                                       self.fin_res,
                                       self.lcp)
         
+        # calculate T2 allocation rate
+        self.T2FGsum = sum(self.t2_fund_gap)
+        self.T2AR = (0.49 * self.ebf_funding) / self.T2FGsum
+        if self.T2AR >= 1:
+            self.T2AR = 1
+        
+        
         # Tier 2 Funding Step 1
-        self.tier2funds1 = pd.Series(self.t2_fund_gap * self.tierdf['fundAllocRate'].loc[:,'Tier2'][0],
+        self.tier2funds1 = pd.Series(self.t2_fund_gap * self.T2AR,
                                      name='tier2_fund_step1')
             
         # Original Tier 2 fundingper student
@@ -1588,17 +1595,28 @@ class baseCalc2():
         self.fin_t2_fund_perstud = pd.Series(self.t2funds3 / self.enrollment.loc[:,'tot_ase'],
                                              name='final_tier2_funding_perstudent')
         
+        # calculate t3 allocation rate
+        self.T3adsum = sum(np.array(np.where(self.tier == 3, self.fin_adj_ad_targ, 0)))
+        self.T3AR = (self.ebf_funding * 0.009) / self.T3adsum
+        
+        
         # Tier 3 Funding
-        self.t3_funding = pd.Series([0 if elem != 3 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier3'][0] for idx,elem in enumerate(self.tier)],
+        self.t3_funding = pd.Series([0 if elem != 3 else self.fin_adj_ad_targ[idx] * self.T3AR for idx,elem in enumerate(self.tier)],
                                     name='tier3_funding')
+        
+        
         
         # Tier 3 Per Student
         self.t3_fund_perstud = pd.Series(self.t3_funding / self.enrollment.loc[:,'tot_ase'],
                                          name='tier3_fund_perstudent')
         
+        # calculate tier 4 allocation rate
+        self.T4adsum = sum(np.array(np.where(self.tier == 4, self.fin_adj_ad_targ, 0)))
+        self.T4AR = (self.ebf_funding * 0.001)
+        
         
         # Tier 4 Funding
-        self.t4_funding = pd.Series([0 if elem != 4 else self.fin_adj_ad_targ[idx] * self.tierdf['fundAllocRate'].loc[:,'Tier4'][0] for idx,elem in enumerate(self.tier)],
+        self.t4_funding = pd.Series([0 if elem != 4 else self.fin_adj_ad_targ[idx] * self.T4AR for idx,elem in enumerate(self.tier)],
                                     name='tier4_funding')
         
         # Tier 4 Funding Per Student
@@ -1714,12 +1732,12 @@ def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
         
 cv_base = controlvar(cvdfdict_all['FY2024_CV'])
 
-AI_base = additionalInvestments(cv_base, sourcedf_all['FY2024_source'])
+AI_base = additionalInvestments(cv_base, sourcedf_all['FY2024_source'], concentrated_poverty=False)
 CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
 PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
 BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
 LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
-BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT=LCT_base, BC1=BC1_base, tot_ebf_funding=350_000_000, prop_tax_rel_amt=50_000_000, test_TDR=True, year=2024)
+BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT=LCT_base, BC1=BC1_base, tot_ebf_funding=350_000_000, prop_tax_rel_amt=50_000_000, test_TDR=False, conpov=False, year=2024)
         
         
 
