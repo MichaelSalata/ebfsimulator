@@ -237,7 +237,7 @@ for FY in [24]:
     # Set the New Appropriation Allocation
     #**************************************
     
-    Naa = 350_000_000 # Set at the Minumum Funding Level ($350,000,000), 
+    Naa = 500_000_000 # Set at the Minumum Funding Level ($350,000,000), 
                     # $50 million goes to the Property Tax Relief Grant the 
                     # rest goes to the EBF grant.
                     
@@ -305,6 +305,7 @@ for FY in [24]:
     
     def TargetRatio(x):
         return np.abs(Gap(x) - T1FG)
+    
     
     optimalCutOff = minimize_scalar(TargetRatio, bounds=(0, 1), tol=0) 
     
