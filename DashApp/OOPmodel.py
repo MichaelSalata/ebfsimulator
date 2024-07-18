@@ -1483,19 +1483,21 @@ class baseCalc2():
         # TODO: change this around once we've fixed the tier1 allocation
         #   modeling issue, so that conpov and target ratios can play nice
         #   together
-        def tier_ass(fin_ad_level, targ_ratio, conpov=False, tier1test=False):
+        def tier_ass(fin_ad_level):#, conpov=False): #targ_ratio, tier1test=False):
             #print(conpov)
             temp = []
             for idx,elem in enumerate(fin_ad_level):
                 if elem == 0:
                     temp.append(0)
-                elif (conpov==True) & (elem < self.optimalCutOff.x) & (tier1test==False):
+                elif elem < self.optimalCutOff.x:
+                    temp.append(1)
+               # elif (conpov==True) & (elem < self.optimalCutOff.x):# & (tier1test==False):
                     #print('conpov assignment is on')
-                    temp.append(1)
-                elif (conpov==False) & (tier1test==True) & (elem < self.optimalCutOff.x):
-                    temp.append(1)
-                elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False) & (tier1test==False):
-                    temp.append(1)
+                    #temp.append(1)
+                #elif (conpov==False) & (tier1test==True) & (elem < self.optimalCutOff.x):
+                   # temp.append(1)
+                #elif (elem < targ_ratio.loc[:,'Tier1'][0]) & (conpov==False) & (tier1test==False):
+                 #   temp.append(1)
                 elif elem < .9:
                     temp.append(2)
                 elif (elem >= .9) & (elem < 1):
@@ -1504,14 +1506,16 @@ class baseCalc2():
                     temp.append(4)
             return pd.Series(temp, name='tier')
         
-        if (self.conpov==False) & (self.t1test ==False):
-            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'])
-        elif (self.t1test==True) & (self.conpov==False):
-            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], tier1test=True)
-        elif (self.t1test==False) & (self.conpov==True):
-            self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], conpov=True)
-        else:
-            raise "Code not set up for conpov=True & t1test=True"
+        # if (self.conpov==False):# & (self.t1test ==False):
+        #     self.tier = tier_ass(self.fin_ad_lv)#, self.tierdf['targetRatios'])
+        # #elif (self.t1test==True) & (self.conpov==False):
+        #     #self.tier = tier_ass(self.fin_ad_lv, self.tierdf['targetRatios'], tier1test=True)
+        # elif (self.conpov==True):# & (self.t1test==False):
+        #     self.tier = tier_ass(self.fin_ad_lv, conpov=True) #self.tierdf['targetRatios'], 
+        # #else:
+        #     #raise "Code not set up for conpov=True & t1test=True"
+        
+        self.tier = tier_ass(self.fin_ad_lv)
         
         # Flag Tier 1
         def tier1flag(x):
@@ -1612,7 +1616,7 @@ class baseCalc2():
         
         # calculate tier 4 allocation rate
         self.T4adsum = sum(np.array(np.where(self.tier == 4, self.fin_adj_ad_targ, 0)))
-        self.T4AR = (self.ebf_funding * 0.001)
+        self.T4AR = (self.ebf_funding * 0.001) / self.T4adsum
         
         
         # Tier 4 Funding
@@ -1724,8 +1728,9 @@ def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
 
             
      
-        
-        
+# tot_tier_funding, region, flag_CP, distid, distname, final_adequacy_target from BC2_base
+# want to create a figure of all four regions, percent pos/neg change by district
+ # stem plot       
         
         
         
@@ -1737,7 +1742,7 @@ CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCD
 PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
 BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
 LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
-BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT=LCT_base, BC1=BC1_base, tot_ebf_funding=350_000_000, prop_tax_rel_amt=50_000_000, test_TDR=False, conpov=False, year=2024)
+BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT=LCT_base, BC1=BC1_base, tot_ebf_funding=350_000_000, prop_tax_rel_amt=50_000_000, test_TDR=True, conpov=False, year=2024)
         
         
 
