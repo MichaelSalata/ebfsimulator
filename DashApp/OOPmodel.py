@@ -15,9 +15,10 @@ from scipy.stats import norm
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
 
-absolutePath = os.path.dirname(os.path.realpath('__file__'))
-relPath = r'..\Data\CleanData\Inputs\DistrictLevel'
-path = os.path.join(absolutePath, relPath)
+absolutePath = os.path.dirname(os.path.realpath(__file__))
+path = os.path.normpath(
+    os.path.join(absolutePath, '..', 'Data', 'CleanData', 'Inputs', 'DistrictLevel')
+)
 folders = os.listdir(path)
 
 #TODO: combine the codes that create the cvdfdict and sourcedf into one
@@ -48,13 +49,14 @@ cvdfdict_all = {}
 
 for folder in folders:
     tempdict = {}
-    files = os.listdir(f'{path}\{folder}')
+    folder_path = os.path.join(path, folder)
+    files = os.listdir(folder_path)
     year = folder[4:6]
     rootkey = f'FY20{year}_CV'
     for file in files:
     #read in cv files
         if "controlvariable" in file:
-            df = pd.read_csv(f"{path}\{folder}\{file}")
+            df = pd.read_csv(os.path.join(folder_path, file))
             #trim file title
             keyname = file.removesuffix('_controlvariable.csv')
             keyname = keyname.removeprefix(f'FY20{year}_')
@@ -69,7 +71,8 @@ sourcedf_all = {}
 
 for folder in folders:
     tempdict = {}
-    files = os.listdir(f'{path}\{folder}')
+    folder_path = os.path.join(path, folder)
+    files = os.listdir(folder_path)
     year = folder[4:6]
     #make dictionary key based on that year
     rootkey = f'FY20{year}_source'
@@ -78,7 +81,7 @@ for folder in folders:
         #print(file)
         #read in only source data files
         if ("clean" in file) | ('techFund' in file):
-            df = pd.read_csv(f"{path}\{folder}\{file}")
+            df = pd.read_csv(os.path.join(folder_path, file))
             #trim file title
             keyname = file.removesuffix('_clean.csv')
             keyname = keyname.removesuffix('.csv')
@@ -100,13 +103,14 @@ for folder in folders:
 tierdict_all = {}
 for folder in folders:
     tempdict = {}
-    files = os.listdir(f'{path}\{folder}')
+    folder_path = os.path.join(path, folder)
+    files = os.listdir(folder_path)
     year = folder[4:6]
     rootkey = f'FY20{year}_tier'
     for file in files:
     #read in tier files
         if "tier" in file:
-            df = pd.read_csv(f"{path}\{folder}\{file}")
+            df = pd.read_csv(os.path.join(folder_path, file))
             #trim file title
             keyname = file.removesuffix('_tier.csv')
             keyname = keyname.removeprefix(f'FY20{year}_')
@@ -120,8 +124,7 @@ for folder in folders:
 # pointed out a flaw and now I have more work to do
         
 #adding "1 = FY 22 % of Adequacy < 90%" column from PSI
-relPath = r"..\Data\RawData\EBFCalcWorkbooks\EBFUnlocked_2023-07-20.xlsx"
-path = os.path.join(absolutePath, relPath)
+path = os.path.normpath(os.path.join(absolutePath, '..', 'Data', 'RawData', 'EBFCalcWorkbooks', 'EBFUnlocked_2023-07-20.xlsx'))
 # sourcedf_all['FY2023_source']['adequacy<90'] = ((pd.read_excel(path,
 #                                                              sheet_name='Per Student Investments',
 #                                                              skiprows=5,
@@ -924,7 +927,7 @@ class perStudInvest():
         # some years have this adequacy column that affects compTech costs
         #TODO: UPDATE THIS TO REFLECT TECH FUNDING BONUS IN ALL YEARS BUT 2018
         if year != 2018:
-            self.techFundBonus = self.source['PSI_techFundBonus']
+                self.techFundBonus = self.source['PSI_techFundBonus']
         
         self.tot_sal_cost_nosub = CItotsalcost_nosub
         self.tot_sp_pop_salary_cost = AItotcost

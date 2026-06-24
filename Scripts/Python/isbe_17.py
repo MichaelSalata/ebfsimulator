@@ -8,10 +8,11 @@ import pandas as pd
 import numpy as np
 
 # Get the absolute path of the script
-script_path = os.path.dirname(os.path.abspath(__file__))
+script_path = os.path.dirname(os.path.realpath(__file__))
+output_dir = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE'))
 
 # Specify the relative path from the JSON file
-relative_path_json = "../../Data/CleanData/IsbeReportCardVars/list_vars_2017_and_earlier.json"
+relative_path_json = os.path.normpath(os.path.join('..', '..', 'Data', 'CleanData', 'IsbeReportCardVars', 'list_vars_2017_and_earlier.json'))
 
 def variables_list(script_path, relative_path_json):
     """
@@ -103,10 +104,8 @@ def school_dfs(year, list_type):
     """
 
     # Establish relative path
-    file_path = f'../../Data/RawData/ISBEReportCard/rc{year}.txt'
-    
-    # Replace 'input_file.xlsx' with the actual path to your Excel file
-    input_file_path = f'../../Data/RawData/ISBEReportCard/RC{year}_layout.xlsx'
+    file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'RawData', 'ISBEReportCard', f'rc{year}.txt'))
+    input_file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'RawData', 'ISBEReportCard', f'RC{year}_layout.xlsx'))
 
     schools = generate_df(file_path, input_file_path)
 
@@ -186,10 +185,8 @@ def district_dfs(year, list_type):
     """
 
     # Establish relative path
-    file_path = f'../../Data/RawData/ISBEReportCard/rc{year}.txt'
-    
-    # Replace 'input_file.xlsx' with the actual path to your Excel file
-    input_file_path = f'../../Data/RawData/ISBEReportCard/RC{year}_layout.xlsx'
+    file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'RawData', 'ISBEReportCard', f'rc{year}.txt'))
+    input_file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'RawData', 'ISBEReportCard', f'RC{year}_layout.xlsx'))
 
     districts = generate_df(file_path, input_file_path)
 
@@ -292,10 +289,10 @@ def load_and_preprocess_data(year):
 def main():
 
     # Getting the paths for the csv files
-    isbe_sch_long_path = "../../Data/CleanData/Inputs/ISBE/sch_long.csv"
-    isbe_dis_long_path = "../../Data/CleanData/Inputs/ISBE/dis_long.csv"
-    isbe_sch_short_path = "../../Data/CleanData/Inputs/ISBE/sch_short.csv"
-    isbe_dis_short_path = "../../Data/CleanData/Inputs/ISBE/dis_short.csv"
+    isbe_sch_long_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', 'sch_long.csv'))
+    isbe_dis_long_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', 'dis_long.csv'))
+    isbe_sch_short_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', 'sch_short.csv'))
+    isbe_dis_short_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', 'dis_short.csv'))
 
     # Reading the CSV files into a DataFrame
     isbe_sch_long = pd.read_csv(isbe_sch_long_path)

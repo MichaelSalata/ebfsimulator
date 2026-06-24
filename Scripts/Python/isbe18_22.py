@@ -7,14 +7,11 @@ import numpy as np
 import os
 import json
 
-# Specify the relative path for the JSON file
-relative_path_json = "../../Data/CleanData/IsbeReportCardVars/list_vars.json"
-
 # Get the absolute path of the script
-script_path = os.path.dirname(os.path.abspath(__file__))
+script_path = os.path.dirname(os.path.realpath(__file__))
 
 # Combine the script path and the relative path to get the full path
-json_file_path = os.path.join(script_path, relative_path_json)
+json_file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'IsbeReportCardVars', 'list_vars.json'))
 
 # Load the data from the JSON file
 with open(json_file_path, "r") as json_file:
@@ -29,11 +26,8 @@ DIS_VARS_short = data["DIS_VARS_short"]
 # Define a function to load and preprocess the data for a single year
 def load_and_preprocess_data(year, list_type):
 
-    # Specify the relative path for the Excel file
-    relative_path = f"../../Data/RawData/ISBEReportCard/ISBE_IRC_{year}.xlsx"
-    
     # Combine the script path and the relative path to get the full file path
-    file_path = os.path.join(script_path, relative_path)
+    file_path = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'RawData', 'ISBEReportCard', f'ISBE_IRC_{year}.xlsx'))
 
     # Load data for the year
     isbe_gen = pd.read_excel(file_path, sheet_name="General")
@@ -162,9 +156,6 @@ def load_and_preprocess_data(year, list_type):
     return isbe_sch, isbe_dis
 
 def main():
-    
-    # Relative path for saving CSV files
-    relative_path = "../../Data/CleanData/Inputs/ISBE/"
 
     for list_type in ("long", "short"):
         # Create empty DataFrames to store the stacked data
@@ -179,8 +170,8 @@ def main():
             all_dis_data = pd.concat([all_dis_data, isbe_dis], ignore_index=True)
 
         # Combine the script path and the relative path to get the full path
-        save_path_sch = os.path.join(script_path, f"{relative_path}sch_{list_type}.csv")
-        save_path_dis = os.path.join(script_path, f"{relative_path}dis_{list_type}.csv")
+        save_path_sch = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', f'sch_{list_type}.csv'))
+        save_path_dis = os.path.normpath(os.path.join(script_path, '..', '..', 'Data', 'CleanData', 'Inputs', 'ISBE', f'dis_{list_type}.csv'))
 
         # Save the stacked school and district datasets to a single CSV file for each type
         all_sch_data.to_csv(save_path_sch, index=False)
