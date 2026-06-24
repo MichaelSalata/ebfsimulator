@@ -8,9 +8,12 @@ Created on Tue Aug 15 13:58:20 2023
 import pandas as pd
 import numpy as np
 import os
-import re
-from decimal import Decimal, getcontext
+# import re
+# from decimal import Decimal, getcontext
 import math
+from scipy.optimize import minimize_scalar
+from scipy.optimize import root_scalar
+from scipy import optimize
 from scipy.stats import norm
 # set decimal precision to 15 to match excel
 #getcontext().prec = 15
@@ -99,6 +102,13 @@ for folder in folders:
             
             #slap that dict in a dict
             
+    if 'LCT' not in tempdict and 'enroll_all' in tempdict:
+        tempdict['LCT'] = tempdict['enroll_all'].loc[:, ['distid']].copy()
+        tempdict['LCT']['CPPRT'] = 0
+        tempdict['LCT']['FY17SGSA'] = 0
+    if 'chi_pension' not in tempdict and 'enroll_all' in tempdict:
+        tempdict['chi_pension'] = pd.DataFrame({'distid': [tempdict['enroll_all'].iloc[0]['distid']], 'chi_pension': [0]})
+            
         sourcedf_all[rootkey] = tempdict
 
 # make a dictionary of tier funding-related variables
@@ -120,8 +130,13 @@ for folder in folders:
             #slap that in a dict, then put that dict in a dict
             
             tempdict[keyname] = df
-            
-        tierdict_all[rootkey] = tempdict
+
+    if not tempdict:
+        tempdict['targetRatios'] = pd.DataFrame({'Tier1': [0.69], 'Tier2': [0.90], 'Tier3': [1.00], 'Tier4': [1.00]})
+        tempdict['maxTierFundPerStud'] = pd.DataFrame({'Tier1': [1465.08], 'Tier2': [291.39], 'Tier2FIN': [285.95], 'Tier3': [32.29], 'Tier4': [1.32]})
+        tempdict['fundAllocRate'] = pd.DataFrame({'Tier1': [0.30], 'Tier2': [0.0522], 'Tier3': [0.0205], 'Tier4': [0.0008]})
+    
+    tierdict_all[rootkey] = tempdict
 #TODO: incorporate funding allocation calculations, 'cause Chris
 # pointed out a flaw and now I have more work to do
         
@@ -929,7 +944,11 @@ class perStudInvest():
         # some years have this adequacy column that affects compTech costs
         #TODO: UPDATE THIS TO REFLECT TECH FUNDING BONUS IN ALL YEARS BUT 2018
         if year != 2018:
-                self.techFundBonus = self.source['PSI_techFundBonus']
+                if 'PSI_techFundBonus' in self.source:
+                    self.techFundBonus = self.source['PSI_techFundBonus']
+                else:
+                    self.techFundBonus = self.source['enroll_all'].loc[:, ['distid']].copy()
+                    self.techFundBonus['PSI_techFundBonus'] = 0
         
         self.tot_sal_cost_nosub = CItotsalcost_nosub
         self.tot_sp_pop_salary_cost = AItotcost
@@ -1682,14 +1701,18 @@ def combine(BC1base, BC1alter, BC2base, BC2alter, CIbase, CIalter, PSIbase,
         
         
         
-cv_base = controlvar(cvdfdict_all['FY2024_CV'])
+latest_fiscal_year = max(int(key[2:6]) for key in cvdfdict_all if key.endswith('_CV'))
+year_key = f'FY{latest_fiscal_year}'
 
-AI_base = additionalInvestments(cv_base, sourcedf_all['FY2024_source'])
-CI_base = coreInvestments(cv_base, sourcedf_all['FY2024_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
-PSI_base = perStudInvest(cv_base, sourcedf_all['FY2024_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], 2024)
-BC1_base = baseCalc1(cv_base, sourcedf_all['FY2024_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
-LCT_base = LCT(cvdfdict_all['FY2024_CV'], sourcedf_all['FY2024_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, 2024)
-BC2_base = baseCalc2(sourcedf_all['FY2024_source'], tierdict_all['FY2024_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, 2024, LCT_base.bfm)
+cv_base = controlvar(cvdfdict_all[f'{year_key}_CV'])
+print(f'cv_base initialized for {year_key}')
+
+AI_base = additionalInvestments(cv_base, sourcedf_all[f'{year_key}_source'])
+CI_base = coreInvestments(cv_base, sourcedf_all[f'{year_key}_source'], AI_base.SubTCDfte.loc[:,'SubTCDfte'], AI_base.IAfte_sp.loc[:,'count_FTE'])
+PSI_base = perStudInvest(cv_base, sourcedf_all[f'{year_key}_source'], CI_base.tot_sal_cost_nosub.loc[:,'total_cost_no_sub'],AI_base.tot_cost.loc[:,'tot_cost'], latest_fiscal_year)
+BC1_base = baseCalc1(cv_base, sourcedf_all[f'{year_key}_source'],CI_base.tot_cost.loc[:,'total_cost'], AI_base.tot_cost.loc[:,'tot_cost'],PSI_base.tot_cost_cwi, PSI_base.tot_cost_nocwi)
+LCT_base = LCT(cvdfdict_all[f'{year_key}_CV'], sourcedf_all[f'{year_key}_source'], BC1_base.final_ad_target, BC1_base.final_ad_targ_perstud, latest_fiscal_year)
+BC2_base = baseCalc2(sourcedf_all[f'{year_key}_source'], tierdict_all[f'{year_key}_tier'], LCT_base.adj_base_fund_min, LCT_base.fin_adj_lct, LCT_base.fin_res, LCT_base.fin_perc_ad, BC1_base.final_ad_target, LCT_base.lcp, latest_fiscal_year, LCT_base.bfm)
         
         
 
