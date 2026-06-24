@@ -91,6 +91,8 @@ for folder in folders:
             #sort by ID
             
             df = df.sort_values(by='distid', ignore_index=True)
+            if keyname == 'adjusted_eav' and 'step3_adjsuted_forebf' in df.columns:
+                df = df.rename(columns={'step3_adjsuted_forebf': 'step3_adjusted_forebf'})
             #make dict for big dictionary
             
             tempdict[keyname] = df
