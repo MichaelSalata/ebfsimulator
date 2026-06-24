@@ -1,0 +1,41 @@
+# ILFY23 Data Lineage
+
+This table maps each file in `Data/CleanData/Inputs/DistrictLevel/ILFY23` to the code paths and upstream raw data that produce it.
+
+Notes:
+- The current reproducible exporter is `Scripts/Python/CleanAllEBFData_2023-09-21.py`. It prompts for a fiscal year and writes files named `FY{year}_*.csv`.
+- The repo also contains older FY23-specific R cleaning scripts in `Scripts/R scripts/01a_...` through `01l_...` that clean the same workbook tabs into in-memory data frames with matching semantics.
+- Both code paths point back to the FY23 ISBE Evidence-Based Funding full calculation workbook, typically referenced in code as `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`.
+- That exact full FY23 workbook is referenced by the scripts but is not checked into this workspace. The nearest checked-in raw workbook artifacts are in `Data/RawData/EBFCalcWorkbooks/`.
+
+| Output file | Current generator | Legacy FY23 cleaner | Raw data source | Notes |
+| --- | --- | --- | --- | --- |
+| `FY2023_adjusted_eav_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01h_ebf_adjusted_eav_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ADJUSTED_EAV` / sheet 16, skip 5 | Direct workbook extract with renamed columns and dropped spacer columns. |
+| `FY2023_adjusted_otr_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01g_ebf_adjusted_otr_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ADJUSTED OTR ` / sheet 15, skip 5 | Direct workbook extract with renamed columns and dropped spacer columns. |
+| `FY2023_AIenglearn_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 63, nrows 4 | Direct control-variable slice for English learner additional investments. |
+| `FY2023_AIlowincome_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 56, nrows 4 | Direct control-variable slice for low-income additional investments. |
+| `FY2023_AIsped_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 70, nrows 4 | Direct control-variable slice for special education additional investments. |
+| `FY2023_assumedsalary_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 13, nrows 4 | Direct control-variable slice for assumed salaries. |
+| `FY2023_avgsalary_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 7, nrows 4 | Direct control-variable slice for average salaries. |
+| `FY2023_bfm_prevYear_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01k_ebf_fy22_bfm_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `FY 22 BFM` / sheet 19, skip 5 | Direct workbook extract of prior-year BFM values with spacer columns removed. |
+| `FY2023_CIclasssize_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 20, nrows 3 | Direct control-variable slice for core class size assumptions. |
+| `FY2023_CIinvestments_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 26, nrows 4 | Direct control-variable slice for core investment staffing ratios. |
+| `FY2023_CIsubsalary_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 32, nrows 4 | Direct control-variable slice for substitute salary assumptions. |
+| `FY2023_enroll_all_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01b_ebf_enroll_all_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ENROLL-ALL` / sheet 9, skip 4 | Direct workbook extract with renamed columns and blank spacer columns removed. |
+| `FY2023_enroll_el_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01e_ebf_enroll_el_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ENROLL - EL` / sheet 13, skip 5 | Direct workbook extract with renamed columns and blank spacer columns removed. |
+| `FY2023_enroll_li_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01c_ebf_enroll_li_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ENROLL- LOW INCOME` / sheet 10, skip 5 | Direct workbook extract with DHS history and low-income breakdowns; spacer columns removed. |
+| `FY2023_enroll_li_roe_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01d_ebf_enroll_li_roe_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `ENROLL - LI - ROE` / sheet 11, skip 4 | Direct workbook extract for ROE low-income aggregation. |
+| `FY2023_protoschool_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 2, nrows 3 | Direct control-variable slice for prototypical school sizes. |
+| `FY2023_PSIcentralserv_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 47, nrows 3 | Direct control-variable slice for central services assumptions. |
+| `FY2023_PSIperstudent_controlvariable.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01a_ebf_control_variables_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `Control Variables` / sheet 3, skip 41, nrows 4 | Direct control-variable slice for per-student investments. |
+| `FY2023_ptell_eav_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01j_ebf_ptell_eav_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `PTELL EAV CALC` / sheet 18, skip 5 | Direct workbook extract with trailing blank column dropped. |
+| `FY2023_real_eav_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01i_ebf_real_eav_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `REAL EAV CALC` / sheet 17, skip 5 | Direct workbook extract of original EAV components and final real EAV. |
+| `FY2023_region_factor_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01f_ebf_region_factor_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet `REGION FACTOR` / sheet 14, skip 5 | Direct workbook extract with county-weight intermediary columns removed. |
+| `FY2023_roe_li_data_clean.csv` | `Scripts/Python/CleanAllEBFData_2023-09-21.py` | `Scripts/R scripts/01l_ebf_roe_li_data_clean.R` | `FY-23-Evidence-Based-Funding-Full-Calc.xlsx`, sheet ` ROE-LI Data` / sheet 12, skip 5 | Direct workbook extract of ROE low-income support data. |
+
+## Interpretation
+
+- Primary raw source: the FY23 ISBE EBF full calculation workbook.
+- Primary current code path: the Python exporter above, which writes the exact `FY2023_*.csv` filenames found in `ILFY23`.
+- Historical code path: the R cleaning scripts break the same workbook into FY23-specific cleaned objects with the same field intent.
+- These `ILFY23` CSVs are an extraction layer. Downstream model code such as `DashApp/OOPmodel.py`, `Scripts/Python/CoreInvestmentsCalc.py`, and `Scripts/Python/LocalCapacityTargetCalc.py` consumes them but does not create them.
