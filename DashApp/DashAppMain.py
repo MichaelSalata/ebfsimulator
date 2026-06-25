@@ -26,6 +26,7 @@ import OOPmodel as model
 
 #### App Instance #####################################################
 app = Dash(__name__, external_stylesheets=[dbc.themes.FLATLY])
+server = app.server
 
 #### Immutable 2023 models (EBF calculations) ###############################        
 # cv_base = model.controlvar(model.cvdfdict_all['FY2023_CV'])
@@ -256,9 +257,8 @@ app.layout = dbc.Container(fluid=True, children=[
     body
     ])
 
-app.run(host='127.0.0.1', port='8050', proxy=None, debug=True)
-# if __name__ == '__main__':
-#     app.run_server(host="0.0.0.0", port="8050")
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8050, debug=True)
 
 
 

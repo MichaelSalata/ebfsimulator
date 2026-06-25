@@ -1,0 +1,16 @@
+# Ignore everything by default
+**
+
+# Include only files needed for Dash Cloud Run image build
+!DashApp/**
+!Data/**
+!pyproject.toml
+!uv.lock
+
+# Drop local artifacts/caches even in included trees
+**/__pycache__/
+**/.ipynb_checkpoints/
+*.pyc
+*.pyo
+*.pyd
+*.log
