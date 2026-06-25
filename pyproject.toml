@@ -5,6 +5,8 @@ requires-python = ">=3.11"
 dependencies = [
     "dash",
     "dash-bootstrap-components",
+    "gunicorn>=26.0.0",
+    "openpyxl>=3.1.5",
     "pandas",
     "plotly",
     "scipy",
