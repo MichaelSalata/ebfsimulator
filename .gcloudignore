@@ -1,0 +1,11 @@
+# Start by ignoring everything
+**
+
+# Keep only what Cloud Build needs
+!Dockerfile
+!DashApp/**
+!Data/**
+
+# Optional: allow metadata files if needed
+!.dockerignore
+!README.md
